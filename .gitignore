@@ -31,3 +31,6 @@ skills-lock.json
 *.blend1
 herramientas/blender/fuentes/
 herramientas/blender/recursos/
+
+# vídeos montados (el tráiler pesa ~90 MB)
+videos/

@@ -677,6 +677,16 @@ También se puede grabar la pelea contra la Cosechadora (Maisha juega sola: la a
 godot --path . --resolution 640x360 --fixed-fps 30 --write-movie pelea.avi res://pruebas/ejecutar.tscn -- grabar_cosechadora
 ```
 
+**El tráiler**: `pruebas/grabar_trailer.gd` lleva a Maisha por los sitios más vistosos de los cuatro mundos en HD-2D, sin
+interfaz; se graba un sitio por vez en `<carpeta>/<escena>.avi` (en un Mac con Intel, con el modo de compatibilidad; si la
+ventana se tapa, macOS deja de dibujar) y `herramientas/montar_trailer.py` lo monta a 1920×1080 con nombres, fundidos y la
+música de cada mundo (el vídeo va a `videos/`, que no se sube):
+
+```
+godot --path . --always-on-top --rendering-method gl_compatibility --rendering-driver opengl3 --fixed-fps 30 --write-movie grabaciones/kitovu.avi res://pruebas/ejecutar.tscn -- grabar_trailer kitovu
+python3 herramientas/montar_trailer.py grabaciones videos/trailer_maisha.mp4
+```
+
 ## Pruebas automáticas
 
 Se lanzan desde la Terminal, dentro de la carpeta del proyecto (cambia el nombre del final por el de cada prueba):
