@@ -14,6 +14,7 @@ render_mode diffuse_lambert, cull_disabled;
 uniform sampler2D textura : filter_nearest, source_color;
 uniform sampler2D textura_normal : filter_nearest;
 uniform float usar_normal = 0.0;
+uniform float mat_tipo = 0.0; // 0: piedra/muro, 1: madera, 2: metal/bronce/cristal, 3: organico/arbol
 uniform vec4 tinte : source_color = vec4(1.0);
 uniform vec4 uv_marco = vec4(0.0, 0.0, 1.0, 1.0);
 
@@ -44,18 +45,45 @@ void fragment() {
 		) / 16.0;
 		if (tinte.a <= bayer) { discard; }
 	}
+	float es_metal = step(1.5, mat_tipo) * (1.0 - step(2.5, mat_tipo));
+	float es_madera = step(0.5, mat_tipo) * (1.0 - step(1.5, mat_tipo));
+	float es_organico = step(2.5, mat_tipo);
 	float relieve = 1.0;
 	if (usar_normal > 0.5) {
 		vec3 n_tex = texture(textura_normal, uv).rgb * 2.0 - 1.0;
 		float sx = (uv_marco.z < 0.0) ? -1.0 : 1.0;
-		NORMAL = normalize(NORMAL + (v_tan_vista * (n_tex.x * sx) - v_bitan_vista * n_tex.y) * 0.42);
-		relieve = clamp(1.0 + (-n_tex.x * sx * 0.08 - n_tex.y * 0.12), 0.88, 1.12);
+		float f_norm = mix(0.50, 0.56, es_metal);
+		NORMAL = normalize(NORMAL + (v_tan_vista * (n_tex.x * sx) - v_bitan_vista * n_tex.y) * f_norm);
+		relieve = clamp(1.0 + (-n_tex.x * sx * 0.10 - n_tex.y * 0.15), 0.85, 1.16);
 	}
-	float ao_base = clamp(0.92 + clamp(v_altura * 0.09, 0.0, 0.10), 0.92, 1.02);
-	float bisel_top = 1.0 + max(v_norm_local.y, 0.0) * 0.06;
-	ALBEDO = c.rgb * tinte.rgb * COLOR.rgb * relieve * ao_base * bisel_top;
-	ROUGHNESS = 0.82;
-	SPECULAR = 0.14;
+	// Rescate sutil de detalle en mampostería oscura sin lavar negros puros de puertas/huecos
+	float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	vec3 base_rgb = c.rgb;
+	if (lum > 0.045 && lum < 0.24) {
+		float rescate = smoothstep(0.045, 0.12, lum) * (1.0 - smoothstep(0.14, 0.24, lum));
+		base_rgb = mix(base_rgb, base_rgb * 1.16 + vec3(0.012, 0.012, 0.016), rescate * 0.65);
+	}
+	// Oclusión ambiental suave junto al suelo y bisel cálido en cornisas/cubiertas
+	float ao_base = mix(0.89, 1.03, clamp(v_altura * 0.34, 0.0, 1.0));
+	float bisel_top = 1.0 + max(v_norm_local.y, 0.0) * mix(0.08, 0.13, es_metal);
+	float filo_lat = 1.0 - abs(v_norm_local.x) * 0.04;
+	vec3 col_final = base_rgb * tinte.rgb * COLOR.rgb * relieve * ao_base * bisel_top * filo_lat;
+	if (es_organico > 0.5) {
+		col_final *= vec3(1.02, 1.03, 0.99);
+	}
+	// Emisión selectiva para bocas de horno, faroles, ventanas encendidas, runas cian/ámbar y núcleos de Giza
+	float e_calido = smoothstep(0.88, 0.98, c.r) * smoothstep(0.58, 0.84, c.g) * smoothstep(0.46, 0.72, c.r - c.b);
+	float e_giza = smoothstep(0.74, 0.95, c.b) * smoothstep(0.50, 0.82, c.r) * smoothstep(0.26, 0.48, min(c.r, c.b) - c.g);
+	float e_cian = smoothstep(0.78, 0.96, c.b) * smoothstep(0.70, 0.92, c.g) * smoothstep(0.34, 0.56, min(c.g, c.b) - c.r);
+	float pulso_em = 0.90 + 0.10 * sin(TIME * 2.5 + v_altura * 1.6);
+	float lum_tinte = clamp(dot(tinte.rgb, vec3(0.333)), 0.0, 1.0);
+	float ganancia_noche = mix(0.72, 0.22, lum_tinte);
+	float em_f = max(e_calido * 1.0, max(e_giza * 0.95, e_cian * 0.90)) * ganancia_noche * pulso_em;
+	ALBEDO = col_final;
+	EMISSION = c.rgb * em_f;
+	ROUGHNESS = mix(mix(0.84, 0.74, es_madera), 0.44, es_metal);
+	SPECULAR = mix(mix(0.16, 0.20, es_madera), 0.42, es_metal);
+	METALLIC = es_metal * 0.18;
 }
 """
 
@@ -884,6 +912,7 @@ func nombre_catalogo(n: Node2D) -> String:
 
 func crear_gemelo() -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
+	mi.layers = 3
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var mat := ShaderMaterial.new()
 	if _shader == null:
@@ -924,6 +953,7 @@ func copiar(n: Node2D, mi: MeshInstance3D, ancla: Node2D, z: int, visible: bool,
 	mat.set_shader_parameter("usar_normal", 1.0 if tex_n != null else 0.0)
 	if tex_n != null:
 		mat.set_shader_parameter("textura_normal", tex_n)
+	mat.set_shader_parameter("mat_tipo", _tipo_material(archivo))
 	mat.set_shader_parameter("tinte", n.modulate * n.self_modulate * tinte)
 	var flip := -1.0 if s.flip_h else 1.0
 	var u0 := (float(col) + (1.0 if s.flip_h else 0.0)) / float(hf)
@@ -961,6 +991,25 @@ static func _textura_base(tex: Texture2D) -> Texture2D:
 	if tex is CanvasTexture:
 		return (tex as CanvasTexture).diffuse_texture
 	return tex
+
+
+static func _tipo_material(archivo: String) -> float:
+	if archivo in ["gran_arbol.png", "ruinas/primer_arbol.png", "kitovu/raiz_gigante.png", "kitovu/tronco.png", "casa_seta.png", "sello_raices.png", "gruta/altar_corteza.png"]:
+		return 3.0
+	if archivo.ends_with("yunque.png") or archivo.ends_with("diapason.png") or archivo.ends_with("espejo.png") or archivo.ends_with("espejo_alto.png") or archivo in [
+		"observatorio/telescopio.png", "observatorio/campanas.png", "observatorio/bobina.png",
+		"desfiladero/vagoneta.png", "mji_jiwe/horno.png", "galerias/reja.png", "galerias/parachoques.png",
+		"fundicion/bloque.png", "fundicion/cabrestante.png", "fundicion/compuerta.png",
+		"mirador/reloj.png", "jardin/prisma.png", "horizonte/pilar.png", "horizonte/candado.png",
+	]:
+		return 2.0
+	if archivo.ends_with("puesto.png") or archivo in [
+		"kitovu/carro.png", "embarcadero/grua.png", "raiz/paso/armario.png", "estanterias/escalera.png",
+		"granero.png", "casa_barcas.png", "palafito.png", "horreo.png", "puesto_tinta.png",
+		"jardin/pergola.png", "jardin/celosia.png", "dunas/vela.png", "seccion/atril.png", "estanterias/atril.png",
+	]:
+		return 1.0
+	return 0.0
 
 
 func _textura_normal(s_tex: Texture2D, base_tex: Texture2D) -> Texture2D:

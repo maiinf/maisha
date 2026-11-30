@@ -63,7 +63,8 @@ const DE_PIE := ["brasero.gd", "fogata.gd", "farol.gd", "farol_runico.gd", "eco_
 	"bobina.gd", "saa.gd", "grimorio_tinta.gd", "rasgos_maisha.gd", "kimya.gd", "roca_mineral.gd", "escarcha.gd",
 	"piedra_recuerdo.gd", "primer_arbol.gd", "buibui.gd", "guardian.gd", "kambare.gd", "mamba.gd",
 	"cangrejo.gd", "rescoldo.gd", "espinas_paso.gd", "gallina_perdida.gd", "barca_bata.gd", "chispa_golpe.gd",
-	"nyundo.gd", "popo.gd", "pluma_cuchilla.gd", "corazon_meteorito.gd", "puerta_triple.gd", "poste_farol.gd"]
+	"nyundo.gd", "popo.gd", "pluma_cuchilla.gd", "corazon_meteorito.gd", "puerta_triple.gd", "poste_farol.gd",
+	"kengele.gd", "kifaru.gd", "kipanga.gd"]
 const VENTANA := Vector2i(320, 288)       # píxeles de cada ventanita (cubre tenazas de Nyundo y ondas de Popo)
 const VENTANA_PIE := Vector2(160, 176)     # dónde cae el pie del objeto dentro de la ventanita
 const VENTANAS := 14                      # como mucho, las de los 14 objetos de pie más cerca de la cámara
@@ -73,37 +74,114 @@ const LADO_CAPA := 1024            # píxeles de la capa de suelo (64 m alrededo
 ## «agua» es la máscara del mapa (1 píxel por casilla).
 const SOMBREADOR_CAPA := """
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert;
 uniform sampler2D capa : filter_nearest;
 uniform sampler2D agua : filter_linear;
+uniform sampler2D penas_mask : filter_linear;
 uniform vec2 origen = vec2(0.0);
 uniform vec2 casillas = vec2(1.0);
 uniform float lado = 1024.0;
 uniform float hundido = 0.0;
 uniform float hay_agua = 1.0;
+uniform float hay_penas_mask = 0.0;
 uniform float es_escoria = 0.0;
+uniform float tipo_liquido = 0.0; // 0: agua clara, 1: escoria, 2: tinta, 3: estanque ocaso
 void fragment() {
 	vec3 c = texture(capa, UV).rgb;
 	vec3 emision = vec3(0.0);
+	float rugosidad = 0.94;
+	float especular = 0.08;
+	vec2 px = origen + UV * lado;
+	vec2 uv_mapa = px / 16.0 / casillas;
+	if (hundido < 0.5 && hay_penas_mask > 0.5) {
+		float cerca_pena = texture(penas_mask, uv_mapa).r;
+		c *= mix(1.0, 0.78, smoothstep(0.04, 0.52, cerca_pena));
+	}
 	if (hay_agua > 0.5) {
-		vec2 px = origen + UV * lado;
 		// (la máscara, suavizada y con un temblor, para que la orilla sea curva como la pintada y no en escalones)
 		float temblor = sin(px.x * 0.37 + px.y * 0.21) * 0.06 + sin(px.y * 0.53 - px.x * 0.17) * 0.05;
-		float es_agua = texture(agua, px / 16.0 / casillas).r + temblor;
+		float es_agua = texture(agua, uv_mapa).r + temblor;
 		if (hundido < 0.5 && es_agua > 0.5) { discard; }
-		if (hundido > 0.5 && es_agua <= 0.5) { discard; }
-		if (hundido > 0.5) {
-			float orilla = smoothstep(0.5, 0.72, es_agua);
+		if (hundido > 0.5 && es_agua <= 0.04) { discard; }
+		if (hundido < 0.5) {
+			// Labio del terreno junto al agua o resplandor incandescente sobre el pretil de la escoria
 			if (es_escoria > 0.5) {
-				float pulso = 0.5 + 0.5 * sin(px.x * 0.05 + TIME * 1.1) * cos(px.y * 0.06 - TIME * 0.8);
-				c = c * (1.0 + 0.14 * pulso) + vec3(0.14, 0.04, 0.0) * smoothstep(0.5, 1.0, pulso);
-				c *= mix(0.62, 1.0, orilla);
-				emision = c * 0.15 * orilla;
+				float calidez = smoothstep(0.24, 0.50, es_agua);
+				float latido_borde = 0.85 + 0.15 * sin(TIME * 2.2 + px.x * 0.04);
+				c += vec3(0.22, 0.08, 0.01) * calidez * latido_borde;
+				emision += vec3(0.14, 0.045, 0.005) * calidez * latido_borde;
 			} else {
-				float brillo = sin(px.x * 0.07 + TIME * 1.3) * sin(px.y * 0.11 - TIME * 0.9);
-				c = mix(c, vec3(0.08, 0.16, 0.24), 0.22) + vec3(0.05, 0.07, 0.08) * smoothstep(0.75, 1.0, brillo);
-				// junto a la orilla, la sombra del borde (se nota que el agua está más abajo)
-				c *= mix(0.55, 1.0, orilla);
+				float filo_piedra = smoothstep(0.32, 0.45, es_agua) * (1.0 - smoothstep(0.45, 0.50, es_agua));
+				float humedad = smoothstep(0.45, 0.50, es_agua);
+				c = c * (1.0 + 0.08 * filo_piedra) * mix(1.0, 0.84, humedad);
+			}
+		} else {
+			if (es_agua < 0.51) {
+				// Talud / canto vertical sumergido entre la cota 0 y el líquido (-0.35 m), eliminando huecos negros
+				float h_muro = clamp((es_agua - 0.14) / 0.37, 0.0, 1.0);
+				if (es_escoria > 0.5) {
+					vec3 roca_forja = mix(vec3(0.16, 0.08, 0.06), vec3(0.48, 0.18, 0.05), h_muro * h_muro);
+					c = mix(c * 0.32, roca_forja, 0.78);
+					emision = vec3(0.26, 0.07, 0.01) * pow(h_muro, 2.2);
+				} else if (tipo_liquido > 2.5) {
+					vec3 sillar_ocaso = mix(vec3(0.28, 0.18, 0.22), vec3(0.16, 0.10, 0.16), h_muro);
+					c = mix(c * 0.48, sillar_ocaso, 0.68);
+				} else if (tipo_liquido > 1.5) {
+					vec3 sillar_tinta = mix(vec3(0.22, 0.22, 0.30), vec3(0.08, 0.08, 0.15), h_muro);
+					c = mix(c * 0.45, sillar_tinta, 0.72);
+				} else {
+					vec3 ribera = mix(vec3(0.24, 0.22, 0.18), vec3(0.10, 0.15, 0.16), h_muro);
+					c = mix(c * 0.52, ribera, 0.62);
+				}
+				rugosidad = 0.88;
+				especular = 0.12;
+			} else {
+				float orilla = smoothstep(0.51, 0.76, es_agua);
+				float onda_orilla = 0.5 + 0.5 * sin(es_agua * 26.0 - TIME * 2.4 + sin(px.x * 0.12 + px.y * 0.09) * 2.0);
+				float espuma = (1.0 - smoothstep(0.51, 0.62, es_agua)) * step(0.46, onda_orilla);
+				if (es_escoria > 0.5) {
+					float lum_e = dot(c, vec3(0.299, 0.587, 0.114));
+					float es_magma = smoothstep(0.36, 0.68, lum_e);
+					float pulso = 0.5 + 0.5 * sin(px.x * 0.055 + TIME * 1.3) * cos(px.y * 0.065 - TIME * 0.95);
+					vec3 magma = c * (1.0 + 0.18 * pulso) + vec3(0.18, 0.06, 0.0) * smoothstep(0.45, 1.0, pulso);
+					vec3 costra = c * 0.82;
+					c = mix(costra, magma, es_magma) * mix(0.68, 1.0, orilla);
+					c += vec3(0.32, 0.12, 0.02) * espuma * 0.55;
+					emision = (c * 0.34 * es_magma + vec3(0.14, 0.04, 0.0) * espuma) * mix(0.55, 1.0, orilla);
+					rugosidad = mix(0.90, 0.48, es_magma);
+					especular = mix(0.10, 0.28, es_magma);
+				} else if (tipo_liquido > 2.5) {
+					// Estanque del Valle del Ocaso: reflejo crepuscular ámbar-malva y estelas horizontales suaves
+					float u_onda = px.x * 0.045 + sin(px.y * 0.24 + TIME * 0.9) * 1.8;
+					float v_onda = px.y * 0.34 - TIME * 1.15;
+					float rizo = 0.5 + 0.5 * sin(v_onda + sin(u_onda) * 2.2);
+					float destello = smoothstep(0.86, 0.99, rizo) * (0.5 + 0.5 * sin(px.x * 0.11 - TIME * 1.6));
+					c = mix(c, vec3(0.28, 0.14, 0.26), 0.18) + vec3(0.20, 0.13, 0.06) * destello;
+					c = mix(c, vec3(0.98, 0.84, 0.62), espuma * 0.36);
+					c *= mix(0.62, 1.0, orilla);
+					emision = vec3(0.07, 0.04, 0.02) * destello;
+					rugosidad = 0.22;
+					especular = 0.50;
+				} else if (tipo_liquido > 1.5) {
+					// Tinta viva de Sigilia: corriente horizontal satinada índigo-plata sin manchas redondas
+					float flujo = px.y * 0.38 + sin(px.x * 0.06 - TIME * 1.4 + sin(px.y * 0.19) * 1.5) * 1.7;
+					float hebra = smoothstep(0.88, 0.995, 0.5 + 0.5 * sin(flujo)) * (0.45 + 0.55 * cos(px.x * 0.09 - TIME * 1.8));
+					c = mix(c, vec3(0.06, 0.07, 0.16), 0.16) + vec3(0.14, 0.16, 0.26) * hebra;
+					c = mix(c, vec3(0.68, 0.72, 0.88), espuma * 0.32);
+					c *= mix(0.58, 1.0, orilla);
+					rugosidad = 0.24;
+					especular = 0.48;
+				} else {
+					// Agua cristalina de ríos y lagos: rizos horizontales fluidos y espuma nacarada en la orilla
+					float r1 = sin(px.y * 0.32 - TIME * 1.35 + sin(px.x * 0.07 + TIME * 0.8) * 1.9);
+					float r2 = cos(px.x * 0.10 - TIME * 1.1 + px.y * 0.18);
+					float brillo = smoothstep(0.80, 0.99, r1 * 0.72 + r2 * 0.28);
+					c = mix(c, vec3(0.06, 0.22, 0.30), 0.20) + vec3(0.16, 0.21, 0.23) * brillo;
+					c = mix(c, vec3(0.88, 0.97, 1.0), espuma * 0.46);
+					c *= mix(0.58, 1.0, orilla);
+					rugosidad = 0.20;
+					especular = 0.54;
+				}
 			}
 		}
 	} else if (hundido > 0.5) {
@@ -111,7 +189,8 @@ void fragment() {
 	}
 	ALBEDO = c;
 	EMISSION = emision;
-	ROUGHNESS = 1.0;
+	ROUGHNESS = rugosidad;
+	SPECULAR = especular;
 }
 """
 ## Ventanita de pie (Rasgos / efectos con código): deshace el alfa premultiplicado del SubViewport para no oscurecer brillos
@@ -139,30 +218,138 @@ void fragment() {
 ## El suelo lejano (todo el mapa): igual, pero con el suelo pintado y la máscara a la medida del mapa
 const SOMBREADOR_LEJANO := """
 shader_type spatial;
-render_mode diffuse_lambert, specular_disabled;
+render_mode diffuse_lambert;
 uniform sampler2D suelo : filter_nearest, source_color;
 uniform sampler2D agua : filter_linear;
+uniform sampler2D penas_mask : filter_linear;
 uniform float hundido = 0.0;
+uniform float hay_penas_mask = 0.0;
 uniform float es_escoria = 0.0;
+uniform float tipo_liquido = 0.0;
 uniform vec4 tinte : source_color = vec4(1.0);
 void fragment() {
 	float es_agua = texture(agua, UV).r;
 	if (hundido < 0.5 && es_agua > 0.5) { discard; }
-	if (hundido > 0.5 && es_agua <= 0.5) { discard; }
+	if (hundido > 0.5 && es_agua <= 0.04) { discard; }
 	vec3 c = texture(suelo, UV).rgb * tinte.rgb;
 	vec3 emision = vec3(0.0);
+	float rugosidad = 0.94;
+	float especular = 0.08;
+	if (hundido < 0.5 && hay_penas_mask > 0.5) {
+		float cerca_pena = texture(penas_mask, UV).r;
+		c *= mix(1.0, 0.78, smoothstep(0.04, 0.52, cerca_pena));
+	}
 	if (hundido > 0.5) {
-		float orilla = smoothstep(0.5, 0.72, es_agua);
-		if (es_escoria > 0.5) {
-			c = c * 1.08 * mix(0.62, 1.0, orilla);
-			emision = c * 0.14 * orilla;
+		if (es_agua < 0.51) {
+			float h_muro = clamp((es_agua - 0.14) / 0.37, 0.0, 1.0);
+			if (es_escoria > 0.5) {
+				c = mix(c * 0.32, mix(vec3(0.16, 0.08, 0.06), vec3(0.48, 0.18, 0.05), h_muro * h_muro) * tinte.rgb, 0.78);
+				emision = vec3(0.24, 0.06, 0.01) * pow(h_muro, 2.2);
+			} else {
+				c *= mix(0.42, 0.68, h_muro);
+			}
 		} else {
-			c = mix(c, vec3(0.08, 0.16, 0.24) * tinte.rgb, 0.22) * mix(0.55, 1.0, orilla);
+			float orilla = smoothstep(0.51, 0.76, es_agua);
+			if (es_escoria > 0.5) {
+				float lum_e = dot(c, vec3(0.299, 0.587, 0.114));
+				float es_magma = smoothstep(0.32, 0.64, lum_e);
+				c = c * mix(0.86, 1.12, es_magma) * mix(0.66, 1.0, orilla);
+				emision = c * 0.30 * es_magma * orilla;
+				rugosidad = 0.55;
+			} else if (tipo_liquido > 2.5) {
+				c = mix(c, vec3(0.26, 0.14, 0.28) * tinte.rgb, 0.20) * mix(0.62, 1.0, orilla);
+				rugosidad = 0.24;
+				especular = 0.45;
+			} else if (tipo_liquido > 1.5) {
+				c = mix(c, vec3(0.07, 0.08, 0.18) * tinte.rgb, 0.18) * mix(0.58, 1.0, orilla);
+				rugosidad = 0.26;
+				especular = 0.44;
+			} else {
+				c = mix(c, vec3(0.07, 0.20, 0.28) * tinte.rgb, 0.22) * mix(0.58, 1.0, orilla);
+				rugosidad = 0.22;
+				especular = 0.48;
+			}
 		}
 	}
 	ALBEDO = c;
 	EMISSION = emision;
-	ROUGHNESS = 1.0;
+	ROUGHNESS = rugosidad;
+	SPECULAR = especular;
+}
+"""
+## Relieve pixel-art, oclusión vertical y bisel superior para las peñas, muros de roca y setos («0»)
+const SOMBREADOR_PENAS := """
+shader_type spatial;
+render_mode diffuse_lambert;
+uniform sampler2D suelo : filter_nearest, source_color;
+uniform vec4 tinte : source_color = vec4(1.0);
+uniform float alto_pena = 1.25;
+varying float v_altura;
+varying vec3 v_norm_local;
+varying vec3 v_tan_vista;
+varying vec3 v_bitan_vista;
+void vertex() {
+	v_altura = VERTEX.y;
+	v_norm_local = NORMAL;
+	vec3 eje_u = (abs(NORMAL.y) > 0.5) ? vec3(1.0, 0.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), NORMAL));
+	vec3 eje_v = (abs(NORMAL.y) > 0.5) ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+	v_tan_vista = normalize((MODELVIEW_MATRIX * vec4(eje_u, 0.0)).xyz);
+	v_bitan_vista = normalize((MODELVIEW_MATRIX * vec4(eje_v, 0.0)).xyz);
+}
+void fragment() {
+	vec3 c = texture(suelo, UV).rgb;
+	vec2 paso = 1.0 / vec2(textureSize(suelo, 0));
+	float lx0 = dot(texture(suelo, UV - vec2(paso.x, 0.0)).rgb, vec3(0.333));
+	float lx1 = dot(texture(suelo, UV + vec2(paso.x, 0.0)).rgb, vec3(0.333));
+	float ly0 = dot(texture(suelo, UV - vec2(0.0, paso.y)).rgb, vec3(0.333));
+	float ly1 = dot(texture(suelo, UV + vec2(0.0, paso.y)).rgb, vec3(0.333));
+	float dx = clamp((lx0 - lx1) * 1.8, -0.65, 0.65);
+	float dy = clamp((ly0 - ly1) * 1.8, -0.65, 0.65);
+	NORMAL = normalize(NORMAL + (v_tan_vista * dx + v_bitan_vista * dy) * 0.34);
+	float h_rel = clamp(v_altura / max(alto_pena, 0.25), 0.0, 1.0);
+	float ao_muro = (abs(v_norm_local.y) < 0.5) ? mix(0.80, 1.04, pow(h_rel, 0.72)) : 1.03;
+	float micro_rel = clamp(1.0 + (dx * 0.06 + dy * 0.08), 0.90, 1.10);
+	ALBEDO = c * tinte.rgb * ao_muro * micro_rel;
+	ROUGHNESS = 0.88;
+	SPECULAR = 0.14;
+}
+"""
+const SOMBREADOR_MOTA := """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+void vertex() {
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
+		INV_VIEW_MATRIX[0],
+		INV_VIEW_MATRIX[1],
+		INV_VIEW_MATRIX[2],
+		MODEL_MATRIX[3]
+	);
+	MODELVIEW_MATRIX = MODELVIEW_MATRIX * mat4(
+		vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0),
+		vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0),
+		vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0),
+		vec4(0.0, 0.0, 0.0, 1.0)
+	);
+}
+void fragment() {
+	float d = length(UV * 2.0 - 1.0);
+	if (d > 1.0) { discard; }
+	float nucleo = smoothstep(0.48, 0.0, d);
+	float halo = pow(1.0 - d, 2.2);
+	ALBEDO = mix(COLOR.rgb, vec3(1.0, 0.99, 0.94), nucleo * 0.65);
+	ALPHA = COLOR.a * (halo * 0.65 + nucleo * 0.55);
+}
+"""
+const SOMBREADOR_HAZ := """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+void fragment() {
+	float fx = pow(sin(clamp(UV.x, 0.0, 1.0) * 3.14159265), 1.8);
+	float fy = pow(sin(clamp(UV.y, 0.0, 1.0) * 3.14159265), 1.35);
+	float v = fx * fy;
+	if (v <= 0.003) { discard; }
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a * v;
 }
 """
 const HONDO_AGUA := 0.35             # metros que baja el agua
@@ -170,6 +357,7 @@ const LETRAS_AGUA := "~\\"
 ## Dibujos de pantalla (por su script): van a la capa de pantalla, con sus hijos
 const DE_PANTALLA := ["ambiente.gd", "nevada.gd", "ventisca.gd", "luz_sol.gd"]
 const EDIFICIOS := preload("res://scripts/mundo/hd2d/edificios_hd2d.gd")
+const COLOSOS := preload("res://scripts/mundo/hd2d/colosos_hd2d.gd")
 
 var escena: Node2D
 var region: Node2D
@@ -177,20 +365,24 @@ var camara: Camera3D
 var sol: DirectionalLight3D
 var _gemelos := {}                 # id del dibujo 2D -> [nodo, gemelo 3D, ancla, z, edificio]
 var _edificios: EDIFICIOS = EDIFICIOS.new()
+var _colosos: COLOSOS = COLOSOS.new()
 var _maisha: Node2D
 var _foco := Vector3.ZERO
 var _alto_pena := ALTO_PENA
 var _mats_capa: Array[ShaderMaterial] = []
 var _plano_agua: MeshInstance3D
 var _mascara_agua: ImageTexture
+var _mascara_penas: ImageTexture
 var _es_escoria := false
+var _tipo_liquido := 0.0
 var _suelos_lejanos: Array[ShaderMaterial] = []
-var _mat_penas: StandardMaterial3D
+var _mat_penas: ShaderMaterial
 var _entorno: Environment
 var _fondo_base := Color.BLACK
 var _mod_escena := Color.WHITE
 var _moduladores: Array[CanvasModulate] = []
 var _luces_2d: Array[PointLight2D] = []
+var _luces_3d: Array[OmniLight3D] = []
 var _luz_muros: OmniLight3D
 var _canales := {}                 # id de cada dibujo -> [dibujo, su canal de antes] (para devolverlo al apagar)
 var _capa_suelo: SubViewport
@@ -204,9 +396,13 @@ var _mascara_antes := 0xFFFFFFFF
 var _motas_mm: MultiMesh
 var _motas_datos: Array = []
 var _motas_t := 0.0
+var _haces_mm: MultiMesh = null
+var _haces_datos: Array = []
+var _haces_col := Color.WHITE
 var _sol_ocaso: Node = null
 var _rayos_mesh: ImmediateMesh = null
 var _rayos_mi: MeshInstance3D = null
+var _rayos_empezado := false
 var _pasarelas_mesh: ImmediateMesh = null
 var _pasarelas_mi: MeshInstance3D = null
 var _pasarelas_nodos: Array[Node] = []
@@ -226,6 +422,7 @@ func _ready() -> void:
 	_crear_camara()
 	_crear_capas()
 	_crear_motas()
+	_crear_haces()
 	_crear_efectos_jardin()
 	_crear_noche_jioni()
 	for n in _todos(escena):
@@ -252,9 +449,24 @@ func _crear_ambiente() -> void:
 	_fondo_base = Color(0.11, 0.14, 0.34) if _es_jioni_noche else (Color.BLACK if region == null else RenderingServer.get_default_clear_color())
 	entorno.background_color = _fondo_base
 	_entorno = entorno
+	var mundo_n := String(region.get("mundo")) if region != null and region.get("mundo") else "raiz"
+	var mapa_n := String(region.get("mapa")) if region != null else ""
 	entorno.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	entorno.ambient_light_color = Color(1, 1, 1)
-	entorno.ambient_light_energy = 0.4     # (medido: con esto y el sol, el suelo al sol sale igual de claro que en 2D)
+	if _es_jioni_noche:
+		entorno.ambient_light_color = Color(0.78, 0.86, 1.0)
+		entorno.ambient_light_energy = 0.38
+	elif mundo_n == "ocaso":
+		entorno.ambient_light_color = Color(0.99, 0.92, 0.96)
+		entorno.ambient_light_energy = 0.39
+	elif mundo_n == "sigilia":
+		entorno.ambient_light_color = Color(0.93, 0.96, 1.0)
+		entorno.ambient_light_energy = 0.39
+	elif mundo_n == "asterhaul":
+		entorno.ambient_light_color = Color(1.0, 0.94, 0.89) if mapa_n in ["fundicion_escoria", "nucleo_estrella"] else Color(0.99, 0.96, 0.93)
+		entorno.ambient_light_energy = 0.39
+	else:
+		entorno.ambient_light_color = Color(0.96, 0.99, 0.96)
+		entorno.ambient_light_energy = 0.39
 	entorno.tonemap_mode = Environment.TONE_MAPPER_LINEAR      # (los colores del pixel art, tal cual)
 	entorno.fog_enabled = false        # (la niebla aclaraba los oscuros: la del juego ya la pinta la capa de pantalla)
 	entorno.glow_enabled = false
@@ -263,16 +475,31 @@ func _crear_ambiente() -> void:
 	add_child(mundo)
 	sol = DirectionalLight3D.new()
 	sol.shadow_enabled = true
-	var es_ocaso := region != null and String(region.get("mundo")) == "ocaso"
+	sol.shadow_blur = 1.35
+	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sol.directional_shadow_blend_splits = true
+	var es_ocaso := mundo_n == "ocaso"
 	if _es_jioni_noche:
-		sol.light_energy = 0.22
+		sol.light_energy = 0.23
 		sol.light_color = Color(0.64, 0.76, 1.0)
 		sol.rotation_degrees = Vector3(-44.0, 28.0, 0.0)
+	elif es_ocaso:
+		sol.light_energy = 0.28
+		sol.light_color = Color(1.0, 0.86, 0.68)
+		sol.rotation_degrees = _angulo_sol_ocaso()
+	elif mundo_n == "sigilia":
+		sol.light_energy = 0.28
+		sol.light_color = Color(0.96, 0.98, 1.0)
+		sol.rotation_degrees = Vector3(-50, -35, 0)
+	elif mundo_n == "asterhaul":
+		sol.light_energy = 0.28
+		sol.light_color = Color(1.0, 0.90, 0.76) if mapa_n in ["fundicion_escoria", "nucleo_estrella"] else Color(1.0, 0.93, 0.82)
+		sol.rotation_degrees = Vector3(-50, -35, 0)
 	else:
-		sol.light_energy = 0.26 if es_ocaso else 0.27
-		sol.light_color = Color(1.0, 0.88, 0.72) if es_ocaso else Color(1.0, 0.95, 0.86)
-		sol.rotation_degrees = _angulo_sol_ocaso() if es_ocaso else Vector3(-50, -35, 0)          # (desde arriba a la izquierda y algo por detrás: sombras hacia delante y a la derecha, como las pintadas)
-	sol.directional_shadow_max_distance = 60.0
+		sol.light_energy = 0.28
+		sol.light_color = Color(1.0, 0.96, 0.85)
+		sol.rotation_degrees = Vector3(-50, -35, 0)          # (desde arriba a la izquierda y algo por detrás: sombras hacia delante y a la derecha, como las pintadas)
+	sol.directional_shadow_max_distance = 52.0
 	add_child(sol)
 	# (en cuevas o de noche, un resplandor suave alrededor de Maisha solo sobre los muros para que la roca cercana se distinga)
 	_luz_muros = OmniLight3D.new()
@@ -283,6 +510,15 @@ func _crear_ambiente() -> void:
 	_luz_muros.light_energy = 0.65
 	_luz_muros.visible = false
 	add_child(_luz_muros)
+	# Pool de luces puntuales 3D reales (solo en capa 2: peñas, edificios 3D y reflejo de agua, sin sobreexponer _capa_suelo)
+	for _i in 6:
+		var ol := OmniLight3D.new()
+		ol.light_cull_mask = 2
+		ol.omni_attenuation = 1.45
+		ol.shadow_enabled = false
+		ol.visible = false
+		add_child(ol)
+		_luces_3d.append(ol)
 
 
 # --- El suelo y las peñas -------------------------------------------------------------------------------------
@@ -298,16 +534,35 @@ func _crear_suelo() -> void:
 		return
 	var tex := _textura_suelo()
 	var mapa_n := String(region.get("mapa"))
+	var mundo_n := String(region.get("mundo")) if region.get("mundo") else "raiz"
 	_es_escoria = mapa_n in ["fundicion_escoria", "nucleo_estrella"]
+	if _es_escoria:
+		_tipo_liquido = 1.0
+	elif mundo_n == "ocaso":
+		_tipo_liquido = 3.0
+	elif mapa_n == "canal_tinta":
+		_tipo_liquido = 2.0
+	else:
+		_tipo_liquido = 0.0
 	_alto_pena = float(ALTO_MAPA.get(mapa_n, ALTO_PENA * (2.0 if mapa_n in PARED_DOBLE else 1.0)))
 	var filas: PackedStringArray = region.get("_filas")
 	var ancho: float = filas[0].length()
 	var alto: float = filas.size()
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = tex
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	mat.roughness = 1.0
+	var sh_penas := Shader.new()
+	sh_penas.code = SOMBREADOR_PENAS
+	var mat := ShaderMaterial.new()
+	mat.shader = sh_penas
+	mat.set_shader_parameter("suelo", tex)
+	mat.set_shader_parameter("alto_pena", _alto_pena)
 	_mat_penas = mat
+	var tiene_penas := not (mapa_n in SIN_PENAS)
+	var img_penas := Image.create(int(ancho), int(alto), false, Image.FORMAT_L8)
+	if tiene_penas:
+		for py in filas.size():
+			for px in filas[py].length():
+				if _es_pena(filas, px, py):
+					img_penas.set_pixel(px, py, Color.WHITE)
+	_mascara_penas = ImageTexture.create_from_image(img_penas)
 	# el suelo: una sola malla del tamaño del mapa con el suelo pintado (con el agujero del agua o escoria) y, debajo, lo hundido
 	var plano := PlaneMesh.new()
 	plano.size = Vector2(ancho, alto)
@@ -320,6 +575,9 @@ func _crear_suelo() -> void:
 		m.set_shader_parameter("suelo", tex)
 		m.set_shader_parameter("hundido", hundido)
 		m.set_shader_parameter("es_escoria", 1.0 if _es_escoria else 0.0)
+		m.set_shader_parameter("tipo_liquido", _tipo_liquido)
+		m.set_shader_parameter("penas_mask", _mascara_penas)
+		m.set_shader_parameter("hay_penas_mask", 1.0 if tiene_penas else 0.0)
 		_suelos_lejanos.append(m)
 		var suelo := MeshInstance3D.new()
 		suelo.mesh = plano
@@ -438,17 +696,22 @@ func _crear_capas() -> void:
 	plano.size = Vector2(LADO_CAPA * PX, LADO_CAPA * PX)
 	var hay_agua := _mascara_agua != null
 	var agua_tex: Texture2D = _mascara_agua if hay_agua else ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_L8))
+	var tiene_penas_c := region != null and not (String(region.get("mapa")) in SIN_PENAS) and _mascara_penas != null
+	var penas_tex: Texture2D = _mascara_penas if tiene_penas_c else ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_L8))
 	var capas_hundido: Array = [0.0, 1.0] if hay_agua else [0.0]
 	for hundido: float in capas_hundido:
 		var mat := ShaderMaterial.new()
 		mat.shader = sombreador
 		mat.set_shader_parameter("capa", _capa_suelo.get_texture())
 		mat.set_shader_parameter("agua", agua_tex)
+		mat.set_shader_parameter("penas_mask", penas_tex)
 		mat.set_shader_parameter("casillas", Vector2(_mascara_agua.get_width(), _mascara_agua.get_height()) if hay_agua else Vector2.ONE)
 		mat.set_shader_parameter("lado", float(LADO_CAPA))
 		mat.set_shader_parameter("hundido", hundido)
 		mat.set_shader_parameter("hay_agua", 1.0 if hay_agua else 0.0)
+		mat.set_shader_parameter("hay_penas_mask", 1.0 if tiene_penas_c else 0.0)
 		mat.set_shader_parameter("es_escoria", 1.0 if _es_escoria else 0.0)
+		mat.set_shader_parameter("tipo_liquido", _tipo_liquido)
 		_mats_capa.append(mat)
 		var p := MeshInstance3D.new()
 		p.mesh = plano
@@ -456,6 +719,7 @@ func _crear_capas() -> void:
 		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(p)
 		if hundido > 0.5:
+			p.layers = 3
 			_plano_agua = p
 		else:
 			_plano_capa = p
@@ -595,7 +859,17 @@ func _exit_tree() -> void:
 	for par in _canales.values():
 		if is_instance_valid(par[0]):
 			(par[0] as CanvasItem).visibility_layer = par[1]
+	_suelos_lejanos.clear()
+	_mats_capa.clear()
+	_luces_3d.clear()
+	_mat_penas = null
+	_mascara_agua = null
+	_mascara_penas = null
+	_motas_mm = null
+	_haces_mm = null
+	_estrellas_mm = null
 	_edificios.limpiar()
+	_colosos.limpiar()
 
 
 # --- La cámara ------------------------------------------------------------------------------------------------
@@ -633,7 +907,8 @@ func _colocar_camara(suave: float) -> void:
 		var z_max := tam.y - 9.0
 		_foco.z = tam.y / 2.0 if z_min >= z_max else clampf(_foco.z, z_min, z_max)
 	var atras := camara.global_transform.basis.z * CAMARA_DISTANCIA
-	camara.global_position = _foco + atras
+	var sac := Impacto.sacudida * PX
+	camara.global_position = _foco + Vector3(sac.x, 0.0, sac.y) + atras
 
 
 func _al_suelo(p: Vector2) -> Vector3:
@@ -700,9 +975,13 @@ func _registrar(n: Node) -> void:
 	if _gemelos.has(n.get_instance_id()):
 		return
 	var edif := "__plataforma__" if plat else _edificios.nombre_catalogo(n as Node2D)
+	if edif == "" and COLOSOS.es_coloso(n):
+		edif = "__coloso__"
 	var g: GeometryInstance3D
 	if plat:
 		g = _crear_plataforma_gemelo()
+	elif edif == "__coloso__":
+		g = _colosos.crear_gemelo()
 	elif edif != "":
 		g = _edificios.crear_gemelo()
 	else:
@@ -875,6 +1154,8 @@ func _process(_delta: float) -> void:
 		var edif := String(par[4])
 		if edif == "__plataforma__":
 			_copiar_plataforma(n, g as MeshInstance3D)
+		elif edif == "__coloso__":
+			_colosos.copiar(n, g as MeshInstance3D, par[2], par[3], _visible(n), _al_suelo(par[2].global_position), _tinte_sprite(n), _alfa_efectiva(n))
 		elif edif != "":
 			_edificios.copiar(n, g as MeshInstance3D, par[2], par[3], _visible(n), _al_suelo(par[2].global_position), _tinte_sprite(n))
 		else:
@@ -882,6 +1163,8 @@ func _process(_delta: float) -> void:
 	_colocar_camara(0.12)
 	_mover_capas()
 	_actualizar_motas(_delta)
+	_actualizar_haces()
+	_actualizar_luces_3d()
 	_actualizar_efectos_jardin()
 	_actualizar_noche_jioni()
 	if sol and is_instance_valid(_sol_ocaso):
@@ -901,7 +1184,7 @@ func _process(_delta: float) -> void:
 	for m in _suelos_lejanos:
 		m.set_shader_parameter("tinte", mod)
 	if _mat_penas:
-		_mat_penas.albedo_color = mod
+		_mat_penas.set_shader_parameter("tinte", mod)
 	if _luz_muros:
 		var oscuro := clampf((0.8 - mod.get_luminance()) * 1.4, 0.0, 1.0)
 		_luz_muros.visible = oscuro > 0.05 and is_instance_valid(_maisha)
@@ -1082,53 +1365,56 @@ func _angulo_sol_ocaso() -> Vector3:
 			return Vector3(-36.0, 78.0, 0.0)    # sol al este -> sombras hacia el oeste
 
 
-## Partículas atmosféricas suaves por bioma en HD-2D (esporas, nieve fina, motas doradas o polvo mineral)
+## Partículas atmosféricas suaves por bioma en HD-2D (esporas, nieve fina, chispas de fragua o motas crepusculares)
 func _crear_motas() -> void:
 	if region == null:
 		return
 	var mapa := String(region.get("mapa"))
 	var mundo := String(region.get("mundo")) if region.get("mundo") else "raiz"
-	var col_a := Color("f0e088")
-	var col_b := Color("b4e070")
-	var vel_y := 0.25
+	var col_a := Color("f6e694")
+	var col_b := Color("a8e674")
+	var vel_y := 0.24
 	if mapa in ["paso_escarcha", "sendero_olvidado", "ruinas_primer_arbol"]:
-		col_a = Color("eef4ff")
-		col_b = Color("b6cde8")
-		vel_y = -0.35
+		col_a = Color("f2f7ff")
+		col_b = Color("acd0f4")
+		vel_y = -0.38
 	elif mapa == "observatorio_aurora":
-		col_a = Color("9ce8ff")
-		col_b = Color("ffe690")
+		col_a = Color("94eeff")
+		col_b = Color("ffe894")
 		vel_y = 0.22
 	elif mundo == "sigilia":
-		col_a = Color("edd694")
-		col_b = Color("b6a6dc")
+		col_a = Color("f2dc9c")
+		col_b = Color("bca8ec")
 		vel_y = 0.18
+	elif _es_escoria:
+		col_a = Color("ffda78")
+		col_b = Color("ff7434")
+		vel_y = 0.88
 	elif mundo == "asterhaul":
-		col_a = Color("ffcb72")
-		col_b = Color("d88450")
+		col_a = Color("ffcf78")
+		col_b = Color("df8852")
 		vel_y = 0.30
 	elif _es_jioni_noche:
-		col_a = Color("ffe284")
-		col_b = Color("a2d2ff")
+		col_a = Color("ffe48a")
+		col_b = Color("a6d6ff")
 		vel_y = 0.20
 	elif mundo == "ocaso":
-		col_a = Color("ffbe68")
-		col_b = Color("e8788a")
-		vel_y = 0.16
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.vertex_color_use_as_albedo = true
-	mat.no_depth_test = false
+		col_a = Color("ffc672")
+		col_b = Color("ee7e94")
+		vel_y = 0.17
+	var sh := Shader.new()
+	sh.code = SOMBREADOR_MOTA
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.085, 0.085)
+	quad.size = Vector2(0.18, 0.18)
 	quad.material = mat
 	_motas_mm = MultiMesh.new()
 	_motas_mm.transform_format = MultiMesh.TRANSFORM_3D
 	_motas_mm.use_colors = true
 	_motas_mm.mesh = quad
-	_motas_mm.instance_count = 34
+	var total := 52
+	_motas_mm.instance_count = total
 	var inst := MultiMeshInstance3D.new()
 	inst.multimesh = _motas_mm
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1136,13 +1422,15 @@ func _crear_motas() -> void:
 	add_child(inst)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261114
-	for i in 34:
+	for i in total:
 		var c := col_a.lerp(col_b, rng.randf())
+		var esc := rng.randf_range(0.55, 1.35)
 		_motas_datos.append({
-			"off": Vector3(rng.randf_range(-13.0, 13.0), rng.randf_range(0.35, 3.6), rng.randf_range(-10.0, 10.0)),
-			"vy": vel_y * rng.randf_range(0.6, 1.3),
+			"off": Vector3(rng.randf_range(-13.5, 13.5), rng.randf_range(0.25, 3.8), rng.randf_range(-10.5, 10.5)),
+			"vy": vel_y * rng.randf_range(0.6, 1.45),
 			"vx": rng.randf_range(-0.35, 0.35),
 			"fase": rng.randf() * TAU,
+			"esc": esc,
 			"col": c,
 		})
 	_actualizar_motas(0.0)
@@ -1156,23 +1444,164 @@ func _actualizar_motas(delta: float) -> void:
 		var d: Dictionary = _motas_datos[i]
 		var off: Vector3 = d["off"]
 		var fase: float = float(d["fase"])
-		var y := fposmod(off.y + _motas_t * float(d["vy"]), 3.4) + 0.3
-		var x := wrapf(off.x + _motas_t * float(d["vx"]) + sin(_motas_t * 0.9 + fase) * 0.45, -13.0, 13.0)
-		var z := wrapf(off.z + cos(_motas_t * 0.7 + fase) * 0.35, -10.0, 10.0)
-		var pulso := 0.25 + 0.45 * (0.5 + 0.5 * sin(_motas_t * 1.8 + fase))
-		var alt_a := clampf(minf(y - 0.3, 3.7 - y) * 1.4, 0.0, 1.0)
+		var esc: float = float(d["esc"])
+		var y := fposmod(off.y + _motas_t * float(d["vy"]), 3.6) + 0.22
+		var x := wrapf(off.x + _motas_t * float(d["vx"]) + sin(_motas_t * 0.9 + fase) * 0.45, -13.5, 13.5)
+		var z := wrapf(off.z + cos(_motas_t * 0.7 + fase) * 0.35, -10.5, 10.5)
+		var pulso := 0.32 + 0.56 * (0.5 + 0.5 * sin(_motas_t * 2.1 + fase))
+		var alt_a := clampf(minf(y - 0.22, 3.82 - y) * 1.35, 0.0, 1.0)
 		var col: Color = d["col"]
-		_motas_mm.set_instance_transform(i, Transform3D(Basis(), _foco + Vector3(x, y, z)))
+		_motas_mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * esc), _foco + Vector3(x, y, z)))
 		_motas_mm.set_instance_color(i, Color(col.r, col.g, col.b, pulso * alt_a))
 
 
-## Rayos volumétricos 3D (luz_jardin.gd, espejo_alto.gd, saa_mchanga.gd, jua_giza.gd), faroles de Jioni de noche y pasarelas sobre el Estanque
+## Haces volumétricos 3D suaves de sol, aurora, fragua o atardecer según el bioma
+func _crear_haces() -> void:
+	if region == null or _es_jioni_noche:
+		return
+	var mapa := String(region.get("mapa"))
+	var mundo := String(region.get("mundo")) if region.get("mundo") else "raiz"
+	if mapa in ["cueva_setas", "gruta_raices", "cueva_eco", "seccion_prohibida"]:
+		return
+	var alfa_base := 0.13
+	if mapa in ["paso_escarcha", "sendero_olvidado", "ruinas_primer_arbol"]:
+		_haces_col = Color(0.80, 0.92, 1.0, 0.11)
+	elif mapa == "observatorio_aurora":
+		_haces_col = Color(0.56, 0.95, 0.98, 0.14)
+	elif mundo == "sigilia":
+		_haces_col = Color(0.86, 0.88, 1.0, 0.10)
+	elif _es_escoria:
+		_haces_col = Color(1.0, 0.62, 0.22, 0.12)
+	elif mundo == "asterhaul":
+		_haces_col = Color(1.0, 0.80, 0.44, 0.11)
+	elif mundo == "ocaso":
+		_haces_col = Color(1.0, 0.78, 0.44, 0.15)
+	else:
+		_haces_col = Color(1.0, 0.95, 0.66, alfa_base)
+	var sh := Shader.new()
+	sh.code = SOMBREADOR_HAZ
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2.35, 11.5)
+	quad.material = mat
+	_haces_mm = MultiMesh.new()
+	_haces_mm.transform_format = MultiMesh.TRANSFORM_3D
+	_haces_mm.use_colors = true
+	_haces_mm.mesh = quad
+	var n_haces := 11
+	_haces_mm.instance_count = n_haces
+	var inst := MultiMeshInstance3D.new()
+	inst.multimesh = _haces_mm
+	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	inst.extra_cull_margin = 50.0
+	add_child(inst)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261125
+	for i in n_haces:
+		_haces_datos.append({
+			"off": Vector3(rng.randf_range(-13.0, 13.0), rng.randf_range(2.2, 3.4), rng.randf_range(-8.5, 7.5)),
+			"ancho": rng.randf_range(0.85, 1.55),
+			"fase": rng.randf() * TAU,
+			"vel": rng.randf_range(0.35, 0.75),
+		})
+	_actualizar_haces()
+
+
+func _actualizar_haces() -> void:
+	if _haces_mm == null or _haces_datos.is_empty():
+		return
+	var inclinacion_z := deg_to_rad(-28.0)
+	if is_instance_valid(_sol_ocaso):
+		var h_sol := int(_sol_ocaso.get("hora")) if _sol_ocaso.get("hora") != null else 0
+		match h_sol % 3:
+			0: inclinacion_z = deg_to_rad(-34.0)
+			1: inclinacion_z = deg_to_rad(-6.0)
+			_: inclinacion_z = deg_to_rad(34.0)
+	elif _es_escoria:
+		inclinacion_z = deg_to_rad(-10.0)
+	var base_rot := Basis().rotated(Vector3(1, 0, 0), deg_to_rad(-18.0)).rotated(Vector3(0, 0, 1), inclinacion_z)
+	var lum_mod := clampf(_mod_escena.get_luminance(), 0.25, 1.0)
+	for i in _haces_datos.size():
+		var d: Dictionary = _haces_datos[i]
+		var off: Vector3 = d["off"]
+		var fase: float = float(d["fase"])
+		var ancho_s: float = float(d["ancho"])
+		var x := wrapf(off.x + sin(_motas_t * 0.18 + fase) * 1.4, -14.5, 14.5)
+		var z := wrapf(off.z + cos(_motas_t * 0.14 + fase) * 0.9, -10.0, 9.0)
+		var respiro := 0.45 + 0.55 * (0.5 + 0.5 * sin(_motas_t * float(d["vel"]) + fase))
+		var b := base_rot.scaled(Vector3(ancho_s, 1.0, 1.0))
+		_haces_mm.set_instance_transform(i, Transform3D(b, _foco + Vector3(x, off.y, z)))
+		_haces_mm.set_instance_color(i, Color(_haces_col.r, _haces_col.g, _haces_col.b, _haces_col.a * respiro * lum_mod))
+
+
+## Sincroniza hasta 6 OmniLight3D con las luces puntuales 2D o fuentes cálidas cercanas para iluminar muros, edificios 3D y agua
+func _actualizar_luces_3d() -> void:
+	if _luces_3d.is_empty():
+		return
+	var candidatas: Array = []
+	for i in range(_luces_2d.size() - 1, -1, -1):
+		var l: PointLight2D = _luces_2d[i]
+		if not is_instance_valid(l):
+			_luces_2d.remove_at(i)
+			continue
+		if not l.enabled or not l.is_visible_in_tree() or l.texture == null:
+			continue
+		var p3 := _al_suelo(l.global_position)
+		var dist := p3.distance_to(_foco)
+		if dist > 24.0:
+			continue
+		var radio_m := clampf(l.texture.get_width() * 0.5 * l.texture_scale * PX, 2.2, 10.5)
+		candidatas.append([dist, p3 + Vector3(0.0, 1.15, 0.22), l.color, clampf(l.energy * 0.55, 0.18, 0.72), radio_m])
+	if candidatas.size() < _luces_3d.size():
+		for par in _gemelos.values():
+			var n: Node2D = par[0]
+			if not is_instance_valid(n) or not _visible(n):
+				continue
+			var edif := String(par[4])
+			var col_f := Color.BLACK
+			if edif in ["olvidado/brasero.png", "mji_jiwe/horno.png", "jardin/fuente.png", "horizonte/pilar.png"]:
+				col_f = Color(1.0, 0.76, 0.36)
+			elif edif == "observatorio/bobina.png":
+				col_f = Color(0.56, 0.90, 1.0)
+			elif edif == "galerias/geoda.png":
+				col_f = Color(1.0, 0.80, 0.34)
+			if col_f == Color.BLACK:
+				continue
+			var pf := _al_suelo(n.global_position)
+			var df := pf.distance_to(_foco)
+			if df <= 22.0:
+				candidatas.append([df, pf + Vector3(0.0, 1.05, 0.20), col_f, 0.42, 5.2])
+	for jf in escena.get_tree().get_nodes_in_group("jefes"):
+		if not is_instance_valid(jf) or not (jf is Node2D):
+			continue
+		var fj_v: Variant = jf.get("fase")
+		if fj_v != null and int(fj_v) == 0:
+			continue
+		var pj := _al_suelo((jf as Node2D).global_position)
+		var dj := pj.distance_to(_foco)
+		if dj <= 25.0:
+			candidatas.append([dj * 0.5, pj + Vector3(0.0, 1.8, 0.25), Color(0.95, 0.68, 1.0), 0.52, 8.5])
+	candidatas.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var pulso := 0.93 + 0.07 * sin(_motas_t * 4.2)
+	for idx in _luces_3d.size():
+		var ol: OmniLight3D = _luces_3d[idx]
+		if idx >= candidatas.size():
+			ol.visible = false
+			continue
+		var item: Array = candidatas[idx]
+		ol.visible = true
+		ol.global_position = item[1]
+		ol.light_color = item[2]
+		ol.light_energy = float(item[3]) * pulso
+		ol.omni_range = float(item[4])
+
+
+## Rayos y efectos volumétricos 3D (luz_jardin.gd, espejo_alto.gd, todos los jefes de los 4 mundos, faroles de Jioni de noche y pasarelas)
 func _crear_efectos_jardin() -> void:
 	if region == null:
 		return
 	var mapa_n := String(region.get("mapa"))
-	if not (mapa_n in ["jardin_faroles", "calzada_obeliscos", "horizonte_inmovil"] or _es_jioni_noche):
-		return
 	_rayos_mesh = ImmediateMesh.new()
 	var mat_r := StandardMaterial3D.new()
 	mat_r.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -1204,11 +1633,18 @@ func _crear_efectos_jardin() -> void:
 	add_child(_pasarelas_mi)
 
 
+func _asegurar_superficie(m: ImmediateMesh) -> void:
+	if m == _rayos_mesh and not _rayos_empezado:
+		_rayos_empezado = true
+		_rayos_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+
+
 func _cinta_3d(m: ImmediateMesh, a: Vector3, b: Vector3, ancho: float, col: Color, vertical := false) -> void:
 	var dir := b - a
 	dir.y = 0.0
 	if dir.length_squared() < 0.0001:
 		return
+	_asegurar_superficie(m)
 	var n := dir.normalized()
 	var off := Vector3(0.0, ancho * 0.5, 0.0) if vertical else Vector3(-n.z, 0.0, n.x) * (ancho * 0.5)
 	var v0 := a - off
@@ -1221,6 +1657,7 @@ func _cinta_3d(m: ImmediateMesh, a: Vector3, b: Vector3, ancho: float, col: Colo
 
 
 func _rect_suelo_3d(m: ImmediateMesh, x0: float, z0: float, x1: float, z1: float, y: float, col: Color) -> void:
+	_asegurar_superficie(m)
 	var a := Vector3(x0, y, z0)
 	var b := Vector3(x1, y, z0)
 	var c := Vector3(x1, y, z1)
@@ -1231,6 +1668,9 @@ func _rect_suelo_3d(m: ImmediateMesh, x0: float, z0: float, x1: float, z1: float
 
 
 func _disco_suelo_3d(m: ImmediateMesh, centro: Vector3, radio: float, col_centro: Color, col_borde: Color, segs := 16) -> void:
+	if segs <= 0:
+		return
+	_asegurar_superficie(m)
 	for i in segs:
 		var a0 := float(i) / float(segs) * TAU
 		var a1 := float(i + 1) / float(segs) * TAU
@@ -1245,6 +1685,9 @@ func _disco_suelo_3d(m: ImmediateMesh, centro: Vector3, radio: float, col_centro
 
 
 func _halo_vertical_3d(m: ImmediateMesh, centro: Vector3, radio: float, col_centro: Color, col_borde: Color, segs := 16) -> void:
+	if segs <= 0:
+		return
+	_asegurar_superficie(m)
 	for i in segs:
 		var a0 := float(i) / float(segs) * TAU
 		var a1 := float(i + 1) / float(segs) * TAU
@@ -1258,8 +1701,81 @@ func _halo_vertical_3d(m: ImmediateMesh, centro: Vector3, radio: float, col_cent
 		m.surface_add_vertex(p1)
 
 
+func _haz_libre_3d(m: ImmediateMesh, a: Vector3, b: Vector3, ancho: float, col: Color) -> void:
+	var dir := b - a
+	if dir.length_squared() < 0.0001:
+		return
+	_asegurar_superficie(m)
+	var n := dir.normalized()
+	var ref := Vector3(0.0, 0.0, 1.0) if absf(n.z) < 0.9 else Vector3(1.0, 0.0, 0.0)
+	var e1 := n.cross(ref).normalized() * (ancho * 0.5)
+	var e2 := n.cross(e1.normalized()).normalized() * (ancho * 0.5)
+	for off: Vector3 in [e1, e2]:
+		var v0 := a - off
+		var v1 := a + off
+		var v2 := b + off
+		var v3 := b - off
+		for v in [v0, v1, v2, v0, v2, v3]:
+			m.surface_set_color(col)
+			m.surface_add_vertex(v)
+
+
+func _anillo_3d(m: ImmediateMesh, centro: Vector3, radio: float, ancho: float, col: Color, segs := 28, inclinacion := Vector3.ZERO) -> void:
+	if segs <= 0:
+		return
+	_asegurar_superficie(m)
+	var b_rot := Basis.from_euler(inclinacion)
+	var r0 := maxf(0.02, radio - ancho * 0.5)
+	var r1 := radio + ancho * 0.5
+	for i in segs:
+		var a0 := float(i) / float(segs) * TAU
+		var a1 := float(i + 1) / float(segs) * TAU
+		var d0 := b_rot * Vector3(cos(a0), 0.0, sin(a0))
+		var d1 := b_rot * Vector3(cos(a1), 0.0, sin(a1))
+		var p0 := centro + d0 * r0
+		var p1 := centro + d0 * r1
+		var p2 := centro + d1 * r1
+		var p3 := centro + d1 * r0
+		for v in [p0, p1, p2, p0, p2, p3]:
+			m.surface_set_color(col)
+			m.surface_add_vertex(v)
+
+
+func _arco_ola_color_3d(m: ImmediateMesh, centro2: Vector2, radio_px: float, ang_ini: float, ang_fin: float,
+		col_base: Color, col_cresta: Color, col_tope: Color, alto_cresta := 0.44, ancho_w := 0.30) -> void:
+	var segs := 36
+	_asegurar_superficie(m)
+	var r := radio_px * PX
+	var cx := centro2.x * PX
+	var cz := centro2.y * PX
+	var y0 := 0.06
+	for i in segs:
+		var t0 := lerpf(ang_ini, ang_fin, float(i) / float(segs))
+		var t1 := lerpf(ang_ini, ang_fin, float(i + 1) / float(segs))
+		var c0 := cos(t0); var s0 := sin(t0)
+		var c1 := cos(t1); var s1 := sin(t1)
+		var g0 := Vector3(cx + c0 * (r - ancho_w), y0, cz + s0 * (r - ancho_w))
+		var g1 := Vector3(cx + c0 * (r + ancho_w), y0, cz + s0 * (r + ancho_w))
+		var g2 := Vector3(cx + c1 * (r + ancho_w), y0, cz + s1 * (r + ancho_w))
+		var g3 := Vector3(cx + c1 * (r - ancho_w), y0, cz + s1 * (r - ancho_w))
+		for v in [g0, g1, g2, g0, g2, g3]:
+			m.surface_set_color(col_base)
+			m.surface_add_vertex(v)
+		var b0 := Vector3(cx + c0 * r, y0, cz + s0 * r)
+		var b1 := Vector3(cx + c1 * r, y0, cz + s1 * r)
+		var u0 := Vector3(cx + c0 * r, alto_cresta, cz + s0 * r)
+		var u1 := Vector3(cx + c1 * r, alto_cresta, cz + s1 * r)
+		m.surface_set_color(col_cresta); m.surface_add_vertex(b0)
+		m.surface_set_color(col_cresta); m.surface_add_vertex(b1)
+		m.surface_set_color(col_tope); m.surface_add_vertex(u1)
+		m.surface_set_color(col_cresta); m.surface_add_vertex(b0)
+		m.surface_set_color(col_tope); m.surface_add_vertex(u1)
+		m.surface_set_color(col_tope); m.surface_add_vertex(u0)
+
+
 func _arco_ola_3d(m: ImmediateMesh, centro2: Vector2, radio_px: float, ang_ini: float, ang_fin: float, alfa: float) -> void:
 	var segs := 44
+	_asegurar_superficie(m)
 	var r := radio_px * PX
 	var cx := centro2.x * PX
 	var cz := centro2.y * PX
@@ -1306,16 +1822,33 @@ func _arco_ola_3d(m: ImmediateMesh, centro2: Vector2, radio_px: float, ang_ini: 
 func _actualizar_efectos_jardin() -> void:
 	if _rayos_mesh != null:
 		_rayos_mesh.clear_surfaces()
+		_rayos_empezado = false
 		var hay_trazos := _es_jioni_noche
 		var luz_n := escena.get_node_or_null("Luz")
 		var segs: Array = luz_n.get("segmentos") if luz_n != null else []
 		var altos := escena.get_tree().get_nodes_in_group("espejos_altos")
 		var saas := escena.get_tree().get_nodes_in_group("saa_mchanga")
 		var juas := escena.get_tree().get_nodes_in_group("jua_giza")
+		var jefes_todos := escena.get_tree().get_nodes_in_group("jefes")
+		var arboles_p := escena.get_tree().get_nodes_in_group("primer_arbol")
+		var tentaculos_p := escena.get_tree().get_nodes_in_group("tentaculos")
 		var mapa_actual := String(region.get("mapa")) if region != null else ""
 		var latido := 0.80 + 0.16 * sin(_motas_t * 4.2)
-		if not segs.is_empty():
+		if not segs.is_empty() or not tentaculos_p.is_empty():
 			hay_trazos = true
+		if not hay_trazos:
+			for pa_n in arboles_p:
+				if is_instance_valid(pa_n) and (bool(pa_n.get("corazon_abierto")) or bool(pa_n.get("curado"))):
+					hay_trazos = true
+					break
+		if not hay_trazos:
+			for jf_n in jefes_todos:
+				if not is_instance_valid(jf_n):
+					continue
+				var fj_any: Variant = jf_n.get("fase")
+				if fj_any == null or int(fj_any) > 0:
+					hay_trazos = true
+					break
 		if not hay_trazos:
 			for e in altos:
 				if is_instance_valid(e) and e.call("activo"):
@@ -1339,7 +1872,6 @@ func _actualizar_efectos_jardin() -> void:
 					hay_trazos = true
 					break
 		if hay_trazos:
-			_rayos_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 			for s in segs:
 				var p0: Vector2 = s[0]
 				var p1: Vector2 = s[1]
@@ -1381,6 +1913,14 @@ func _actualizar_efectos_jardin() -> void:
 				var orig2: Vector2 = s_j.call("_origen")
 				var ojo := Vector3(orig2.x * PX, 2.88, orig2.y * PX + 0.12)
 				var col_saa := Color(1.0, 0.86, 0.44)
+				# Chorro volumétrico 3D de arena solar cayendo dentro de las ampollas de Saa-Mchanga
+				if f_saa in [1, 2]:
+					var top_a := Vector3(orig2.x * PX, 3.65, orig2.y * PX + 0.08)
+					var bot_a := Vector3(orig2.x * PX, 1.35, orig2.y * PX + 0.08)
+					_haz_libre_3d(_rayos_mesh, top_a, bot_a, 0.18, Color(1.0, 0.92, 0.52, 0.65 * latido))
+					_anillo_3d(_rayos_mesh, Vector3(orig2.x * PX, 0.07, orig2.y * PX), 2.1, 0.18, Color(col_saa, 0.28 * latido), 24)
+				elif f_saa == 4:
+					_halo_vertical_3d(_rayos_mesh, Vector3(orig2.x * PX, 1.15, orig2.y * PX + 0.14), 1.35, Color(1.0, 0.94, 0.62, 0.62 * latido), Color(col_saa, 0.0), 16)
 				if f_saa == 1 and float(s_j.get("_t")) > 2.2 * 0.6:
 					var r_ojo := 0.55 + 0.16 * sin(_motas_t * 28.0)
 					_halo_vertical_3d(_rayos_mesh, ojo, r_ojo, Color(1.0, 0.96, 0.76, 0.85), Color(col_saa, 0.0), 16)
@@ -1403,6 +1943,24 @@ func _actualizar_efectos_jardin() -> void:
 				var pos_j: Vector2 = jg.global_position
 				var centro_sol := Vector3(pos_j.x * PX, 3.85, pos_j.y * PX + 0.14)
 				var col_sol := Color(1.0, 0.86, 0.45)
+				var vida_j := int(jg.get("vida"))
+				var fase_j := int(jg.get("fase"))
+				# Cadenas astrales 3D tensadas desde Jua-Giza hasta los anclajes aún sin romper
+				if fase_j in [1, 2, 3]:
+					var col_cad := Color(0.76, 0.46, 1.0, 0.48 * latido)
+					var cp_n: Node2D = jg.get("contrapeso") as Node2D
+					if vida_j > 8 and is_instance_valid(cp_n):
+						var p_cp := cp_n.global_position
+						_haz_libre_3d(_rayos_mesh, centro_sol + Vector3(-1.4, -0.4, 0.0), Vector3(p_cp.x * PX, 1.1, p_cp.y * PX), 0.24, col_cad)
+					if vida_j > 4:
+						_haz_libre_3d(_rayos_mesh, centro_sol + Vector3(1.4, -0.4, 0.0), centro_sol + Vector3(6.5, -2.6, 2.2), 0.22, col_cad)
+					var cd_n: Node2D = jg.get("candado") as Node2D
+					if vida_j > 0 and is_instance_valid(cd_n):
+						var p_cd := cd_n.global_position
+						_haz_libre_3d(_rayos_mesh, centro_sol + Vector3(0.0, -1.1, 0.2), Vector3(p_cd.x * PX, 0.85, p_cd.y * PX), 0.24, col_cad)
+				if fase_j == 2 and not bool(jg.call("expuesto")):
+					_anillo_3d(_rayos_mesh, centro_sol, 2.35, 0.22, Color(0.74, 0.36, 1.0, 0.38 * latido), 24, Vector3(0.55, _motas_t * 0.9, 0.25))
+					_anillo_3d(_rayos_mesh, centro_sol, 2.15, 0.18, Color(0.92, 0.62, 1.0, 0.30 * latido), 24, Vector3(-0.45, -_motas_t * 1.1, -0.35))
 				if bool(jg.get("_aviso")):
 					var r_av := 2.4 + 0.45 * sin(_motas_t * 24.0)
 					_halo_vertical_3d(_rayos_mesh, centro_sol, r_av, Color(1.0, 0.96, 0.78, 0.58), Color(col_sol, 0.0), 20)
@@ -1453,7 +2011,10 @@ func _actualizar_efectos_jardin() -> void:
 					var radio_m := 2.35 if Tienda.lleva("capa_farolillero") else 1.45
 					var col_m := Color(1.0, 0.84, 0.46, 0.22) if Tienda.lleva("capa_farolillero") else Color(0.75, 0.86, 1.0, 0.16)
 					_disco_suelo_3d(_rayos_mesh, Vector3(mp.x * PX, 0.05, mp.y * PX), radio_m, col_m, Color(col_m.r, col_m.g, col_m.b, 0.0), 16)
+			_dibujar_efectos_jefes_3d(jefes_todos, arboles_p, tentaculos_p, latido)
+		if _rayos_empezado:
 			_rayos_mesh.surface_end()
+			_rayos_empezado = false
 	if _pasarelas_mesh != null:
 		_pasarelas_mesh.clear_surfaces()
 		var vivas := false
@@ -1607,3 +2168,195 @@ func _actualizar_noche_jioni() -> void:
 		var col: Color = d["col"]
 		_estrellas_mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * esc), d["pos"]))
 		_estrellas_mm.set_instance_color(i, Color(col.r, col.g, col.b, centelleo))
+
+
+## Efectos volumétricos 3D dedicados para los jefes de los 4 mundos (auras, telegrafías, anillos orbitales, ondas y rayos)
+func _dibujar_efectos_jefes_3d(jefes: Array, arboles: Array, tentaculos: Array, latido: float) -> void:
+	var m := _rayos_mesh
+	if m == null:
+		return
+	# Primer Árbol (Ruinas)
+	for pa in arboles:
+		if not is_instance_valid(pa) or not (pa is Node2D):
+			continue
+		var ppa := (pa as Node2D).global_position
+		if bool(pa.get("corazon_abierto")):
+			var c_pa := Vector3(ppa.x * PX, 2.6, ppa.y * PX + 0.16)
+			_halo_vertical_3d(m, c_pa, 1.35 + 0.22 * sin(_motas_t * 7.0), Color(0.88, 0.45, 1.0, 0.52 * latido), Color(0.55, 0.18, 0.85, 0.0), 16)
+			_anillo_3d(m, Vector3(ppa.x * PX, 0.07, ppa.y * PX), 2.4, 0.22, Color(0.76, 0.36, 1.0, 0.28 * latido), 24)
+		elif bool(pa.get("curado")):
+			var c_cur := Vector3(ppa.x * PX, 3.2, ppa.y * PX + 0.14)
+			_halo_vertical_3d(m, c_cur, 2.2, Color(1.0, 0.90, 0.52, 0.36 * latido), Color(1.0, 0.78, 0.30, 0.0), 18)
+	# Tentáculos de Pweza (Canal de Tinta): géiser de tinta al avisar y prisma cristalino de hielo al congelarse
+	for tn in tentaculos:
+		if not is_instance_valid(tn) or not (tn is Node2D):
+			continue
+		var pt := (tn as Node2D).global_position
+		var ft := int(tn.get("fase")) if tn.get("fase") != null else -1
+		var c_t := Vector3(pt.x * PX, 0.06, pt.y * PX)
+		if ft == 0: # AVISO
+			var r_av := 0.55 + fmod(_motas_t * 1.4, 0.75)
+			_anillo_3d(m, c_t, r_av, 0.14, Color(0.68, 0.52, 1.0, 0.45 * (1.3 - r_av)), 18)
+		elif ft == 5: # HELADO
+			_halo_vertical_3d(m, c_t + Vector3(0.0, 1.15, 0.12), 1.15, Color(0.68, 0.96, 1.0, 0.48 * latido), Color(0.36, 0.80, 1.0, 0.0), 14)
+			_anillo_3d(m, c_t + Vector3(0.0, 0.10, 0.0), 0.95, 0.16, Color(0.62, 0.94, 1.0, 0.42), 16)
+	for jf in jefes:
+		if not is_instance_valid(jf) or not (jf is Node2D) or jf.get_script() == null:
+			continue
+		var sc := String(jf.get_script().resource_path).get_file()
+		if sc in ["saa_mchanga.gd", "jua_giza.gd"]:
+			continue
+		var f_v: Variant = jf.get("fase")
+		var f := int(f_v) if f_v != null else 1
+		if f <= 0:
+			continue
+		var pj: Vector2 = (jf as Node2D).global_position
+		var base := Vector3(pj.x * PX, 0.06, pj.y * PX)
+		match sc:
+			"mzizi.gd":
+				if f in [3, 4, 5]:
+					_anillo_3d(m, base, 1.35 + 0.15 * sin(_motas_t * 6.0), 0.20, Color(0.76, 0.34, 1.0, 0.38 * latido), 20)
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.1, 0.12), 0.95, Color(0.88, 0.48, 1.0, 0.40 * latido), Color(0.55, 0.20, 0.90, 0.0), 14)
+			"pembe.gd":
+				if f in [3, 4]: # PREPARA, EMBISTE
+					var dir_p: Variant = jf.get("_dir")
+					var d2 := (dir_p as Vector2) if dir_p is Vector2 and (dir_p as Vector2).length_squared() > 0.01 else Vector2.RIGHT
+					var fin_p := base + Vector3(d2.x * 7.5, 0.0, d2.y * 7.5)
+					_cinta_3d(m, base, fin_p, 1.15, Color(0.95, 0.32, 0.58, 0.26 * latido), false)
+					_cinta_3d(m, base, fin_p, 0.28, Color(1.0, 0.72, 0.88, 0.52 * latido), false)
+				elif f == 6: # ATURDIDO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.4, 0.12), 1.1, Color(1.0, 0.90, 0.48, 0.48 * latido), Color(1.0, 0.75, 0.25, 0.0), 14)
+			"konokono.gd":
+				if f in [5, 6]: # PREPARA_RUEDA, RUEDA
+					_anillo_3d(m, base + Vector3(0.0, 0.35, 0.0), 1.55, 0.24, Color(0.86, 0.46, 0.95, 0.42 * latido), 20, Vector3(0.0, _motas_t * 6.0, 0.2))
+			"cosechadora.gd":
+				var ira_c := float(jf.get("ira")) if jf.get("ira") != null else 0.0
+				var calor := clampf(ira_c / 100.0, 0.15, 1.0)
+				_halo_vertical_3d(m, base + Vector3(0.0, 3.8, 0.10), 0.95 + 0.45 * calor, Color(1.0, 0.56, 0.18, 0.36 * calor * latido), Color(0.75, 0.24, 0.85, 0.0), 14)
+				if f in [6, 7]: # PREPARA, EMBISTE
+					var mira_c := float(jf.get("_mira")) if jf.get("_mira") != null else 1.0
+					var fin_c := base + Vector3(mira_c * 14.0, 0.0, 0.0)
+					_cinta_3d(m, base, fin_c, 2.4, Color(1.0, 0.36, 0.12, 0.26 * latido), false)
+					_cinta_3d(m, base, fin_c, 0.55, Color(1.0, 0.86, 0.42, 0.58 * latido), false)
+				if f == 9: # CORAZON
+					var ab: bool = bool(jf.has_method("corazon_abierto")) and bool(jf.call("corazon_abierto"))
+					var col_cor := Color(1.0, 0.88, 0.44) if ab else Color(0.82, 0.38, 1.0)
+					_halo_vertical_3d(m, base + Vector3(0.0, 2.1, 0.18), 1.45, Color(col_cor, 0.58 * latido), Color(col_cor, 0.0), 16)
+					var anillos_v: Variant = jf.get("_anillos")
+					if anillos_v is Array:
+						for an_d in (anillos_v as Array):
+							if an_d is Dictionary:
+								var r_an := float(an_d.get("r", 0.0))
+								var h_an := float(an_d.get("hueco", 0.0))
+								var v_an := clampf((460.0 - r_an) / 100.0, 0.0, 1.0)
+								for mit in 2:
+									var a_ini := h_an + float(mit) * PI + 0.42
+									var a_fin := h_an + float(mit + 1) * PI - 0.42
+									_arco_ola_color_3d(m, pj, r_an, a_ini, a_fin,
+										Color(0.95, 0.38, 0.12, 0.38 * v_an),
+										Color(1.0, 0.84, 0.36, 0.80 * v_an),
+										Color(0.75, 0.26, 0.95, 0.08 * v_an), 0.52, 0.34)
+			"kambare.gd":
+				if f in [3, 4, 5]: # APUNTA, SALTO, VARADO
+					_anillo_3d(m, base, 1.75, 0.20, Color(0.56, 0.84, 1.0, 0.36 * latido), 22)
+			"mamba.gd":
+				if f in [3, 4]: # AVISA, EMBISTE
+					var h_m: Variant = jf.get("_hacia")
+					if h_m is Vector2:
+						var p_hm := Vector3((h_m as Vector2).x * PX, 0.06, (h_m as Vector2).y * PX)
+						_cinta_3d(m, base, p_hm, 1.15, Color(0.95, 0.38, 0.44, 0.28 * latido), false)
+				elif f == 8: # SUJETO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.0, 0.12), 1.35, Color(1.0, 0.88, 0.44, 0.50 * latido), Color(1.0, 0.72, 0.22, 0.0), 16)
+			"kuvu.gd":
+				_halo_vertical_3d(m, base + Vector3(0.0, 2.4, 0.12), 1.55, Color(0.82, 0.40, 1.0, 0.36 * latido), Color(0.54, 0.18, 0.84, 0.0), 16)
+				var nun_v: Variant = jf.get("nungu")
+				if nun_v is Node2D and is_instance_valid(nun_v):
+					var fn_v: Variant = (nun_v as Node).get("fase")
+					if fn_v != null and int(fn_v) <= 2:
+						var pn := (nun_v as Node2D).global_position
+						_haz_libre_3d(m, base + Vector3(0.0, 2.5, 0.10), Vector3(pn.x * PX, 0.85, pn.y * PX), 0.16, Color(0.88, 0.48, 1.0, 0.58 * latido))
+			"guardian.gd":
+				if f in [3, 4]: # ESCARBA, EMBISTE
+					var hg_v: Variant = jf.get("_hacia")
+					if hg_v is Vector2:
+						_cinta_3d(m, base, Vector3((hg_v as Vector2).x * PX, 0.06, (hg_v as Vector2).y * PX), 1.3, Color(0.84, 0.36, 1.0, 0.28 * latido), false)
+				elif f == 5: # ATURDIDO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.6, 0.14), 1.35, Color(1.0, 0.90, 0.48, 0.52 * latido), Color(1.0, 0.72, 0.24, 0.0), 16)
+			"bibliotecario.gd":
+				var c_bib := base + Vector3(0.0, 1.55, 0.10)
+				_anillo_3d(m, c_bib, 1.85, 0.14, Color(0.80, 0.54, 1.0, 0.38 * latido), 24, Vector3(0.18, _motas_t * 1.6, 0.0))
+				if f == 3: # DISPARANDO
+					_halo_vertical_3d(m, c_bib + Vector3(0.0, 0.4, 0.06), 1.25, Color(0.92, 0.62, 1.0, 0.52 * latido), Color(0.58, 0.24, 0.92, 0.0), 16)
+			"pweza.gd":
+				_anillo_3d(m, base, 1.95 + 0.12 * sin(_motas_t * 3.0), 0.22, Color(0.68, 0.52, 1.0, 0.34 * latido), 24)
+				if f == 3: # VOLCADO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.2, 0.14), 1.35, Color(1.0, 0.90, 0.50, 0.52 * latido), Color(1.0, 0.72, 0.24, 0.0), 16)
+			"kengele.gd":
+				var ondas_k: Variant = jf.get("_ondas")
+				if ondas_k is Array:
+					for ok in (ondas_k as Array):
+						if ok is Dictionary:
+							var orig_k: Vector2 = ok.get("origen", pj)
+							var ang_k := float(ok.get("angulo", 0.0))
+							var anc_k := float(ok.get("ancho", 0.5))
+							var rk := float(ok.get("r", 20.0))
+							var ak := clampf(1.0 - rk / 260.0, 0.0, 1.0)
+							_arco_ola_color_3d(m, orig_k, rk, ang_k - anc_k, ang_k + anc_k,
+								Color(0.38, 0.44, 0.86, 0.34 * ak),
+								Color(0.82, 0.90, 1.0, 0.78 * ak),
+								Color(0.55, 0.70, 1.0, 0.06 * ak), 0.48, 0.28)
+				if f == 5: # ATURDIDA
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.5, 0.16), 1.65, Color(0.68, 0.96, 1.0, 0.58 * latido), Color(1.0, 0.88, 0.42, 0.0), 18)
+			"grimorio_tinta.gd":
+				var cap_s := String(jf.get("capitulo"))
+				var col_g := Color(1.0, 0.50, 0.22) if cap_s == "fuego" else (Color(0.52, 0.92, 1.0) if cap_s == "hielo" else Color(1.0, 0.90, 0.40))
+				_anillo_3d(m, base + Vector3(0.0, 0.08, 0.0), 2.35, 0.20, Color(col_g, 0.36 * latido), 28, Vector3(0.0, _motas_t * 1.2, 0.0))
+				_halo_vertical_3d(m, base + Vector3(0.0, 2.1, 0.14), 1.55, Color(col_g, 0.44 * latido), Color(col_g, 0.0), 16)
+			"kifaru.gd":
+				if f in [2, 3]: # AVISA, EMBISTE
+					var rk_v: Variant = jf.get("_rumbo")
+					var d_k := (rk_v as Vector2) if rk_v is Vector2 and (rk_v as Vector2).length_squared() > 0.01 else Vector2.RIGHT
+					var fk := base + Vector3(d_k.x * 9.0, 0.0, d_k.y * 9.0)
+					_cinta_3d(m, base, fk, 1.55, Color(1.0, 0.72, 0.24, 0.28 * latido), false)
+					_cinta_3d(m, base, fk, 0.38, Color(1.0, 0.94, 0.58, 0.58 * latido), false)
+				elif f == 5: # ABIERTO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.9, 0.16), 1.45, Color(1.0, 0.86, 0.34, 0.65 * latido), Color(1.0, 0.62, 0.16, 0.0), 16)
+			"nyundo.gd":
+				_anillo_3d(m, base, 2.25, 0.22, Color(1.0, 0.48, 0.14, 0.34 * latido), 24)
+				if f in [2, 3]: # AVISA, TENAZA
+					var p_ny: Variant = jf.get("_punta")
+					if p_ny is Vector2:
+						var g_ny := pj + (p_ny as Vector2)
+						var p3_ny := Vector3(g_ny.x * PX, 0.95, g_ny.y * PX)
+						_haz_libre_3d(m, base + Vector3(0.0, 2.4, 0.10), p3_ny, 0.26, Color(1.0, 0.58, 0.18, 0.65 * latido))
+						_disco_suelo_3d(m, Vector3(p3_ny.x, 0.06, p3_ny.z), 1.15, Color(1.0, 0.45, 0.12, 0.34 * latido), Color(1.0, 0.28, 0.05, 0.0), 14)
+				elif f == 5: # ABIERTO
+					_halo_vertical_3d(m, base + Vector3(0.0, 2.2, 0.18), 1.55, Color(1.0, 0.92, 0.46, 0.68 * latido), Color(1.0, 0.56, 0.14, 0.0), 16)
+			"kipanga.gd":
+				var alt_k := float(jf.get("altura")) * PX if jf.get("altura") != null else 0.0
+				if alt_k > 0.2:
+					_anillo_3d(m, base + Vector3(0.0, alt_k + 1.2, 0.0), 1.75, 0.14, Color(0.56, 0.92, 1.0, 0.34 * latido), 20, Vector3(0.25, _motas_t * 2.2, 0.0))
+				if f in [3, 4]: # AVISA_PICADO, PICADO
+					_anillo_3d(m, base, 1.85, 0.24, Color(1.0, 0.42, 0.36, 0.46 * latido), 22)
+					_disco_suelo_3d(m, base, 1.75, Color(1.0, 0.50, 0.34, 0.24 * latido), Color(1.0, 0.25, 0.18, 0.0), 18)
+			"corazon_meteorito.gd":
+				var alt_cm := float(jf.get("altura")) * PX if jf.get("altura") != null else 2.125
+				var c_cm := Vector3(pj.x * PX, alt_cm + 0.12, pj.y * PX + 0.10)
+				var n_aros: int = maxi(0, 3 - int(jf.call("aro"))) if bool(jf.has_method("aro")) else 3
+				for ia in n_aros:
+					var inc := Vector3(0.48 + float(ia) * 0.42, _motas_t * (1.3 + float(ia) * 0.45), float(ia) * 0.6)
+					_anillo_3d(m, c_cm, 1.55 + float(ia) * 0.34, 0.14, Color(1.0, 0.78, 0.36, 0.42 * latido), 24, inc)
+				_halo_vertical_3d(m, c_cm, 1.25, Color(1.0, 0.88, 0.46, 0.45 * latido), Color(1.0, 0.62, 0.18, 0.0), 16)
+			"kivuli_jefe.gd":
+				if f in [2, 3, 4]: # EMERGE, ACECHA, AVISA
+					_anillo_3d(m, base, 1.95, 0.24, Color(0.74, 0.36, 1.0, 0.38 * latido), 22)
+				elif f == 5: # VOLCADO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.15, 0.16), 1.45, Color(1.0, 0.90, 0.44, 0.65 * latido), Color(1.0, 0.72, 0.22, 0.0), 16)
+			"mondo.gd":
+				_anillo_3d(m, base, 1.25, 0.14, Color(1.0, 0.84, 0.42, 0.36 * latido), 18)
+				if f == 2: # ATURDIDO
+					_halo_vertical_3d(m, base + Vector3(0.0, 1.1, 0.14), 1.35, Color(1.0, 0.94, 0.56, 0.64 * latido), Color(1.0, 0.76, 0.26, 0.0), 16)
+				for rm in escena.get_tree().get_nodes_in_group("reflejos_mondo"):
+					if is_instance_valid(rm) and rm is Node2D:
+						var pr := (rm as Node2D).global_position
+						_anillo_3d(m, Vector3(pr.x * PX, 0.06, pr.y * PX), 1.05, 0.12, Color(0.86, 0.62, 1.0, 0.32 * latido), 16)
