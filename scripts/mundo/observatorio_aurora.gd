@@ -163,7 +163,7 @@ func _al_poner_marca(marca: String) -> void:
 	if marca == "sigilo_rayo":
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud:
-			hud.mostrar_mensaje("Sigilo de Rayo (R para cambiar)")
+			hud.mostrar_mensaje("Sigilo de Rayo ({R} para cambiar)")
 
 
 func _al_tender_puente(cual: String) -> void:

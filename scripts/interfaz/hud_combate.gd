@@ -95,7 +95,7 @@ func _conectar_zonas() -> void:
 
 
 func mostrar_mensaje(texto: String) -> void:
-	_texto = texto
+	_texto = Mando.texto(texto)
 	_texto_tiempo = 3.0
 
 
@@ -280,14 +280,14 @@ func _dibujar() -> void:
 		var sopas := Estado.cuantos("sopa")
 		if sopas > 0:
 			var sx := panel.end.x + 6
-			var scaja := Rect2(sx, 7, 52, 26)
+			var scaja := Rect2(sx, 7, 45 + _fuente.get_string_size(Mando.tecla("F"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 26)
 			PIEL.caja(_lienzo, scaja, "cristal", 0.88 * alfa, true)
 			_lienzo.draw_texture_rect_region(OBJETOS, Rect2(sx + 4, 12, 16, 16), Rect2(160, 0, 16, 16), Color(1, 1, 1, alfa))
 			_lienzo.draw_string(_fuente, Vector2(sx + 21, 22), str(sopas), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(TEXTO, alfa))
 			PIEL.tecla(_lienzo, Vector2(sx + 33, 13), "F", _fuente, 16, 0.92 * alfa, float(_pulso_tecla.get("F", 0.0)) > 0.0)
 		# el sigilo elegido (con más de uno aprendido)
 		if (Estado.tiene("sigilo_hielo") or Estado.tiene("sigilo_rayo")) and _maisha.has_method("sigilo_elegido"):
-			var caja := Rect2(panel.position.x, panel.end.y + 5, 44, 21)
+			var caja := Rect2(panel.position.x, panel.end.y + 5, 36 + _fuente.get_string_size(Mando.tecla("R"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x, 21)
 			PIEL.caja(_lienzo, caja, "cristal", 0.88 * alfa, true)
 			var hielo: bool = _maisha.sigilo_elegido() == "hielo"
 			var rayo: bool = _maisha.sigilo_elegido() == "rayo"
@@ -357,12 +357,18 @@ func _dibujar_barra_contextual(cx: float, y_centro: float, items: Array, alfa: f
 	for par: Array in items:
 		var tk := String(par[0])
 		var ds := String(par[1])
-		var wt := roundf(_fuente.get_string_size(tk, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 9.0)
+		var wt := roundf(_fuente.get_string_size(Mando.tecla(tk), HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 9.0)
 		var wd := roundf(_fuente.get_string_size(ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x) if not ds.is_empty() else 0.0
 		anchos_t.append(wt)
 		anchos_d.append(wd)
 		total += wt + (4.0 + wd if wd > 0.0 else 0.0)
 	total += float(maxi(items.size() - 1, 0)) * 9.0
+	if total + 16.0 > 628.0 and items.size() > 1:
+		# (con todas las Artes no cabe en una fila y se perdían los últimos botones: en dos)
+		var mitad := ceili(items.size() / 2.0)
+		_dibujar_barra_contextual(cx, y_centro - 21.0, items.slice(0, mitad), alfa)
+		_dibujar_barra_contextual(cx, y_centro, items.slice(mitad), alfa)
+		return
 	var alto := 20.0
 	var x_ini := clampf(roundf(cx - total * 0.5 - 8.0), 6.0, maxf(6.0, 634.0 - roundf(total + 16.0)))
 	var marco := Rect2(x_ini, roundf(y_centro - alto * 0.5), roundf(total + 16.0), alto)

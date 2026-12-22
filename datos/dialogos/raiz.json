@@ -767,7 +767,7 @@
 					"construido_puesto",
 					"mapa_raiz"
 				],
-				"aviso": "¡Mapa de Raíz! Míralo en la mochila (tecla 4)",
+				"aviso": "¡Mapa de Raíz! Míralo en la mochila ({Tab})",
 				"lineas": [
 					"¡Madera del bosque! ¡Y huele a hojas de cobre!",
 					"Atrás, atrás, que esto se monta solo... ¡Martillo, clavo, toldo!"
@@ -927,7 +927,7 @@
 				"recibe": {
 					"sopa": 2
 				},
-				"aviso": "¡Sopa de Juncia! Tómala con F cuando te falte vida",
+				"aviso": "¡Sopa de Juncia! Tómala con {F} cuando te falte vida",
 				"lineas": [
 					"¡Bayas moradas! ¡Juncos dorados! ¡Huelen a ciénaga viva!",
 					"Un junco aquí, otro allá... ¡y arriba ese tejado!"
@@ -965,7 +965,7 @@
 				"recibe": {
 					"sopa": 1
 				},
-				"aviso": "+1 Sopa de Juncia (tómala con F)",
+				"aviso": "+1 Sopa de Juncia (tómala con {F})",
 				"lineas": [
 					"¡A la olla! Dos bayas, un junco, y una canción para que no se pegue...",
 					"¡Lista! Calentita. No te quemes la lengua."

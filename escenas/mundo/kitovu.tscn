@@ -13,7 +13,7 @@
 script = ExtResource("1")
 titulo = "Kitovu"
 color_fondo = Color(0.1, 0.1, 0.09, 1)
-ayuda = "WASD mover · C correr · E o Espacio usar · Tab mochila"
+ayuda = "WASD mover · C correr · E usar · Tab mochila"
 
 [node name="Corrupcion" type="Node" parent="."]
 script = ExtResource("2")

@@ -3,8 +3,7 @@ extends Node
 ## (Los diálogos que salgan se pasan solos; luego herramientas/montar_trailer.sh corta, funde y pone música.)
 ## En el Mac, desde la carpeta del proyecto:
 ##   godot --path . --always-on-top --fixed-fps 30 --write-movie kitovu.avi res://pruebas/ejecutar.tscn -- grabar_trailer kitovu
-## (Mejor un sitio por grabación: si la ventana queda tapada, macOS deja de dibujar y ese trozo sale corto.
-##  En un Mac con Intel hace falta además  --rendering-method gl_compatibility --rendering-driver opengl3.)
+## (Mejor un sitio por grabación: si la ventana queda tapada, macOS deja de dibujar y ese trozo sale corto.)
 ## Con «jefe:<escena>» graba una pelea: Maisha aparece junto al jefe de esa escena y le pelea (sin caer: es una grabación).
 
 const ESCENAS := ["kitovu", "prados_del_eco", "lago_espejo", "la_travesia", "gruta_raices", "sendero_olvidado",

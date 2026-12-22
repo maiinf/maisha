@@ -234,16 +234,18 @@ func _ready() -> void:
 		p.queue_free()
 	m.cambiar_sigilo()
 	var ruba: Node2D = rubas[0]
-	ruba.set_process(true)
 	m.global_position = Vector2(34 * 16 + 8, 20 * 16 + 8)
 	m.mirar(Vector2.DOWN)
+	# (vagaba a su aire desde el principio: se la pone enfrente, o a veces no llegaba a tiempo de morder)
+	ruba.global_position = m.global_position + Vector2(0, 64)
+	ruba.set_process(true)
 	_comprobar(ruba.fase == ruba.Fase.OCULTA and not ruba.is_in_group("golpeables"), "oculta bajo la tinta: solo se ven las ondas")
 	var hojas2: int = m.vida
 	for i in 40:
 		await _esperar(0.1)
 		if ruba.fase == ruba.Fase.LANZA:
 			break
-	_comprobar(ruba.fase == ruba.Fase.LANZA or ruba.fase == ruba.Fase.OCULTA, "nada hacia Maisha, asoma y se lanza")
+	_comprobar(ruba.fase == ruba.Fase.LANZA, "nada hacia Maisha, asoma y se lanza")
 	await _esperar(0.5)
 	_comprobar(m.vida == hojas2 - 1, "muerde: Maisha pierde una hoja")
 	_comprobar(ruba.fase == ruba.Fase.OCULTA and not ruba.recibir_golpe(1, Vector2.DOWN), "se vuelve a hundir, y en la tinta no hay forma de darle")

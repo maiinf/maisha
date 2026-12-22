@@ -107,7 +107,7 @@
 					"Oye, estoy viejo y el huerto no se cuida solo. ¿Me echas una pata?",
 					"¿Me arrancas cinco zanahorias del huerto? Ponte al lado de cada una, pulsa Acción y tira con ganas."
 				],
-				"aviso": "Tarea: arranca 5 zanahorias · Tab abre la mochila"
+				"aviso": "Tarea: arranca 5 zanahorias · {Tab} abre la mochila"
 			},
 			{
 				"si": [
@@ -216,7 +216,7 @@
 					"Limpia esas manchas y Giza tendrá que soltar la raíz... aunque no creo que lo haga sin pelear.",
 					"Ten cuidado. Y vuelve de vez en cuando, que el huerto te echará de menos."
 				],
-				"aviso": "¡Cetro de Raíz y mapa partido! Míralos en la mochila (Tab)",
+				"aviso": "¡Cetro de Raíz y mapa partido! Míralos en la mochila ({Tab})",
 				"historia": [
 					{
 						"imagen": "1_kitovu_antes",
@@ -317,7 +317,7 @@
 			{
 				"lineas": [
 					"El cetro despierta en las manos de Maisha.",
-					"Pulsa J para golpear. Prueba con el espantapájaros del huerto."
+					"Pulsa {J} para golpear. Prueba con el espantapájaros del huerto."
 				]
 			}
 		]
@@ -353,7 +353,7 @@
 			{
 				"lineas": [
 					"¡Las raíces de piedra se levantan y te encierran!",
-					"Golpea a los Petrinos con el cetro (J)."
+					"Golpea a los Petrinos con el cetro ({J})."
 				]
 			}
 		]
@@ -365,7 +365,7 @@
 			{
 				"lineas": [
 					"Ese tocón con el ojo violeta es el Corazón de Giza: ahí se agarra a la raíz. El cetro no le hace nada.",
-					"Pulsa K para plantar una semilla. Estalla en cruz al poco rato: ¡apártate de la cruz!"
+					"Pulsa {K} para plantar una semilla. Estalla en cruz al poco rato: ¡apártate de la cruz!"
 				]
 			}
 		]
@@ -618,7 +618,7 @@
 			{
 				"lineas": [
 					"Otra mancha.",
-					"Esta vez prueba el Latido: si los Petrinos te rodean, pulsa L y los apartará."
+					"Esta vez prueba el Latido: si los Petrinos te rodean, pulsa {L} y los apartará."
 				]
 			}
 		]

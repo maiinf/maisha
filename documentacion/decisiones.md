@@ -638,3 +638,14 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | :--- | :--- |
 | Jua-Giza | 12 de vida, cuatro por cadena: Oeste (llamaradas y contrapeso con la Carga), Este (velo; los dos espejos altos a la vez dejan el broche al aire), Sur (olas con hueco, rayos cruzados y el candado que brilla). No se le mata: se le suelta. |
 | El final | Mauti llega, calman al sol con el Cetro del Nexo, y llega la Primera Noche: pantalla del final «La Primera Noche · Fin de Maisha». |
+
+### 2026-12-22 · Los fallos del análisis crítico (Iam elige empezar por ellos)
+| Qué | Decisión |
+| :--- | :--- |
+| Motor | **Compatibility** (OpenGL) en vez de Forward+ (Vulkan). En los Mac con Intel, Vulkan no puede preparar los cálculos de Forward+ (19 errores en cada arranque). Se puso el 2026-10-22 para una niebla volumétrica que ya no se usa. Se pierde un velo claro y parte de los rayos de sol; los colores quedan como están pintados. |
+| Color del suelo | La capa del suelo no decía que era un color (`source_color`), y con Vulkan salía lavada. Ahora se ve igual en los dos motores. |
+| Objetos casi negros | El sol viene de detrás y a las fachadas solo les llegaba un 39 % de luz. Edificios y jefes llevan luz propia (0,86) en su sombreador. El puesto en ruinas, además, está pintado en gris oscuro. |
+| Cambiar de sigilo con mando | **Stick derecho hacia la derecha**: era lo único libre (todos los botones tienen ya una acción). Umbral alto (0,6) para que no salte al pulsar R3. |
+| Ayudas en pantalla | Tecla o botón según lo último usado (`scripts/globales/mando.gd`), con los nombres del mando de Xbox. En los textos, la tecla va entre llaves: `{J}`. |
+| `cambiar_explosivo` (Q) | Borrada: no la usaba nada. |
+| Versión de la portada | Sale de `application/config/version`. |

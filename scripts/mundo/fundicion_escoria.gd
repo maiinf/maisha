@@ -240,7 +240,7 @@ func _al_vencer_nyundo() -> void:
 func _al_poner_marca(marca: String) -> void:
 	super(marca)
 	if marca == "pulso_magnetico":
-		_hud.mostrar_mensaje("Pulso Magnético (O): lo quieto viene, lo que viene se va")
+		_hud.mostrar_mensaje("Pulso Magnético ({O}): lo quieto viene, lo que viene se va")
 	elif marca.begins_with("fundicion/compuerta_"):
 		_hud.mostrar_mensaje("Una compuerta de crisol se abre")
 

@@ -1398,7 +1398,7 @@
 					}
 				},
 				{
-					"texto": "Derrite la Puerta Sellada con el sigilo de fuego (U)",
+					"texto": "Derrite la Puerta Sellada con el sigilo de fuego ({U})",
 					"hecho": [
 						"puerta_sellada_abierta"
 					],
@@ -1496,7 +1496,7 @@
 					}
 				},
 				{
-					"texto": "Lanza una vagoneta contra el derrumbe del norte (Carga, I)",
+					"texto": "Lanza una vagoneta contra el derrumbe del norte (Carga, {I})",
 					"hecho": [
 						"desfiladero/derrumbe_mauti"
 					],
@@ -1550,7 +1550,7 @@
 					}
 				},
 				{
-					"texto": "Enciende los cuatro hornos de la terraza media (Carga, I)",
+					"texto": "Enciende los cuatro hornos de la terraza media (Carga, {I})",
 					"hecho": [
 						"mercado_escoria"
 					],
@@ -1722,7 +1722,7 @@
 					}
 				},
 				{
-					"texto": "Lleva los dos bloques-imán a sus placas con el Pulso (O)",
+					"texto": "Lleva los dos bloques-imán a sus placas con el Pulso ({O})",
 					"hecho": [
 						"fundicion/compuerta_este"
 					],
@@ -1776,7 +1776,7 @@
 					}
 				},
 				{
-					"texto": "Dale un campanazo a un monolito (Carga, I) y cruza corriendo: su Esquirla está en la Cresta",
+					"texto": "Dale un campanazo a un monolito (Carga, {I}) y cruza corriendo: su Esquirla está en la Cresta",
 					"hecho": [
 						"esquirla/pigo"
 					],
@@ -1796,7 +1796,7 @@
 					}
 				},
 				{
-					"texto": "Haz cantar tres monolitos en cadena (Resonancia, P) y cruza el puente alto",
+					"texto": "Haz cantar tres monolitos en cadena (Resonancia, {P}) y cruza el puente alto",
 					"hecho": [
 						"kipanga_visto"
 					],
@@ -2033,7 +2033,7 @@
 					}
 				},
 				{
-					"texto": "Saca de la arena los espejos del Cañón (Carga, I)",
+					"texto": "Saca de la arena los espejos del Cañón (Carga, {I})",
 					"cuenta": {
 						"prefijo": "dunas/fuera_",
 						"total": 2

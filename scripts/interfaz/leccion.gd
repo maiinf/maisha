@@ -2,7 +2,7 @@ extends CanvasLayer
 ## LECCIÓN: enseña una acción como en otros juegos. Para el mundo, oscurece la pantalla salvo un círculo de luz sobre
 ## lo importante (Maisha y aquello sobre lo que hay que usar la acción), enseña la tecla grande latiendo y un texto,
 ## y no deja seguir hasta que se pulsa. Al pulsarla, el mundo vuelve a moverse y se hace la acción.
-##   await leccion.ensenar("golpe", "J", "Pulsa J para golpear", [maisha, espantapajaros])
+##   await leccion.ensenar("golpe", "J", "Pulsa {J} para golpear", [maisha, espantapajaros])
 ## Después se puede poner el tiempo a cámara lenta con un aviso («¡Sal de la cruz!») mientras haga falta:
 ##   await leccion.camara_lenta("¡Sal de la cruz!", func() -> bool: return ya_ha_salido)
 
@@ -140,6 +140,8 @@ func _unhandled_input(evento: InputEvent) -> void:
 func _dibujar() -> void:
 	var fuente: Font = FUENTE
 	if _fuerza > 0.02:
+		var tecla := Mando.tecla(_tecla)
+		var texto := Mando.texto(_texto)
 		var a := _fuerza
 		# la tecla con pulsación física simulada (press down) y doble onda expansiva
 		var onda_pulso := 0.5 + 0.5 * sin(_tiempo * 6.0)
@@ -151,19 +153,19 @@ func _dibujar() -> void:
 		var caja := Rect2(centro - tam / 2.0, tam)
 		PIEL.caja(_lienzo, caja, "pergamino", a, false)
 		PIEL.esquinas_oro(_lienzo, caja, PIEL.ORO_BRILLO, a, 5.0)
-		var ancho_l := fuente.get_string_size(_tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-		_lienzo.draw_string(fuente, centro + Vector2(-ancho_l / 2.0, 8), _tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(TINTA, a))
+		var ancho_l := fuente.get_string_size(tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+		_lienzo.draw_string(fuente, centro + Vector2(-ancho_l / 2.0, 8), tecla, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(TINTA, a))
 		# dos halos concéntricos que se abren alrededor de la tecla
 		for k in 2:
 			var f := fmod(_tiempo * 0.85 + float(k) * 0.5, 1.0)
 			_lienzo.draw_arc(Vector2(320, 259), 22.0 + f * 20.0, 0, TAU, 32, Color(AMBAR, (1.0 - f) * 0.55 * a), 1.4)
 		# el texto debajo en una tarjeta moderna translúcida con resorte
-		var tw := fuente.get_string_size(_texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+		var tw := fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		var dy_t := roundf((1.0 - a) * 8.0)
 		var tcaja := Rect2(roundf(320.0 - tw / 2.0 - 16.0), 289 + dy_t, tw + 32.0, 26.0)
 		PIEL.caja(_lienzo, tcaja, "terciopelo", 0.94 * a)
 		PIEL.esquinas_oro(_lienzo, tcaja, PIEL.ORO, 0.85 * a, 4.0)
-		_texto_sombra(_texto, Vector2(320, 306 + dy_t), 16, Color(PERGAMINO, a))
+		_texto_sombra(texto, Vector2(320, 306 + dy_t), 16, Color(PERGAMINO, a))
 	if _lenta:
 		var parpadeo := 0.7 + 0.3 * sin(_tiempo * 10.0)
 		var aw := fuente.get_string_size(_aviso_lento, HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x

@@ -483,7 +483,7 @@ func _comprobar_leccion_golpe() -> void:
 		if (e as Node2D).global_position.distance_to(_maisha.global_position) < 34.0:
 			_ensenando = true
 			Estado.marcar("leccion/golpe")
-			await _leccion_lista().ensenar("golpe", "J", "Pulsa J para golpear con el cetro", [_maisha, e])
+			await _leccion_lista().ensenar("golpe", "J", "Pulsa {J} para golpear con el cetro", [_maisha, e])
 			_maisha.call("mirar", (e as Node2D).global_position - _maisha.global_position)
 			_maisha.call("golpear")
 			_ensenando = false
@@ -498,7 +498,7 @@ func _leccion_semilla() -> void:
 	await _narrar("narrador_nucleo", "narr/nucleo", 0.4)
 	var nucleo: Node2D = _pelea.get("_nucleo") if _pelea else null
 	Estado.marcar("leccion/semilla")
-	await _leccion_lista().ensenar("explosivo", "K", "Pulsa K para plantar una semilla junto al Corazón", [_maisha, nucleo])
+	await _leccion_lista().ensenar("explosivo", "K", "Pulsa {K} para plantar una semilla junto al Corazón", [_maisha, nucleo])
 	if _maisha.call("lanzar_semilla"):
 		var semilla := get_tree().get_nodes_in_group("semillas").back() as Node2D
 		var casilla := Vector2i((semilla.global_position / 16.0).floor()) if semilla else Vector2i.ZERO
@@ -524,7 +524,7 @@ func _comprobar_leccion_latido() -> void:
 			_ensenando = true
 			Estado.marcar("leccion/latido")
 			_maisha.set("aliento", maxf(float(_maisha.get("aliento")), 60.0))
-			await _leccion_lista().ensenar("latido", "L", "Pulsa L: el Latido aparta a los Petrinos", [_maisha, e])
+			await _leccion_lista().ensenar("latido", "L", "Pulsa {L}: el Latido aparta a los Petrinos", [_maisha, e])
 			_maisha.call("latido")
 			_ensenando = false
 			return

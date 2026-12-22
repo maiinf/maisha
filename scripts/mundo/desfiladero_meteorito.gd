@@ -194,7 +194,7 @@ func _al_apartar_derrumbe() -> void:
 func _al_poner_marca(marca: String) -> void:
 	super(marca)
 	if marca == "carga_sismica":
-		_hud.mostrar_mensaje("Carga Sísmica (I): embiste hacia delante")
+		_hud.mostrar_mensaje("Carga Sísmica ({I}): embiste hacia delante")
 
 
 func _pensar_al_llegar() -> void:

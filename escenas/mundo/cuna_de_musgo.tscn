@@ -13,7 +13,7 @@
 script = ExtResource("1")
 titulo = "Cuna de Musgo"
 combate = false
-ayuda = "WASD mover · C correr · E o Espacio hablar"
+ayuda = "WASD mover · C correr · E hablar"
 
 [node name="Corrupcion" type="Node" parent="."]
 script = ExtResource("2")

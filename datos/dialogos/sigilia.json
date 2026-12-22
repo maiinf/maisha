@@ -77,7 +77,7 @@
 				"marca": [
 					"sigilo_fuego"
 				],
-				"aviso": "Has aprendido el SIGILO DE FUEGO: pulsa U (o RB) para trazarlo"
+				"aviso": "Has aprendido el SIGILO DE FUEGO: pulsa {U} para trazarlo"
 			},
 			{
 				"lineas": [

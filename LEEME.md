@@ -678,12 +678,12 @@ godot --path . --resolution 640x360 --fixed-fps 30 --write-movie pelea.avi res:/
 ```
 
 **El tráiler**: `pruebas/grabar_trailer.gd` lleva a Maisha por los sitios más vistosos de los cuatro mundos en HD-2D, sin
-interfaz; se graba un sitio por vez en `<carpeta>/<escena>.avi` (en un Mac con Intel, con el modo de compatibilidad; si la
+interfaz; se graba un sitio por vez en `<carpeta>/<escena>.avi` (si la
 ventana se tapa, macOS deja de dibujar) y `herramientas/montar_trailer.py` lo monta a 1920×1080 con nombres, fundidos y la
 música de cada mundo (el vídeo va a `videos/`, que no se sube):
 
 ```
-godot --path . --always-on-top --rendering-method gl_compatibility --rendering-driver opengl3 --fixed-fps 30 --write-movie grabaciones/kitovu.avi res://pruebas/ejecutar.tscn -- grabar_trailer kitovu
+godot --path . --always-on-top --fixed-fps 30 --write-movie grabaciones/kitovu.avi res://pruebas/ejecutar.tscn -- grabar_trailer kitovu
 python3 herramientas/montar_trailer.py grabaciones videos/trailer_maisha.mp4
 ```
 
@@ -784,15 +784,19 @@ No hace falta ejecutarlas; sirven para detectar si algo se rompe al cambiar el c
 | Latido | L o Mayúsculas | B |
 | Correr (mantener) | C | LB |
 | Sigilo (Sigilia: cuando se aprende) | U | RB |
-| Cambiar de semilla | Q | — |
 | Tomar sopa | F | Stick derecho (pulsar) |
 | Carga Sísmica (Asterhaul) | I | Gatillo izquierdo (LT) |
 | Pulso Magnético (Asterhaul) | O | Gatillo derecho (RT) |
 | Resonancia de Ámbar (Asterhaul) | P | Stick izquierdo (pulsar) |
-| Cambiar de sigilo (Sigilia) | R | — |
+| Cambiar de sigilo (Sigilia) · filtro de misiones | R | Stick derecho, hacia la derecha |
 | Menú | Esc | Start |
 
-(Se pueden cambiar en Godot: Proyecto → Configuración del proyecto → Mapa de entrada.)
+(Se pueden cambiar en Godot: Proyecto → Configuración del proyecto → Mapa de entrada. Si cambias un botón, cambia también
+su nombre en `scripts/globales/mando.gd`; `prueba_mando` avisa si no coinciden.)
+
+**Las ayudas en pantalla** (la barra de abajo, las lecciones, los diálogos, las misiones y el diario) enseñan la tecla o el
+botón según lo último que se haya usado: lo lleva `scripts/globales/mando.gd`. En los textos, la tecla se escribe entre
+llaves: `Pulsa {J}` se lee «Pulsa J» con teclado y «Pulsa X» con mando.
 
 
 ## Los hechiceros de Giza y el Bestiario
@@ -903,8 +907,9 @@ Decidido con Iam: el juego irá a **HD-2D** (los sprites de pixel art de siempre
 | Lo de pantalla | Niebla, hojas que caen, nevada, ventisca y rayos de sol: la **capa de pantalla**, delante, igual que en 2D |
 | Sombras | Las sombras ovaladas pintadas no se ven: las pone el sol de verdad |
 | Cómo se separa | Cada dibujo va a un «canal» (`visibility_layer` 13-16): la pantalla principal deja de pintar el mundo 2D (`canvas_cull_mask`) y cada capa pinta solo el suyo; la interfaz se queda en el canal 1. Al apagarlo, todo vuelve a su canal |
-| Luz y cámara | Sol que sigue el reloj del día y luz de ambiente medidas para que el suelo al sol salga igual de claro que en 2D; sin niebla 3D. Cámara en perspectiva (30°, inclinada 48°) que sigue a Maisha sin salirse del mapa |
+| Luz y cámara | Sol que sigue el reloj del día y luz de ambiente medidas para que el suelo al sol salga igual de claro que en 2D; sin niebla 3D. El sol viene de detrás, así que los edificios y los jefes llevan además luz propia (`EMISSION`, 0,86) para verse como están pintados. Cámara en perspectiva (30°, inclinada 48°) que sigue a Maisha sin salirse del mapa |
 | Rendimiento | Solo se copian los dibujos a menos de 30 m de la cámara: el fotograma cuesta lo mismo que en 2D (7,5 ms en los Prados) |
+| Motor | **Compatibility** (OpenGL), igual en todos los equipos y en lo que se exporta. Forward+ (Vulkan) falla en los Mac con Intel y aquí no aporta nada: la niebla volumétrica ya no se usa |
 | Prueba | `pruebas/prueba_hd2d.gd` |
 | El pie de los dibujos | Los gemelos se apoyan en el suelo por el pie de su dibujo (antes, los dibujos sin centrar flotaban tanto como su altura) |
 
@@ -1088,7 +1093,6 @@ El primer camino de Asterhaul: un cañón de roca ocre y ámbar al este del Kito
 | Arte | `herramientas/pintar_desfiladero.py` → `arte/mundos/asterhaul/desfiladero/` |
 | Diálogos y misión | `datos/dialogos/asterhaul.json` (nuevo), misión `desfiladero_meteorito` |
 | Prueba | `prueba_desfiladero_meteorito` (47 comprobaciones) |
-| Falta | El botón de mando de la Carga |
 
 ## Asterhaul: Mji-Jiwe, la Ciudad del Cráter (parte 1)
 
@@ -1164,7 +1168,7 @@ Cinco islas de piedra en un lago de escoria fundida, al este de Mji-Jiwe (`docum
 | **Nyundo, el Herrero de 4 Tenazas** | `scripts/enemigos/nyundo.gd`, 12 de vida, atornillado al centro (los brazos se dibujan con código). Tenazazo (avisa con una línea; 1 hoja) y bloque lanzado (su sombra avisa). Un Pulso con la tenaza ya encima —o con el bloque ya cayendo— se lo devuelve: una abolladura. A la segunda se le abre el peto 5 s o 4 golpes. En la furia: avisa menos y da dos tenazazos seguidos. Vencido: `nyundo_vencido`, `cadena_este_rota` y una Esquirla |
 | Arte | `herramientas/pintar_fundicion.py` → `arte/mundos/asterhaul/fundicion/`; Moto en `dibujar_aldeanos.py` |
 | Prueba | `prueba_fundicion_escoria` (57 comprobaciones) |
-| Falta | El botón de mando del Pulso; el icono de debilidad «magnético» en el Bestiario (pedido a Gemini); sonidos propios de Nyundo y las barcazas; que la escoria se mueva (ahora está pintada, quieta); verla en HD-2D |
+| Falta | El icono de debilidad «magnético» en el Bestiario (pedido a Gemini); sonidos propios de Nyundo y las barcazas; que la escoria se mueva (ahora está pintada, quieta); verla en HD-2D |
 
 ## Asterhaul: La Aguja Caída y Kipanga Astral
 
@@ -1185,7 +1189,7 @@ Terrazas de piedra de estrella colgadas sobre el viento astral, al norte de Mji-
 | Esquirlas y secreto | La de Pigo, la del islote del oeste y la de Kipanga; en el islote del este, un secreto |
 | Arte | `herramientas/pintar_aguja.py` → `arte/mundos/asterhaul/aguja/`; Pigo en `dibujar_aldeanos.py` |
 | Prueba | `prueba_aguja_caida` (58 comprobaciones) |
-| Falta | El botón de mando de la Resonancia; el icono de debilidad «resonancia» (pedido a Gemini); sonidos propios (caída al vacío, peñasco, Kipanga); verla en HD-2D |
+| Falta | El icono de debilidad «resonancia» (pedido a Gemini); sonidos propios (caída al vacío, peñasco, Kipanga); verla en HD-2D |
 
 ## Asterhaul: El Núcleo de la Estrella y el Corazón del Meteorito (el final del tercer mundo)
 

@@ -253,14 +253,18 @@ func _ready() -> void:
 
 	print("La Sombra de Renglón:")
 	var sombra: Node2D = _cerca("sombras_renglon", 24, 46)
+	# (vagaba a su aire desde el principio: se la devuelve a su sitio, o a veces quedaba el foso entre ella y Maisha)
+	sombra.global_position = _sitio(24, 46)
 	m.global_position = sombra.global_position + Vector2(-70, 0)
-	sombra.set_process(true)
 	var hojas: int = m.vida
-	for i in 60:
-		await _esperar(0.1)
+	var salto := false
+	sombra.set_process(true)
+	for i in 900:
+		await get_tree().physics_frame
+		salto = salto or sombra.fase == sombra.Fase.SALTA
 		if m.vida < hojas:
 			break
-	_comprobar(m.vida < hojas, "repta hacia Maisha y se le lanza")
+	_comprobar(salto and m.vida < hojas, "repta hacia Maisha y se le lanza")
 	_comprobar(not sombra.recibir_golpe(1, Vector2.UP) and sombra.vida == sombra.VIDA, "es tinta suelta: el cetro la atraviesa")
 	sombra.set_process(false)
 	_elegir(m, "fuego")

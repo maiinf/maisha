@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 	var hay := not m.is_empty() and Misiones.ver_objetivo
 	_alfa = move_toward(_alfa, 0.0 if oculto or not hay else 1.0, delta * 4.0)
 	# el texto del paso: si cambia, se desliza
-	var texto := String(Misiones.paso_actual(m).get("texto", "")) if hay else ""
+	var texto := Mando.texto(String(Misiones.paso_actual(m).get("texto", ""))) if hay else ""
 	if texto != _texto_paso:
 		_texto_anterior = _texto_paso
 		_texto_paso = texto

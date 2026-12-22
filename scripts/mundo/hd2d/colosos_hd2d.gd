@@ -95,7 +95,8 @@ void fragment() {
 	float pulso = 0.88 + 0.12 * sin(TIME * 3.4);
 	float em_natural = max(e_calido * 0.46, max(e_giza * 0.48, e_cian * 0.44)) * pulso * v_capa;
 	ALBEDO = mix(col_base, vec3(1.0, 0.97, 0.88), destello_golpe * 0.55);
-	EMISSION = c.rgb * em_natural + vec3(1.0, 0.92, 0.72) * (destello_golpe * 0.65);
+	// (la misma luz propia que las fachadas de edificios_hd2d.gd: el sol viene de detrás)
+	EMISSION = col_base * 0.86 + c.rgb * em_natural + vec3(1.0, 0.92, 0.72) * (destello_golpe * 0.65);
 	ROUGHNESS = 0.56;
 	SPECULAR = 0.36;
 	METALLIC = 0.14;

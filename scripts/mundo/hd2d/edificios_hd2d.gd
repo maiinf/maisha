@@ -80,7 +80,9 @@ void fragment() {
 	float ganancia_noche = mix(0.72, 0.22, lum_tinte);
 	float em_f = max(e_calido * 1.0, max(e_giza * 0.95, e_cian * 0.90)) * ganancia_noche * pulso_em;
 	ALBEDO = col_final;
-	EMISSION = c.rgb * em_f;
+	// El sol viene de detrás: a la fachada solo le llegaba la luz ambiente (0.39) y el dibujo salía casi negro.
+	// Con su propia luz, la fachada queda como está pintada y el sol sigue marcando tejados y sombras (igual en colosos_hd2d.gd)
+	EMISSION = col_final * 0.86 + c.rgb * em_f;
 	ROUGHNESS = mix(mix(0.84, 0.74, es_madera), 0.44, es_metal);
 	SPECULAR = mix(mix(0.16, 0.20, es_madera), 0.42, es_metal);
 	METALLIC = es_metal * 0.18;

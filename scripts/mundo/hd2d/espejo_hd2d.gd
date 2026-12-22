@@ -75,7 +75,7 @@ const LADO_CAPA := 1024            # píxeles de la capa de suelo (64 m alrededo
 const SOMBREADOR_CAPA := """
 shader_type spatial;
 render_mode diffuse_lambert;
-uniform sampler2D capa : filter_nearest;
+uniform sampler2D capa : filter_nearest, source_color;   // (sin source_color, con Vulkan el suelo salía lavado)
 uniform sampler2D agua : filter_linear;
 uniform sampler2D penas_mask : filter_linear;
 uniform vec2 origen = vec2(0.0);

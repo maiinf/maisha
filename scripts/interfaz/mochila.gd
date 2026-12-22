@@ -235,12 +235,12 @@ const HABILIDADES := [
 	["Latido", "L", "cetro_recibido", "Gasta Aliento. Empuja a todo lo que esté cerca y te protege un instante."],
 	["Cetro templado", "", "cetro_templado", "Corteza templó el cetro en su forja: el golpe llega más lejos."],
 	["Torre del vigía", "", "vigia", "Desde el tejado de Pino, los secretos de los prados se ven desde lejos."],
-	["Escudo de corteza", "J (mantener)", "escudo_corteza", "Mantén J: Maisha levanta el escudo de corteza del Primer Árbol. Para todo lo que venga de frente (espinas, mordiscos, latigazos), pero con él anda despacio y no golpea."],
+	["Escudo de corteza", "J (mantener)", "escudo_corteza", "Mantén {J}: Maisha levanta el escudo de corteza del Primer Árbol. Para todo lo que venga de frente (espinas, mordiscos, latigazos), pero con él anda despacio y no golpea."],
 	["Tomar sopa", "F", "receta_sopa", "Si llevas sopa de Juncia, devuelve 3 hojas de vida al momento, también en plena pelea."],
 	["Carga Sísmica", "I", "carga_sismica", "Gasta Aliento. Embiste hacia delante: rompe lo agrietado, lanza vagonetas, hace sonar pilares y vuelca a los Kaa-Jiwe."],
 	["Pulso Magnético", "O", "pulso_magnetico", "Gasta Aliento. Llama al hierro de la estrella: lo quieto viene; lo que viene hacia ti, se va."],
 	["Resonancia de Ámbar", "P", "resonancia_ambar", "Gasta Aliento. Da la nota: los monolitos que alcanza cantan, y su canto sostiene el cristal y se contagia."],
-	["Sigilo", "U", "sigilo_fuego", "Gasta Aliento. Traza delante la runa elegida (con R se cambia): el fuego enciende y derrite, el hielo congela, el rayo carga."],
+	["Sigilo", "U", "sigilo_fuego", "Gasta Aliento. Traza delante la runa elegida (con {R} se cambia): el fuego enciende y derrite, el hielo congela, el rayo carga."],
 ]
 ## Lazos: [id, nombre, marca para conocerle, descripción]
 const LAZOS := [
@@ -858,7 +858,7 @@ func _envolver(texto: String, ancho: float, tam := 16) -> PackedStringArray:
 ## Texto en varias líneas dentro de un ancho. Devuelve la y de debajo de la última línea.
 func _parrafo(texto: String, pos: Vector2, ancho: float, color: Color, interlineado := 17.0, tam := 16) -> float:
 	var y := pos.y
-	for linea in _envolver(texto, ancho, tam):
+	for linea in _envolver(Mando.texto(texto), ancho, tam):
 		_texto(linea, Vector2(pos.x, y), color, -1.0, tam)
 		y += interlineado
 	return y
@@ -1067,7 +1067,7 @@ func _dibujar_paginas(tinta: float) -> void:
 		if f.get("clave", false):
 			_texto("clave", Vector2(area.end.x - 42, y + 18), Color(TN_ELEGIDA if elegida else TN_ROJO, 0.9 * tinta), -1, 15)
 		if f.get("tecla", "") != "":
-			var tecla := String(f["tecla"])
+			var tecla := Mando.tecla(String(f["tecla"]))
 			var wt := _ancho(tecla, 15) + 8.0
 			PIEL.tecla(_lienzo, Vector2(area.end.x - 10 - wt, y + 5), tecla, _fuente, 15, tinta, elegida)
 		if f.get("id", "") == seguida and seguida != "" and not f.get("hecha", false):
@@ -1824,10 +1824,11 @@ func _dibujar_nodo(id: String, i: int, p: Vector2, tinta: float, elegido: bool) 
 	var lado := 16.0 if r >= 10.0 else 14.0
 	_lienzo.draw_texture_rect_region(NODOS_ICONOS, Rect2(p - Vector2.ONE * lado / 2.0, Vector2.ONE * lado), Rect2(ICONO_RAMA[id] * 16, 0, 16, 16), mod)
 	if i == 0:
-		var tecla: String = HABILIDADES[BASICA_RAMA[id]][1]
+		var tecla := Mando.tecla(HABILIDADES[BASICA_RAMA[id]][1])
+		var ancho_t := maxf(11.0, _ancho(tecla, 12) + 4.0)
 		var c := p + Vector2(r + 6, r - 2)
-		_lienzo.draw_rect(Rect2(c - Vector2(5, 7), Vector2(11, 12)), Color(0.08, 0.06, 0.1, 0.9 * tinta))
-		_lienzo.draw_rect(Rect2(c - Vector2(5, 7), Vector2(11, 12)), Color(TN_TITULO, tinta), false, 1.0)
+		_lienzo.draw_rect(Rect2(c - Vector2(5, 7), Vector2(ancho_t, 12)), Color(0.08, 0.06, 0.1, 0.9 * tinta))
+		_lienzo.draw_rect(Rect2(c - Vector2(5, 7), Vector2(ancho_t, 12)), Color(TN_TITULO, tinta), false, 1.0)
 		_texto(tecla, c + Vector2(-3, 4), Color(TN_TITULO, tinta), -1, 12)
 	if elegido:
 		var giro := _tiempo * 2.0
@@ -1850,7 +1851,7 @@ func _dibujar_panel_nodo(tinta: float) -> void:
 	var y := caja.position.y + 18
 	if _nodo == 0:
 		var h: Array = HABILIDADES[BASICA_RAMA[id]]
-		_texto("%s  (%s)" % [h[0], h[1]], Vector2(x, y), Color(col, tinta))
+		_texto("%s  (%s)" % [h[0], Mando.tecla(h[1])], Vector2(x, y), Color(col, tinta))
 		_parrafo(String(h[3]), Vector2(x, y + 18), caja.size.x - 24, Color(TN_TINTA, tinta), 15.0)
 		return
 	var niveles: Array = Artes.buscar(id).get("niveles", [])
@@ -1881,7 +1882,7 @@ func _dibujar_panel_nodo(tinta: float) -> void:
 		aviso = "Te faltan Cristales"
 		color_aviso = TN_ROJO
 	else:
-		aviso = "Mantén E / Clic"
+		aviso = "Mantén " + Mando.tecla("E / Clic")
 		color_aviso = col
 		var barra := Rect2(xd, yd + 25, 160, 6)
 		PIEL.medidor(_lienzo, barra, _mantenido / MANTENER, col, -1.0, Color.WHITE, tinta)

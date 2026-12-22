@@ -15,7 +15,6 @@ const TAPA := preload("res://arte/interfaz/diario/tapa.png")
 const LISTA := preload("res://scripts/interfaz/menu_lista.gd")
 const PIEL := preload("res://scripts/interfaz/piel.gd")
 const FUENTE := preload("res://fuentes/pixelify_sans.woff")
-const VERSION := "v0.6 · prototipo"
 const APAGADO := Color("c9b07e")
 const LOMO := 320.0
 const LLAMA := Vector2(284, 124)          # la punta de la mecha (la misma que en pintar_inicio_mesa.py)
@@ -345,8 +344,9 @@ func _dibujar_tarjeta(alfa: float) -> void:
 		_lienzo.draw_polyline(PackedVector2Array([p, p + Vector2(30, 6)]), Color(1, 1, 1, 0.25 * alfa), 1.0)
 	# divisor y la versión, a lápiz en la esquina
 	PIEL.divisor(_lienzo, tarjeta.position.x + 18, tarjeta.end.x - 18, tarjeta.end.y - 26, PIEL.TINTA_APAGADA, 0.55 * alfa)
-	var ancho := _fuente.get_string_size(VERSION, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
-	_lienzo.draw_string(_fuente, tarjeta.end - Vector2(16 + ancho, 10), VERSION, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(PIEL.TINTA_APAGADA, 0.85 * alfa))
+	var version := "v" + String(ProjectSettings.get_setting("application/config/version"))
+	var ancho := _fuente.get_string_size(version, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	_lienzo.draw_string(_fuente, tarjeta.end - Vector2(16 + ancho, 10), version, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(PIEL.TINTA_APAGADA, 0.85 * alfa))
 
 
 ## La llama de la vela: una gota que se mece, con el corazón azulado y la punta blanca

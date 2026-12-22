@@ -126,7 +126,7 @@ func _caja_narrador() -> Rect2:
 ## Una línea puede empezar con la cara de quien habla: «[sonrisa] ¡Gracias!».
 ## Con retrato, se usa arte/retratos/<id>_<cara>.png; si habla o piensa Maisha, pone esa expresión.
 func _poner_linea() -> void:
-	var linea := String(_lineas[_indice])
+	var linea := Mando.texto(String(_lineas[_indice]))
 	_retrato = _retrato_base
 	if linea.begins_with("[") and linea.find("]") > 0:
 		var cara := linea.substr(1, linea.find("]") - 1)

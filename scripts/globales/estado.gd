@@ -99,7 +99,7 @@ const OBJETOS := {
 	"llave_compuerta": {"uno": "Llave de compuerta", "encargo": 0, "hecho": "", "icono": 25,
 		"texto": "La llave de repuesto de Mfereji: una manivela de hierro en T. Encaja en las ruedas doradas de las compuertas del Canal."},
 	"sopa": {"uno": "Sopa de Juncia", "encargo": 0, "hecho": "", "icono": 10, "usable": true,
-		"texto": "Calentita. Devuelve 3 hojas de vida. Tómala con F (o desde aquí, con Acción), incluso en plena pelea."},
+		"texto": "Calentita. Devuelve 3 hojas de vida. Tómala con {F} (o desde aquí, con Acción), incluso en plena pelea."},
 }
 ## Cuántas hojas devuelve una sopa
 const SOPA_CURA := 3

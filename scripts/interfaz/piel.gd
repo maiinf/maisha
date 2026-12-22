@@ -255,6 +255,7 @@ static func texto_centrado_y(box_y: float, box_h: float, fuente: Font, tam := 16
 ## Pastilla / tecla tactil con bisel 3D. Devuelve su ancho en pixeles.
 static func tecla(lienzo: CanvasItem, pos: Vector2, etiqueta: String, fuente: Font, tam := 16,
 		alfa := 1.0, iluminada := false) -> float:
+	etiqueta = Mando.tecla(etiqueta)
 	if fuente == null or alfa <= 0.01:
 		return 0.0
 	var p := pos.round()
@@ -285,7 +286,7 @@ static func barra_teclas(lienzo: CanvasItem, cx: float, y_centro: float, items: 
 	var anchos_d := []
 	for par_v: Variant in items:
 		var par: Array = par_v
-		var tk := String(par[0])
+		var tk := Mando.tecla(String(par[0]))
 		var ds := String(par[1])
 		var wt := 8.0 if tk == "·" else roundf(fuente.get_string_size(tk, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x + 9.0)
 		var wd := roundf(fuente.get_string_size(ds, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x) if not ds.is_empty() else 0.0

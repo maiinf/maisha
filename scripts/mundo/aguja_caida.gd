@@ -178,7 +178,7 @@ func _al_vencer_kipanga() -> void:
 func _al_poner_marca(marca: String) -> void:
 	super(marca)
 	if marca == "resonancia_ambar":
-		_hud.mostrar_mensaje("Resonancia de Ámbar (P): haz cantar a los monolitos")
+		_hud.mostrar_mensaje("Resonancia de Ámbar ({P}): haz cantar a los monolitos")
 
 
 func _pensar_al_llegar() -> void:

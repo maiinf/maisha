@@ -54,4 +54,4 @@ func interactuar() -> void:
 		maisha.call("celebrar")
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud:
-		hud.call("mostrar_mensaje", "Escudo de corteza: mantén J para levantarlo")
+		hud.call("mostrar_mensaje", "Escudo de corteza: mantén {J} para levantarlo")

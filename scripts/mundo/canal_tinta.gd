@@ -121,7 +121,7 @@ func _al_poner_marca(marca: String) -> void:
 	if marca == "sigilo_hielo":
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud:
-			hud.mostrar_mensaje("Sigilo de Hielo (R para cambiar)")
+			hud.mostrar_mensaje("Sigilo de Hielo ({R} para cambiar)")
 
 
 ## Al pisar el anillo de la Gran Dársena, despierta Pweza. Mientras pelean, la cámara se va hacia la mitad entre
