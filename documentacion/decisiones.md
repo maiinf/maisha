@@ -660,3 +660,14 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Vecinos | Cada fénec, con su cuerpo, su ropa y su oficio, despierto y desvelado. |
 | Partidas guardadas | Si alguien guardó donde ahora hay una casa, aparece en la plaza. |
 | Prueba del Kitovu | Fallaba de vez en cuando, también antes de esto: si el sorteo ponía dos manchas pegadas, la prueba dejaba a Maisha dentro de la vecina. Ahora entra por un lado libre (42 de 42). El juego no cambia. |
+
+### 2026-12-23 · Las ciudades, una a una: Maandiko (Iam: «Sí, Maandiko»)
+| Qué | Decisión |
+| :--- | :--- |
+| Suelo | Nieve en montones suaves (antes, un ruido blanco a rayas), calles de adoquín morado con la nieve apartada a los lados y una senda pisada de cada puerta a la calle. |
+| Plaza del Índice | Un disco de losas con aros de latón y **doce placas, una runa por cada nombre** del Índice. |
+| Casas | Una por oficio, y todas a oscuras: **cada casa se enciende cuando su escriba recupera el nombre**, y el vecindario, una ventana más con cada nombre. Así se ve despertar la ciudad. La canción de la pared de Wimbo se corta a la mitad hasta entonces. |
+| Escribas | Los ocho, con cuerpo, ropa y oficio propios, en color y en blanco (antes eran el mismo dibujo). En blanco, la ropa es un poco más oscura para que se vean en la nieve. |
+| Calles | Tendederos de páginas, carros de libros, leña, barriles de tinta, bancos, braseros, tablones y un muñeco de nieve con orejas de armiño. |
+| Mapa | Las casas ya no son letras del mapa: las coloca la escena. Fuera dos pinos y dos rocas que quedaban dentro. |
+| HD-2D | Un edificio puesto del revés salía roto (la torre a un lado y su dibujo al otro). Arreglado para todos los mundos. |

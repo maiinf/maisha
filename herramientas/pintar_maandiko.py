@@ -5,9 +5,7 @@
 Genera en arte/mundos/sigilia/maandiko/:
   casa_escriba.png  2 × 72×80 casas de escribas: piedra morada en hiladas, tejado a dos aguas de cobre dorado con nieve,
                     ventana redonda encendida, puerta de madera con su farolito, una repisa con libros y chimenea
-  casa_kalamu.png   96×104 la casa de Kalamu, la archivera mayor: más alta, con un torreón, un balcón con rollos de
-                    pergamino y una ventana alta en arco
-  taller_taa.png    80×80 el taller de Taa: faroles colgados en la fachada, una pértiga apoyada y un fuelle
+                    (ahora solo la usa la casa de Mfereji, en el Canal; las de la ciudad, en pintar_casas_maandiko.py)
   gran_archivo.png  192×160 el Gran Archivo: escalinata, columnas, puerta alta encendida y la cúpula dorada nervada
   puesto_tinta.png  2 × 56×48 un puesto del Mercado de Tinta: mostrador con tinteros de colores, plumas y papel, toldo
                     a rayas magenta
@@ -141,86 +139,6 @@ def casa_escriba(k):
         lz.sombrear(lb, ["#140c14", LIBROS[(i + k) % 5], "#e8d8c0"], 0.5, LUZ)
     # nieve al pie
     pie = lz.elipse(36, 79, 32, 2.4) * (lz.y < 80)
-    lz.sombrear(pie, NIEVE[1:], 1, LUZ)
-    return lz.sprite(contorno=0.5)
-
-
-def casa_kalamu():
-    W, H = 96, 104
-    lz = Lienzo(W, H, s=5, semilla=7200)
-    base = 102
-    muro = lz.poligono([(12, base), (12, 50), (70, 50), (70, base)])
-    _muro(lz, muro, 7201)
-    torre = lz.poligono([(62, base), (62, 30), (86, 30), (86, base)])
-    _muro(lz, torre, 7202)
-    lz.pintar(lz.desenfocar(torre, 1) * torre * (lz.x < 64), PIEDRA[0], 0.4)
-    # tejados: el de la casa a dos aguas, el de la torre cónico y alto
-    tejado = lz.poligono([(6, 52), (40, 22), (72, 52)])
-    escama = ((np.sin(lz.x * 1.4 + np.floor(lz.y / 3) * 1.6) > 0.2) * ((lz.y % 3) > 0.6)) * 1.0
-    lz.sombrear(tejado, COBRE, 5, LUZ, textura=0.5 + escama * 0.3, fuerza_tex=0.4)
-    _nieve_encima(lz, tejado, 5.0, semilla=7203)
-    _carambanos(lz, 52.5, 8, 62, 7205)
-    cono = lz.poligono([(58, 32), (74, 2), (90, 32)])
-    lz.sombrear(cono, COBRE, 4, LUZ, textura=0.5 + escama * 0.3, fuerza_tex=0.4)
-    _nieve_encima(lz, cono, 2.5, semilla=7204)
-    lz.pintar(lz.trazo([(74, 2), (74, -2)], 0.5), COBRE[3])
-    # la ventana alta en arco de la torre (el estudio de Kalamu, siempre encendido)
-    arco = np.maximum(lz.poligono([(70, 58), (70, 44), (78, 44), (78, 58)]), lz.elipse(74, 44, 4, 4) * (lz.y < 44.5))
-    lz.sombrear(np.clip(lz.desenfocar(arco, 0.6) * 1.5, 0, 1), COBRE[:4], 0.8, LUZ)
-    vid = np.maximum(lz.poligono([(71, 57), (71, 44.5), (77, 44.5), (77, 57)]), lz.elipse(74, 44.5, 3, 3) * (lz.y < 45))
-    lz.pintar(vid, VENTANA[3])
-    lz.pintar(vid * (np.abs(lz.x - 74) < 0.3), COBRE[1])
-    lz.sumar_luz(lz.desenfocar(vid, 3), VENTANA[1], 0.45)
-    # el balcón con rollos de pergamino colgados
-    bal = lz.poligono([(18, 70), (56, 70), (56, 73), (18, 73)])
-    lz.sombrear(bal, MADERA, 1, LUZ)
-    for i in range(9):
-        lz.pintar(lz.trazo([(19 + i * 4.2, 64), (19 + i * 4.2, 70)], 0.35), MADERA[1])
-    for i in range(4):
-        rx = 22 + i * 9
-        rollo = lz.poligono([(rx, 73), (rx + 5, 73), (rx + 5, 84 + (i % 2) * 3), (rx, 84 + (i % 2) * 3)])
-        lz.sombrear(rollo, ["#8a7454", "#c9b07e", "#e2cea0", "#fff3d8"], 1, LUZ)
-        lz.pintar(lz.trazo([(rx + 1, 77), (rx + 4, 77)], 0.3) * rollo, TINTA[2], 0.8)
-        lz.pintar(lz.trazo([(rx + 1, 79.5), (rx + 3.5, 79.5)], 0.3) * rollo, TINTA[2], 0.7)
-    _ventana_redonda(lz, 38, 40, 4.5)
-    _puerta(lz, 38, base, 12, 20)
-    # el letrero: una pluma de cobre sobre la puerta
-    lz.pintar(lz.trazo(lz.curva((32, 79), (38, 75), (44, 73), n=12), 1.0, 0.3), COBRE[3])
-    pie = lz.elipse(48, base + 1, 42, 2.4) * (lz.y < H)
-    lz.sombrear(pie, NIEVE[1:], 1, LUZ)
-    return lz.sprite(contorno=0.5)
-
-
-def taller_taa():
-    W, H = 80, 80
-    lz = Lienzo(W, H, s=5, semilla=7300)
-    base = 78
-    muro = lz.poligono([(10, base), (10, 42), (70, 42), (70, base)])
-    _muro(lz, muro, 7301)
-    tejado = lz.poligono([(4, 44), (40, 18), (76, 44)])
-    escama = ((np.sin(lz.x * 1.4 + np.floor(lz.y / 3) * 1.6) > 0.2) * ((lz.y % 3) > 0.6)) * 1.0
-    lz.sombrear(tejado, COBRE, 5, LUZ, textura=0.5 + escama * 0.3, fuerza_tex=0.4)
-    _nieve_encima(lz, tejado, 5.0, semilla=7302)
-    _carambanos(lz, 44.5, 6, 74, 7303)
-    # el portalón del taller, abierto, con el fuego de la fragua dentro
-    p = _puerta(lz, 32, base, 18, 22, encendida=True)
-    lz.pintar(p * (lz.y > base - 6), "#c86a2a", 0.6)
-    # faroles colgados de una barra en la fachada
-    lz.pintar(lz.trazo([(12, 48), (68, 48)], 0.6), "#2a2a30")
-    for i, fx in enumerate((16, 50, 58, 66)):
-        lz.pintar(lz.trazo([(fx, 48), (fx, 51)], 0.3), "#2a2a30")
-        jaula = lz.poligono([(fx - 2, 51), (fx + 2, 51), (fx + 2.4, 56), (fx - 2.4, 56)])
-        lz.sombrear(jaula, COBRE[:4], 0.6, LUZ)
-        luz = lz.elipse(fx, 53.5, 1.3, 1.8)
-        lz.pintar(luz, VENTANA[3] if i % 2 == 0 else "#3a3456")
-        if i % 2 == 0:
-            lz.sumar_luz(lz.desenfocar(luz, 3), VENTANA[1], 0.45)
-    # la pértiga apoyada y un fuelle
-    lz.pintar(lz.trazo([(64, base), (58, 52)], 0.6), COBRE[2])
-    fu = lz.poligono([(46, base), (54, base), (52, base - 6), (48, base - 6)])
-    lz.sombrear(fu, MADERA, 1, LUZ)
-    _ventana_redonda(lz, 40, 34, 3.8)
-    pie = lz.elipse(40, base + 1, 34, 2.4) * (lz.y < H)
     lz.sombrear(pie, NIEVE[1:], 1, LUZ)
     return lz.sprite(contorno=0.5)
 
@@ -408,8 +326,6 @@ def main():
         return
 
     guardar("casa_escriba.png", [casa_escriba(0), casa_escriba(1)])
-    guardar("casa_kalamu.png", [casa_kalamu()])
-    guardar("taller_taa.png", [taller_taa()])
     guardar("gran_archivo.png", [gran_archivo()])
     guardar("puesto_tinta.png", [puesto_tinta(0), puesto_tinta(1)])
     guardar("fuente.png", [fuente()])

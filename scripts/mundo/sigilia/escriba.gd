@@ -5,7 +5,7 @@ extends "res://scripts/mundo/sigilia/vecino.gd"
 ## Su conversación es la de su nombre («daftari», ...), con sus partes en blanco y con nombre.
 
 @export var nombre := ""
-## su dibujo con color (el de en blanco es «<dibujo>_blanco»): el de escriba, o uno propio (Mfereji)
+## su dibujo con color (el de en blanco es «<dibujo>_blanco»): (cada escriba de Maandiko, el suyo)
 @export var dibujo := "escriba"
 ## (los artesanos en gris de Asterhaul son lo mismo: dibujo «<dibujo>_gris» y marca «<nombre>_pulso»)
 @export var sufijo_apagado := "_blanco"

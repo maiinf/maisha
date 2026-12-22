@@ -18,6 +18,7 @@ import numpy as np
 import cv2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scipy.ndimage import distance_transform_edt as _dt
 from scipy.spatial import cKDTree
 from pintor import Lienzo, rampa, hex2, desplazar, cuantizar, guardar_png_ligero, PALETA, RAIZ  # noqa: E402
 
@@ -390,6 +391,103 @@ def _nevar(lz, tipos, fina, media, pared, conservar=(), lila=False, sin_agua=Fal
     caramb = filo * (estirar(fina, 4) > 0.62)
     for k in (1.0, 2.0, 3.0):
         lz.pintar(np.clip(desplazar(lz, caramb, 0, k), 0, 1) * pared * (fina > 0.25 * k), NIEVE_S[6 - int(k)], 0.85)
+
+
+NIEVE_MAAN = ["#4a4568", "#5a557a", "#6a658b", "#7a759b", "#8a85a9", "#9d98b8", "#b4b0ca"]
+ADOQUIN_MAAN = ["#262238", "#38334e", "#4b4664", "#605a7a", "#767090", "#8d88a4"]
+LATON_MAAN = ["#4a3414", "#7a5a22", "#a88238", "#cfaa58"]
+# las puertas de las casas (casilla de la base; las mismas de CASAS y VECINDARIO en scripts/mundo/maandiko.gd)
+PUERTAS_MAAN = [(8, 19), (42, 18), (23, 32), (7, 35), (60, 41), (29, 47), (52, 41), (19, 39), (26, 19), (48, 8), (55, 12),
+                (63, 12), (8, 11), (7, 46), (14, 52), (23, 50), (53, 49), (62, 48), (18, 19), (44, 45)]
+
+
+def _ciudad_maandiko(lz, tipos, fina, media):
+    """Las calles de MAANDIKO: nieve lisa, en montones suaves; ADOQUÍN morado limpio de nieve (con su bordillo y la nieve
+    apartada a los lados); una senda pisada de cada puerta a la calle; y la PLAZA DEL ÍNDICE, un gran disco de losas con
+    doce radios y doce placas de latón, una por cada nombre."""
+    ri = mascara(lz, tipos, ("risco",), 4.0, 0.5, semilla=50)
+    suelo = np.clip(1 - ri, 0, 1)
+    # LA NIEVE: montones suaves, con luz del noroeste y sombra lila
+    lomas = lz.ruido(34, 3, semilla=921)
+    dy, dx = np.gradient(lz.desenfocar(lomas, 5))
+    luz = np.clip(-(dx + dy) * 26 * lz.s, -1, 1)
+    v = 0.5 + luz * 0.2 + (lz.ruido(90, 2, semilla=922) - 0.5) * 0.2 + (fina - 0.5) * 0.05
+    lz.pintar(suelo, rampa(NIEVE_MAAN, np.clip(v, 0, 1)))
+    lz.pintar((fina > 0.988) * suelo, "#dcd8ec", 0.6)
+    # LAS CALLES
+    ancho, alto = len(tipos[0]), len(tipos)
+    cam = np.zeros((lz.H, lz.W), np.float32)
+    for y in range(alto):
+        for x in range(ancho):
+            if tipos[y][x] == "camino":
+                cv2.rectangle(cam, (x * 16 * lz.s, y * 16 * lz.s), ((x + 1) * 16 * lz.s - 1, (y + 1) * 16 * lz.s - 1), 1.0, -1)
+    suave = lz.desenfocar(cam, 9) + (media - 0.5) * 0.1
+    calle = (suave > 0.5) * suelo
+    lejos, (iy, ix) = _dt(calle < 0.5, return_indices=True)
+    # las sendas: de cada puerta a la calle más cercana, nieve pisada con huellas
+    sendas = np.zeros((lz.H, lz.W))
+    for (px, py) in PUERTAS_MAAN:
+        x, y = px * 16 + 8, py * 16 + 20
+        fin = (ix[y * lz.s, x * lz.s] / lz.s, iy[y * lz.s, x * lz.s] / lz.s)
+        medio = (x * 0.6 + fin[0] * 0.4, max(y, fin[1]) + 4)
+        sendas = np.maximum(sendas, lz.trazo(lz.curva((x, y - 4), medio, fin, n=24), 10))
+        sendas = np.maximum(sendas, lz.elipse(x, y, 26, 9))
+    sendas = (lz.desenfocar(sendas, 2.5) + (media - 0.5) * 0.5 > 0.5) * suelo * (calle < 0.5)
+    lz.pintar(sendas, rampa(["#4e4a68", "#625d7e", "#777294", "#8d88a8"], np.clip(0.55 + (lz.ruido(7, 2, semilla=923) - 0.5) * 0.7, 0, 1)), 0.75)
+    lz.pintar(np.clip(sendas - desplazar(lz, sendas, 0, 1.4), 0, 1), "#46405e", 0.6)
+    huella = (lz.ruido(1.3, 1, semilla=924) > 0.8) * sendas
+    lz.pintar(huella, "#4a4562", 0.6)
+    # la nieve apartada, en un caballón a cada lado
+    orilla = lz.distancia(1 - calle) * (1 - calle) * suelo
+    caballon = ((orilla > 0) & (orilla < 6 + (media - 0.5) * 8)) * (1 - sendas)
+    lz.pintar(caballon, rampa(NIEVE_MAAN[2:], np.clip(0.95 - orilla / 12, 0, 1)))
+
+    def adoquines(m, w, h):
+        fila = np.floor(lz.y / h)
+        u = lz.x + (np.sin(fila * 12.9) * 43758.5 % 1) * w
+        tono = (np.sin(np.floor(u / w) * 78.2 + fila * 12.9) * 43758.5) % 1
+        fx, fy = (u % w) / w, (lz.y % h) / h
+        vv = 0.55 + (tono - 0.5) * 0.42 + (0.5 - fy) * 0.2 + (0.5 - fx) * 0.08 + (fina - 0.5) * 0.12
+        lz.pintar(m, rampa(ADOQUIN_MAAN, np.clip(vv, 0, 1)))
+        junta = (fx < 0.11) | (fy < 0.17)
+        lz.pintar(m * junta, ADOQUIN_MAAN[0], 0.7)
+        lz.pintar(m * junta * (lz.ruido(11, 2, semilla=925) > 0.58), NIEVE_MAAN[4], 0.65)      # nieve en las juntas
+
+    adoquines(calle, 9.0, 5.5)
+    dentro = lz.distancia(calle)
+    lz.pintar(calle * (dentro < 4), rampa(ADOQUIN_MAAN[2:], np.clip(0.75 + (fina - 0.5) * 0.3, 0, 1)))      # el bordillo
+    lz.pintar(calle * (np.abs(dentro - 4) < 0.6), ADOQUIN_MAAN[0], 0.8)
+    lz.pintar(calle * (dentro < 4) * (((lz.x + lz.y) % 13) < 0.8), ADOQUIN_MAAN[0], 0.6)
+    copos = calle * (lz.ruido(17, 3, semilla=926) > 0.77)
+    lz.pintar(copos, NIEVE_MAAN[4], 0.75)
+    # LA PLAZA DEL ÍNDICE
+    cx, cy = 36 * 16 + 8, 27 * 16 + 8
+    ex, ey = lz.x - cx, (lz.y - cy) * 9.5 / 7.5
+    rp, an = np.hypot(ex, ey), np.arctan2(ey, ex) + np.pi
+    plaza = (rp < 152) * 1.0
+    anillo = np.floor(rp / 19)
+    corte = an / (2 * np.pi) * (6 + anillo * 6)
+    celda = (np.sin(anillo * 12.9898 + np.floor(corte) * 78.233) * 43758.5453) % 1
+    lz.pintar((rp < 160) * suelo * (1 - calle), NIEVE_MAAN[5], 0.8)
+    lz.pintar(plaza, rampa(ADOQUIN_MAAN[1:], np.clip(0.62 + (celda - 0.5) * 0.5 + (fina - 0.5) * 0.14 + (media - 0.5) * 0.2, 0, 1)))
+    junta = ((rp % 19) < 1.0) | (np.abs((corte % 1) - 0.5) > 0.5 - 9.0 / np.maximum(rp * 2 * np.pi, 1) * (1 + anillo) * 0.55)
+    lz.pintar(plaza * junta, ADOQUIN_MAAN[0], 0.7)
+    lz.pintar(plaza * (lz.ruido(22, 3, semilla=927) > 0.78), NIEVE_MAAN[4], 0.7)
+    for r0 in (58, 112, 149):                                                               # los aros de latón
+        lz.pintar(plaza * (np.abs(rp - r0) < 1.3), LATON_MAAN[2]); lz.pintar(plaza * (np.abs(rp - r0 - 1.6) < 0.5), ADOQUIN_MAAN[0], 0.7)
+    rng = np.random.default_rng(12)
+    for k in range(12):
+        a = k * np.pi / 6 + np.pi / 12
+        ux, uy = np.cos(a), np.sin(a)
+        largo, lado = ex * ux + ey * uy, -ex * uy + ey * ux
+        lz.pintar(plaza * (np.abs(lado) < 0.9) * (largo > 58) * (largo < 112), LATON_MAAN[1], 0.9)
+        px, py = cx + ux * 130, cy + uy * 130 * 7.5 / 9.5
+        lz.pintar(lz.elipse(px, py + 0.8, 11.5, 9), ADOQUIN_MAAN[0], 0.8)
+        lz.sombrear(lz.elipse(px, py, 10.5, 8), LATON_MAAN, 3, (-0.6, -0.7, 0.5))
+        lz.pintar(lz.elipse(px, py, 8, 5.8), ADOQUIN_MAAN[1])
+        q = [(px + rng.uniform(-4, 4), py + rng.uniform(-3, 3)) for _ in range(3)]              # su runa, cada una distinta
+        for a0, b0 in (((px, py - 4), (px, py + 4)), ((px, q[0][1]), q[1]), ((px, py - 3), q[2])):
+            lz.pintar(lz.trazo([a0, b0], 0.9), LATON_MAAN[3])
 
 
 def _agua_espejo(lz, agua, prof, fina):
@@ -1111,6 +1209,17 @@ def pintar_aguja(nombre, salida=None):
     print("Suelo pintado:", destino, (lz.w, lz.h))
 
 
+def _guardar_con_paleta(lz, destino, rampas, fuera=None):
+    """Guarda el suelo con sus propios colores añadidos a la paleta (donde «fuera», solo con la paleta de siempre)"""
+    propios = np.concatenate([rampa(r, np.linspace(0, 1, 14)) for r in rampas])
+    peq = cv2.resize(lz.img.astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA).astype(float)
+    img = cuantizar(peq, 0.008, np.concatenate([PALETA, propios]))
+    if fuera is not None:
+        m = cv2.resize(fuera.astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA)[..., None] > 0.5
+        img = np.where(m, cuantizar(peq, 0.014), img)
+    guardar_png_ligero(destino, (np.clip(img, 0, 1) * 255).round().astype(np.uint8))
+
+
 LOSA_JIONI = ["#4c3730", "#674e41", "#7e6452", "#927865", "#a38b78", "#b29e89", "#bdad9a"]
 ARENA_JIONI = ["#85674f", "#9c7c60", "#ad8f71", "#baa184", "#c6b298"]
 CANTO_JIONI = ["#24161e", "#42292c", "#5e3f3a", "#7c584a", "#98725c", "#b48e70"]     # la roca del borde y su murete
@@ -1281,11 +1390,7 @@ def pintar_mirador(nombre, salida=None):
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     if jioni:
         # (la paleta de las cinemáticas no tiene beis y la arenisca saltaba a naranja, en vetas que parecían lava)
-        propios = np.concatenate([rampa(r, np.linspace(0, 1, 14)) for r in (LOSA_JIONI, ARENA_JIONI, CALLE_JIONI, CANTO_JIONI, ["#5a4066", "#927890"])])
-        peq = cv2.resize(lz.img.astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA).astype(float)
-        fuera = cv2.resize((vacio * (1 - canto)).astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA)[..., None] > 0.5
-        img = np.where(fuera, cuantizar(peq, 0.014), cuantizar(peq, 0.008, np.concatenate([PALETA, propios])))
-        guardar_png_ligero(destino, (np.clip(img, 0, 1) * 255).round().astype(np.uint8))
+        _guardar_con_paleta(lz, destino, (LOSA_JIONI, ARENA_JIONI, CALLE_JIONI, CANTO_JIONI, ["#5a4066", "#927890"]), vacio * (1 - canto))
         print("Suelo pintado:", destino, (lz.w, lz.h))
         return
     lz.guardar(destino, tramado=0.014)
@@ -1817,6 +1922,8 @@ def pintar(nombre, salida=None):
     pared = _riscos(lz, tipos, fina, media, cara=2.0 if (canada or paso or olvidado or ruinas) else 1.0)
     if olvidado or ruinas:
         _nevar(lz, tipos, fina, media, pared, conservar=("losas",) if ruinas else (), lila=nombre in SIGILIA, sin_agua=nombre == "canal_tinta")
+    if nombre == "maandiko":
+        _ciudad_maandiko(lz, tipos, fina, media)
     if canada or paso:
         _mesetas(lz, tipos, fina, media, pared)
 
@@ -1833,7 +1940,10 @@ def pintar(nombre, salida=None):
 
     destino = salida or os.path.join(RAIZ, "arte", "mundos", "sigilia" if nombre in SIGILIA else "raiz", "suelos", nombre + "_suelo.png")
     os.makedirs(os.path.dirname(destino), exist_ok=True)
-    lz.guardar(destino, tramado=0.016)
+    if nombre == "maandiko":
+        _guardar_con_paleta(lz, destino, (NIEVE_MAAN, ADOQUIN_MAAN, LATON_MAAN))
+    else:
+        lz.guardar(destino, tramado=0.016)
     print("Suelo pintado:", destino, (lz.w, lz.h))
 
 

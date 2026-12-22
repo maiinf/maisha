@@ -63,7 +63,8 @@ Iam ha tomado la decisión firme y con todo el cariño al proyecto de que **Mais
 | Ilustraciones de la historia (600×256) | `cinematicas.py <nombre>` (y `cinematicas_*.py`) |
 | El Primer Árbol y Mauti | `pintar_primer_arbol.py` |
 | Sigilia: Paso de la Escarcha (estelas) | `pintar_escarcha.py` |
-| Sigilia: Maandiko (casas, Archivo, puestos, fuente, charcos) | `pintar_maandiko.py` |
+| Sigilia: Maandiko (Archivo, puestos, fuente, charcos, la casa de Mfereji) | `pintar_maandiko.py` |
+| Maandiko: la casa de cada escriba, la de Kalamu, el taller de Taa y las cosas de la calle | `pintar_casas_maandiko.py` |
 | Sigilia: tienda de Wino · Asterhaul: tienda de Chuma | `pintar_tienda_wino.py`, `pintar_tienda_chuma.py` |
 | Sigilia: Las Estanterías (escalera, tintero, atril) | `pintar_estanterias.py` |
 | Sigilia: El Canal de Tinta (Ruba, Pweza) y El Observatorio (bobinas, Saa, Kengele, cúpula) | `pintar_canal.py`, `pintar_observatorio.py` |

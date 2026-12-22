@@ -147,7 +147,7 @@ func _ready() -> void:
 		await _leer_dialogo()
 		await _esperar(1.0)
 		await _leer_dialogo()
-		_comprobar(Estado.tiene(nombre + "_nombre") and e.id == "escriba", "%s recupera su nombre y habla" % nombre.capitalize())
+		_comprobar(Estado.tiene(nombre + "_nombre") and e.id == nombre, "%s recupera su nombre y habla" % nombre.capitalize())
 	_comprobar(INDICE.completo() and Estado.tiene("indice_completo"), "con los doce nombres, el Índice está completo")
 	m.global_position = Vector2(36 * 16, 17 * 16)
 	Input.action_press("mover_arriba")

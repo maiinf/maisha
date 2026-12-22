@@ -67,6 +67,7 @@ MATERIALES = {
     # ASTERHAUL
     "daman":    ["3A2A22", "6E5444", "9A7A62", "C2A486"],   # pelo pardo de damán de roca
     "polvo":    ["5E5A58", "86827E", "A6A29C", "C4C0B8"],   # el polvo gris que deja mudos a los canteros
+    "ropa_blanca": ["5A566C", "868296", "A09CB0", "BAB6C8"],  # (y la ropa y las cosas, un poco más oscuras: que se vean en la nieve)
     "en_blanco": ["8A869A", "B4B0C2", "CDCAD8", "E0DEE8"],  # lo que la Tinta Quieta deja sin color
     # EL VALLE DEL OCASO
     "fenec":    ["6A4424", "B8864E", "E0B47A", "F6DCA8"],   # pelo de zorro fénec (arena al atardecer)
@@ -1416,6 +1417,165 @@ def escriba_blanco():
     return escriba(True)
 
 
+# ---- LOS OCHO ESCRIBAS CON NOMBRE: cada cual con su cuerpo y su oficio ----
+def _armino(l, y=10, rx=4.3, cola=True, cx=11.5, cabeza=5.0):
+    """Un armiño a medida: «y» es la altura de la cabeza (menos = más alto) y «rx» lo ancho que es"""
+    if cola:
+        for k, (x, yy) in enumerate(((3, 29), (2, 28), (2, 27), (3, 26), (4, 25), (5, 25))):
+            l.px(x, yy, "tinta" if k < 3 else "armino", 2)
+    alto = 30 - (y + 6)
+    l.ovalo(cx, y + 6 + alto / 2, rx, alto / 2, "armino")
+    l.ovalo(cx, y + 5.5, 2.6, 2.8, "armino")
+    l.ovalo(cx, y, cabeza, 4.0, "armino")
+    l.ovalo(cx, y + 2.6, 2.4, 1.5, "hocico", plano=True)
+    l.px(int(cx - 0.5), y + 2, "rosa", 2); l.px(int(cx + 0.5), y + 2, "rosa", 2)
+    for lado, x0 in ((-1, int(cx - cabeza + 1)), (1, int(cx + cabeza - 1))):
+        l.px(x0, y - 4, "armino", 2); l.px(x0 - lado, y - 5, "armino", 2); l.px(x0 - lado, y - 4, "rosa", 1)
+        l.px(x0 + lado * 1, y + 2, "cana", 3); l.px(x0 + lado * 2, y + 3, "cana", 3)
+    for x in (int(cx) - 2, int(cx) + 3):
+        l.rect(x - 1, 29, x + 1, 30, "armino", 1)
+
+
+def _daftari(l):
+    """El encuadernador: ancho y tranquilo, mandil de cuero, gafas en la frente, el libro que cose y su aguja."""
+    _armino(l, 11, 5.6)
+    l.ovalo(11.5, 25, 4.4, 4.8, "delantal"); l.rect(8, 18, 15, 18, "delantal", 1)
+    for x in (9, 14):
+        l.rect(x, 17, x, 20, "delantal", 1)
+    l.px(9, 26, "rojo", 3); l.px(10, 26, "rojo", 2); l.px(9, 27, "rojo", 2); l.px(10, 27, "rojo", 1)      # el carrete en el bolsillo
+    ojos(l, 10, 9, 14, alto=2)
+    l.rect(8, 8, 15, 8, "laton", 1)
+    for x in (9, 13):
+        l.rect(x, 7, x + 1, 8, "lente", 3)
+    l.rect(15, 20, 21, 25, "rojo", 2); l.rect(16, 20, 20, 24, "panuelo", 3); l.rect(18, 20, 18, 25, "panuelo", 1)
+    l.px(16, 22, "tinta", 2); l.px(20, 22, "tinta", 2)
+    for x, yy in ((18, 19), (19, 18), (20, 17), (21, 16), (21, 15)):
+        l.px(x, yy, "metal", 3)
+    l.ovalo(16, 22.5, 1.5, 1.8, "armino")
+
+
+def _karatasi(l):
+    """Copia planos: alto y estrecho, chaleco azul, un lápiz en la oreja, la escuadra al pecho y un rollo más largo que su cuerpo."""
+    _armino(l, 8, 3.6)
+    l.rect(8, 16, 14, 24, "azul", 2); l.rect(8, 16, 9, 24, "azul", 3); l.rect(14, 16, 14, 24, "azul", 1); l.rect(11, 15, 12, 24, "panuelo", 3)
+    for k in range(4):
+        l.px(9 + k, 19 + k, "laton", 3); l.px(9, 19 + k, "laton", 2); l.px(9 + k, 22, "laton", 2)
+    ojos(l, 7, 9, 14, alto=2)
+    for k in range(5):
+        l.px(16 + k // 2, 6 - k, "maiz", 2)
+    for y in range(9, 28):                                                          # el rollo
+        x = 19 - (y - 9) // 6
+        l.rect(x - 1, y, x + 1, y, "panuelo", 3 if y % 7 else 1); l.px(x + 1, y, "panuelo", 2)
+        if y in (15, 16, 23):
+            l.rect(x - 1, y, x + 1, y, "azul", 2)
+    l.ovalo(17, 21, 1.7, 1.6, "armino")
+
+
+def _chapa(l):
+    """La impresora: fuerte, pañuelo rojo en la cabeza, mandil negro tieso de tinta, los dedos negros y un pliego recién salido."""
+    _armino(l, 11, 5.0)
+    l.rect(7, 18, 15, 28, "topo", 1); l.rect(8, 18, 9, 28, "topo", 2); l.rect(9, 16, 13, 18, "topo", 1)
+    for x, yy, c in ((10, 21, "azul"), (13, 24, "rojo"), (11, 26, "morado")):
+        l.px(x, yy, c, 2)
+    l.ovalo(11.5, 7.6, 5.4, 2.8, "rojo", recorte=lambda x, y: y < 9); l.px(17, 8, "rojo", 2); l.px(18, 7, "rojo", 3); l.px(18, 9, "rojo", 1)
+    l.px(9, 7, "punto"); l.px(12, 6, "punto"); l.px(14, 8, "punto")
+    ojos(l, 10, 9, 14, alto=2); l.px(7, 12, "tinta", 3); l.px(8, 13, "tinta", 3)
+    l.ovalo(6.5, 22, 1.5, 3.2, "armino"); l.rect(5, 24, 7, 25, "tinta", 2)
+    l.rect(16, 16, 22, 25, "panuelo", 3); l.rect(22, 16, 22, 25, "panuelo", 2)
+    for y in range(18, 24, 2):
+        l.rect(17, y, 20 + (y // 2) % 2, y, "tinta", 2)
+    l.ovalo(16.5, 24, 1.6, 1.6, "tinta")
+
+
+def _darubini(l):
+    """Talla lentes: gorro verde con borla, una lupa de joyero en un ojo (lo ve todo enorme) y una lente grande en la mano."""
+    _armino(l, 11, 4.4)
+    l.rect(7, 17, 15, 19, "bufanda", 2); l.rect(7, 17, 15, 17, "bufanda", 3); l.rect(8, 20, 9, 23, "bufanda", 1)
+    l.rect(8, 21, 14, 27, "delantal", 2); l.rect(8, 21, 8, 27, "delantal", 3); l.px(11, 24, "panuelo", 3); l.px(12, 25, "panuelo", 2); l.px(12, 24, "panuelo", 3)
+    l.ovalo(11.5, 7, 5.0, 2.8, "rana", recorte=lambda x, y: y < 9); l.rect(7, 8, 15, 8, "rana", 3); l.px(11, 3, "panuelo", 3); l.px(12, 3, "panuelo", 3); l.px(12, 4, "rana", 2)
+    ojos(l, 10, 9, 14, alto=2)
+    l.ovalo(14.5, 11, 2.8, 2.6, "laton"); l.ovalo(14.5, 11, 1.8, 1.7, "lente", plano=True); l.px(14, 11, "ojo"); l.px(15, 11, "ojo"); l.px(14, 10, "brillo")
+    l.ovalo(20, 18.5, 3.3, 3.5, "laton"); l.ovalo(20, 18.5, 2.2, 2.4, "azul"); l.px(19, 17, "brillo"); l.rect(19, 22, 20, 26, "concha", 2)
+    l.ovalo(18.5, 24, 1.6, 1.6, "armino")
+
+
+def _mlinzi(l):
+    """El campanero: el más alto de todos, abrigo largo con botones, gorra de plato, y las manos arriba tirando de una cuerda que ya no cuelga."""
+    _armino(l, 7, 4.0)
+    l.rect(8, 14, 15, 27, "malva", 2); l.rect(8, 14, 9, 27, "malva", 3); l.rect(15, 14, 15, 27, "malva", 1); l.rect(7, 25, 16, 27, "malva", 1)
+    for y in range(16, 26, 3):
+        l.px(11, y, "laton", 3)
+    l.rect(8, 21, 15, 21, "delantal", 1)
+    l.rect(7, 4, 16, 4, "malva", 1); l.rect(8, 1, 15, 3, "malva", 2); l.rect(8, 1, 10, 2, "malva", 3); l.px(11, 2, "laton", 3); l.px(12, 2, "laton", 2)
+    ojos(l, 6, 9, 14, alto=2)
+    for y in range(0, 26):
+        l.px(20 + (1 if y % 6 < 3 else 0), y, "paja", 3 if y % 2 else 1)
+    l.ovalo(20.5, 26.5, 1.4, 2.0, "rojo")
+    for x, y in ((16, 15), (17, 14), (18, 13), (19, 12), (17, 15), (18, 14), (16, 18), (17, 17), (18, 17), (19, 16), (17, 18)):
+        l.px(x, y, "malva", 2)
+    l.ovalo(20.5, 11, 1.7, 1.5, "armino"); l.ovalo(20.5, 16, 1.7, 1.5, "armino")
+
+
+def _kurasa(l):
+    """La lectora: menuda, con un lazo en la oreja y un chal rosa; se esconde detrás de un libro casi tan grande como su cuerpo."""
+    _armino(l, 14, 4.4)
+    l.rect(7, 20, 15, 24, "rosa", 2); l.rect(7, 20, 15, 20, "rosa", 3)
+    for x in range(7, 16, 2):
+        l.px(x, 25, "rosa", 1)
+    ojos(l, 13, 9, 14, alto=2); l.px(7, 15, "rubor"); l.px(16, 15, "rubor")
+    for x, y, t in ((14, 8, 2), (15, 9, 3), (16, 8, 2), (14, 10, 1), (16, 10, 1)):
+        l.px(x, y, "rojo", t)
+    l.rect(5, 21, 18, 27, "morado", 1); l.rect(6, 20, 11, 26, "panuelo", 3); l.rect(12, 20, 17, 26, "panuelo", 2); l.rect(11, 20, 12, 27, "panuelo", 1)
+    for y in (22, 24):
+        l.rect(7, y, 9, y, "tinta", 2); l.rect(14, y, 16, y, "tinta", 2)
+    l.ovalo(5.5, 24, 1.3, 1.6, "armino"); l.ovalo(18.5, 24, 1.3, 1.6, "armino")
+
+
+def _muhuri(l):
+    """La selladora: capa roja con capucha caída y broche, la barra de lacre goteando y un sello de latón colgado al cuello."""
+    _armino(l, 10, 4.6)
+    l.ovalo(11.5, 24, 6.4, 7.6, "rojo", recorte=lambda x, y: y < 29 and not (9 <= x <= 13 and y > 18))
+    l.rect(6, 15, 17, 17, "rojo", 3); l.rect(6, 17, 17, 17, "rojo", 1)
+    for x, y in ((9, 18), (10, 19), (13, 18), (12, 19)):
+        l.px(x, y, "laton", 1)
+    l.ovalo(11.5, 22, 1.9, 1.9, "laton"); l.px(11, 22, "laton", 1)
+    ojos(l, 9, 9, 14, alto=2); l.px(9, 7, "cana", 1); l.px(10, 7, "cana", 1); l.px(13, 7, "cana", 1); l.px(14, 7, "cana", 1)
+    l.rect(18, 13, 20, 21, "rojo", 2); l.rect(18, 13, 18, 21, "rojo", 3); l.px(19, 11, "brasa", 2); l.px(19, 12, "brasa", 3); l.px(20, 12, "brasa", 1); l.px(21, 15, "rojo", 3); l.px(21, 16, "rojo", 2)
+    l.ovalo(18.5, 22, 1.8, 1.7, "armino")
+
+
+def _wimbo(l):
+    """El cantor: boina verde con una pluma, chaleco teja, la boca abierta en la nota que le falta y un laúd cruzado al cuerpo."""
+    _armino(l, 10, 4.4)
+    l.rect(8, 16, 15, 25, "coral", 1); l.rect(8, 16, 9, 25, "coral", 2); l.rect(11, 16, 12, 25, "panuelo", 3)
+    l.ovalo(10.8, 6.2, 5.8, 2.4, "rana"); l.px(6, 7, "rana", 1); l.px(5, 7, "rana", 1)
+    for x, y in ((15, 5), (16, 4), (17, 3), (17, 2), (18, 1)):
+        l.px(x, y, "maiz", 3 if y % 2 else 2)
+    ojos(l, 9, 9, 14, alto=2)
+    l.px(11, 14, "ojo"); l.px(12, 14, "ojo"); l.px(11, 13, "ojo"); l.px(12, 13, "ojo")
+    for k in range(9):                                                               # el mástil
+        l.px(14 + k, 21 - k, "concha", 2); l.px(14 + k, 22 - k, "concha", 1)
+    l.rect(21, 11, 22, 12, "laton", 2)
+    l.ovalo(10.5, 23.5, 4.4, 3.8, "delantal"); l.ovalo(11, 23, 1.3, 1.2, "tinta", plano=True)
+    l.ovalo(6.5, 22, 1.4, 1.8, "armino"); l.ovalo(18, 18.5, 1.6, 1.5, "armino")
+
+
+ESCRIBAS = {"daftari": _daftari, "karatasi": _karatasi, "chapa": _chapa, "darubini": _darubini, "mlinzi": _mlinzi,
+            "kurasa": _kurasa, "muhuri": _muhuri, "wimbo": _wimbo}
+
+
+def escriba_con_nombre(nombre, blanco):
+    l = Lienzo()
+    ESCRIBAS[nombre](l)
+    if blanco:                                                # la Tinta Quieta: sin color y con los ojos vacíos
+        for y in range(ALTO):
+            for x in range(ANCHO):
+                if l.m[y][x]:
+                    mat, t = l.m[y][x]
+                    l.m[y][x] = ("gris_c", 1) if mat in ("ojo", "brillo") else ("en_blanco" if mat in ("armino", "hocico", "cana", "panuelo", "rosa") else "ropa_blanca", max(1, t))
+    return l
+
+
 def _copia(l):
     n = Lienzo()
     n.m = [fila[:] for fila in l.m]
@@ -1531,7 +1691,9 @@ def fotogramas(nombre):
     return [base, respira(base), parpadea(base), g]
 
 
-ALDEANOS = {"mwanga": mwanga, "kibatari": kibatari,
+ALZA.update({n + b: d for n, d in {"daftari": (15, 14), "karatasi": (16, 9), "chapa": (15, 16), "darubini": (17, 15), "mlinzi": (19, 0),
+                                   "kurasa": (17, 20), "muhuri": (17, 11), "wimbo": (16, 9)}.items() for b in ("", "_blanco")})
+ALDEANOS = {**{n + b: (lambda n=n, b=b: escriba_con_nombre(n, b != "")) for n in ESCRIBAS for b in ("", "_blanco")}, "mwanga": mwanga, "kibatari": kibatari,
             **{n: (lambda n=n: vecino_ocaso(n, False)) for n in VECINOS_OCASO},
             **{n + "_desvelado": (lambda n=n: vecino_ocaso(n, True)) for n in VECINOS_OCASO}, "mwamba": mwamba, "mwamba_gris": mwamba_gris, "mhunzi": mhunzi, "chuma": chuma, "pigo": pigo, "pigo_gris": (lambda: _engrisar(pigo(), ("delantal", "laton", "escarabajo", "concha", "metal", "hollin"))), "moto": moto, "moto_gris": (lambda: _engrisar(moto(), ("delantal", "cobre", "azul", "concha", "metal", "brasa", "laton"))), "kito": kito, "kito_gris": (lambda: _engrisar(kito(), ("delantal", "laton", "pajaro", "brasa", "metal"))),
             **{"artesano_" + t: (lambda t=t: artesano(t)) for t in "abc"},

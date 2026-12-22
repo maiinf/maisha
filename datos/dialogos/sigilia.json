@@ -351,6 +351,99 @@
 			}
 		]
 	},
+	"maandiko_casa_chapa": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Una imprenta. La prensa se quedó a medio bajar, con un pliego dentro.",
+					"Hay un delantal colgado que se sostiene solo, de tanta tinta."
+				]
+			}
+		]
+	},
+	"maandiko_casa_daftari": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Libros sin tapas a un lado, tapas sin libro al otro. Aquí alguien los estaba juntando.",
+					"El hilo sigue enhebrado."
+				]
+			}
+		]
+	},
+	"maandiko_casa_karatasi": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Un plano del Canal ocupa media pared. Tiene hasta la última compuerta, pero nadie lo firmó."
+				]
+			}
+		]
+	},
+	"maandiko_casa_darubini": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Esa ventana no es una ventana: es una lente enorme. Me asomo y me veo la nariz gigante."
+				]
+			}
+		]
+	},
+	"maandiko_casa_mlinzi": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"La campana del tejado no suena, y mira que hace viento.",
+					"La cuerda está gastada justo a la altura de unas manos muy altas."
+				]
+			}
+		]
+	},
+	"maandiko_casa_kurasa": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Un mirador lleno de cojines y un banco fuera, como si vinieran a escuchar.",
+					"El libro de la ventana está abierto por la mitad."
+				]
+			}
+		]
+	},
+	"maandiko_casa_muhuri": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"El buzón está a reventar. Todas las cartas llevan un sello rojo, y ninguna un nombre."
+				]
+			}
+		]
+	},
+	"maandiko_casa_wimbo": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Han pintado una canción en la pared, de lado a lado. Falta un trozo.",
+					"La tarareo hasta donde llega. Dan ganas de seguirla."
+				]
+			}
+		]
+	},
 	"maandiko_casa": {
 		"nombre": "",
 		"estilo": "pensamiento",

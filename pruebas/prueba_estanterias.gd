@@ -164,7 +164,7 @@ func _ready() -> void:
 	for a in get_tree().get_nodes_in_group("escribas"):
 		if a.nombre == "daftari":
 			daftari = a
-	_comprobar(daftari != null and daftari.id == "escriba_blanco", "en Maandiko, Daftari está en blanco")
+	_comprobar(daftari != null and daftari.id == "daftari_blanco", "en Maandiko, Daftari está en blanco")
 	m = get_tree().get_first_node_in_group("maisha") as CharacterBody2D
 	m.global_position = (daftari as Node2D).global_position + Vector2(-18, 6)
 	daftari.interactuar()
@@ -172,7 +172,7 @@ func _ready() -> void:
 	await _esperar(1.0)
 	await _leer_dialogo()
 	_comprobar(Estado.tiene("daftari_nombre") and Estado.cuantos("ficha_daftari") == 0, "al darle su ficha, recupera el nombre")
-	_comprobar(daftari.id == "escriba" and Estado.tiene("daftari_hablado"), "y el color, y la voz")
+	_comprobar(daftari.id == "daftari" and Estado.tiene("daftari_hablado"), "y el color, y la voz")
 
 	print()
 	print("RESULTADO: todo correcto" if _fallos == 0 else "RESULTADO: %d fallos" % _fallos)

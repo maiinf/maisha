@@ -377,17 +377,80 @@ const CATALOGO := {
 		"extras": [["caja", 54, 137, 52, 74, -3.9, -0.9], ["domo_extra", 52, 139, 54, 14, -2.4, 52], ["frente_z", 86, 108, 0, 16, -2.4]],
 	},
 	"casa_kalamu.png": {
-		"tipo": "gable", "x0": 6, "x1": 66, "y_alero": 48, "y_pico": 18, "cx": 38,
-		"eave_x0": 4, "eave_x1": 68, "fondo": 3.4, "alero_z": 0.18,
-		"extras": [["caja", 64, 86, 32, 103, -2.8, -0.3], ["cono_extra", 60, 88, 34, 2, -1.55]],
+		"tipo": "hip", "x0": 12, "x1": 96, "y_alero": 76, "y_pico": 24,
+		"rx0": 28, "rx1": 74, "eave_x0": 3, "eave_x1": 100, "fondo": 3.4, "alero_z": 0.18,
+		"pared_rect": [14, 21, 110, 126], "techo_rect": [22, 48, 55, 71],
+		"extras": [["caja", 24, 34, 5, 50, -2.2, -1.5], ["caja", 92, 124, 44, 135, -2.8, 0.12], ["cono_extra", 88, 128, 46, 6, -1.4]],
+	},
+	"casa_chapa.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [48, 58, 99, 105], "techo_rect": [66, 90, 41, 56],
+		"extras": [["caja", 30, 40, 5, 30, -2.0, -1.3]],
+	},
+	"casa_daftari.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [26, 44, 101, 105], "techo_rect": [22, 46, 41, 56],
+		"extras": [["caja", 72, 82, 5, 30, -2.0, -1.3]],
+	},
+	"casa_karatasi.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [56, 66, 92, 105], "techo_rect": [22, 46, 41, 56],
+		"extras": [["caja", 74, 84, 5, 30, -2.0, -1.3]],
+	},
+	"casa_darubini.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [56, 63, 100, 105], "techo_rect": [66, 90, 41, 56],
+		"extras": [["caja", 30, 40, 5, 30, -2.0, -1.3]],
+	},
+	"casa_mlinzi.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [62, 90, 101, 105], "techo_rect": [22, 46, 41, 56],
+		"extras": [["caja", 78, 88, 5, 30, -2.0, -1.3], ["caja", 43, 69, 2, 40, -1.6, -0.7]],
+	},
+	"casa_kurasa.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [62, 66, 86, 104], "techo_rect": [66, 90, 41, 56],
+		"extras": [["caja", 28, 38, 5, 30, -2.0, -1.3]],
+	},
+	"casa_muhuri.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [26, 40, 101, 105], "techo_rect": [22, 46, 41, 56],
+		"extras": [["caja", 74, 84, 5, 30, -2.0, -1.3]],
+	},
+	"casa_wimbo.png": {
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [22, 40, 101, 105], "techo_rect": [66, 90, 41, 56],
+		"extras": [["caja", 30, 40, 5, 30, -2.0, -1.3]],
+	},
+	"casa_alta.png": {
+		"tipo": "hip", "x0": 14, "x1": 74, "y_alero": 52, "y_pico": 11,
+		"rx0": 30, "rx1": 58, "eave_x0": 5, "eave_x1": 83, "fondo": 2.8, "alero_z": 0.18,
+		"pared_rect": [15, 21, 110, 126], "techo_rect": [26, 48, 34, 48],
+		"extras": [["caja", 52, 62, 5, 32, -1.8, -1.1]],
+	},
+	"casa_torreta.png": {
+		"tipo": "hip", "x0": 28, "x1": 104, "y_alero": 66, "y_pico": 18,
+		"rx0": 46, "rx1": 86, "eave_x0": 20, "eave_x1": 112, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [36, 43, 94, 110], "techo_rect": [70, 94, 48, 62],
+		"extras": [["caja", 84, 94, 5, 34, -2.0, -1.3], ["caja", 6, 34, 42, 119, -2.4, 0.12], ["cono_extra", 2, 38, 44, 6, -1.2]],
 	},
 	"casa_escriba.png": {
 		"tipo": "gable", "x0": 10, "x1": 61, "y_alero": 46, "y_pico": 16, "cx": 36,
 		"eave_x0": 5, "eave_x1": 67, "fondo": 3.2, "alero_z": 0.18, "crest_x0": 26, "crest_x1": 46, "crest_y": 17,
 	},
 	"taller_taa.png": {
-		"tipo": "gable", "x0": 10, "x1": 69, "y_alero": 46, "y_pico": 18, "cx": 40,
-		"eave_x0": 6, "eave_x1": 74, "fondo": 3.2, "alero_z": 0.18,
+		"tipo": "hip", "x0": 16, "x1": 96, "y_alero": 60, "y_pico": 11,
+		"rx0": 34, "rx1": 78, "eave_x0": 6, "eave_x1": 106, "fondo": 3.2, "alero_z": 0.18,
+		"pared_rect": [66, 90, 98, 105], "techo_rect": [22, 46, 41, 56],
+		"extras": [["caja", 74, 84, 5, 30, -2.0, -1.3]],
 	},
 	"puesto_tinta.png": {
 		"tipo": "puesto", "x0": 5, "x1": 50, "y_mostrador": 32,
@@ -988,11 +1051,10 @@ func copiar(n: Node2D, mi: MeshInstance3D, ancla: Node2D, z: int, visible: bool,
 		mat.set_shader_parameter("textura_normal", tex_n)
 	mat.set_shader_parameter("mat_tipo", _tipo_material(archivo))
 	mat.set_shader_parameter("tinte", n.modulate * n.self_modulate * tinte)
-	var flip := -1.0 if s.flip_h else 1.0
-	var u0 := (float(col) + (1.0 if s.flip_h else 0.0)) / float(hf)
-	mat.set_shader_parameter("uv_marco", Vector4(u0, float(fila) / float(vf), flip / float(hf), 1.0 / float(vf)))
+	mat.set_shader_parameter("uv_marco", Vector4(float(col) / float(hf), float(fila) / float(vf), 1.0 / float(hf), 1.0 / float(vf)))
 	var escala := n.global_scale
-	mi.scale = Vector3(escala.x, escala.y, maxf(escala.x, 1.0))
+	# (del revés se da la vuelta a la malla entera, no solo al dibujo: torres y chimeneas van en su sitio)
+	mi.scale = Vector3(-escala.x if s.flip_h else escala.x, escala.y, maxf(escala.x, 1.0))
 	mi.rotation = Vector3(0.0, 0.0, -n.global_rotation) if absf(n.global_rotation) > 0.001 else Vector3.ZERO
 	var sube: Vector2 = n.global_position - ancla.global_position
 	var dx_origen := (s.offset.x if s.centered else s.offset.x + fw * 0.5)

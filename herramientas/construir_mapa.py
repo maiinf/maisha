@@ -2048,7 +2048,7 @@ def crear_paso_escarcha():
 def crear_maandiko():
     """MAANDIKO, la Ciudad-Archivo (Sigilia, 72x56). Una ciudad amurallada en la nieve: se entra por el sur (del Paso
     de la Escarcha) por una avenida hasta la PLAZA DEL ÍNDICE (losas «%», redonda, con la FUENTE de tinta helada «ḟ»);
-    al norte, el GRAN ARCHIVO («ḃ»); al oeste, el Barrio de los Copistas (casas de escribas «ḣ» y la casa de Kalamu
+    al norte, el GRAN ARCHIVO («ḃ»); al oeste, el Barrio de los Copistas (casas de los escribas y la casa de Kalamu
     «ḱ»); al este, el Mercado de Tinta (puestos «ṗ»); junto a la avenida, el taller de Taa («ṫ»). Tres salidas más,
     tapadas por charcos de TINTA QUIETA («ẋ», los pone la escena): al oeste (Estanterías, «<»), al este (Canal de
     Tinta, «>») y al noroeste (Observatorio, «^»). Por las calles, FAROLES RÚNICOS apagados («ƒ»: Taa quiere que se enciendan) y escribas en blanco (la escena)."""
@@ -2103,19 +2103,15 @@ def crear_maandiko():
     poner(36, 12, "ḃ")                                       # el Gran Archivo
     poner(CX, CY + 1, "ḟ")                                    # la fuente
     poner(18, 19, "ḱ")                                       # la casa de Kalamu
-    casas = [(8, 19), (26, 19), (7, 33), (18, 34), (26, 40), (6, 46),
-             # a lo largo de la avenida y de las calles: así la ciudad no queda vacía
-             (29, 47), (43, 38), (29, 37), (44, 52), (28, 53), (50, 46), (58, 46), (66, 44), (55, 12), (63, 12),
-             (48, 8), (25, 13), (8, 11), (60, 40), (15, 51), (20, 28)]
-    for (x, y) in casas:
-        if m[y][x] == "." and m[y - 1][x] == "." and m[y][x - 2] != "#" and m[y][x + 2] != "#":
-            poner(x, y, "ḣ")
+    # (las casas de los escribas, una por oficio, las pone la escena: scripts/mundo/maandiko.gd; aquí solo su sitio)
+    casas = [(8, 19), (42, 18), (23, 32), (7, 35), (60, 41), (29, 47), (52, 41), (19, 39), (26, 19), (48, 8), (55, 12),
+             (63, 12), (8, 11), (7, 46), (14, 52), (23, 50), (53, 49), (62, 48)]
     poner(44, 45, "ṫ")                                       # el taller de Taa
     for (x, y) in ((48, 20), (55, 20), (62, 20), (50, 33), (57, 33), (64, 33)):
         poner(x, y, "ṗ")
     for (x, y) in ((33, 32), (39, 32), (33, 22), (39, 22), (24, 25), (48, 25), (36, 40), (36, 48), (20, 10), (62, 26)):
         poner(x, y, "ƒ")
-    reservados = [(36, 8, 9), (CX, CY, 10), (18, 16, 5), (44, 42, 5)] + [(x, y - 2, 3) for (x, y) in casas]
+    reservados = [(36, 8, 9), (CX, CY, 10), (18, 16, 5), (44, 42, 5)] + [(x, y - 2, 5) for (x, y) in casas]
 
     def libre(x, y):
         if m[y][x] != ".":

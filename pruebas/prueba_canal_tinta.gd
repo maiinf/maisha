@@ -373,14 +373,14 @@ func _ready() -> void:
 	for a in get_tree().get_nodes_in_group("escribas"):
 		if a.nombre == "karatasi":
 			karatasi = a
-	_comprobar(karatasi != null and karatasi.id == "escriba_blanco", "en Maandiko, Karatasi está en blanco")
+	_comprobar(karatasi != null and karatasi.id == "karatasi_blanco", "en Maandiko, Karatasi está en blanco")
 	m = get_tree().get_first_node_in_group("maisha") as CharacterBody2D
 	m.global_position = (karatasi as Node2D).global_position + Vector2(-18, 6)
 	karatasi.interactuar()
 	await _leer_dialogo()
 	await _esperar(1.0)
 	await _leer_dialogo()
-	_comprobar(Estado.tiene("karatasi_nombre") and karatasi.id == "escriba" and Estado.tiene("karatasi_hablado"), "al darle su ficha, recupera el nombre y habla")
+	_comprobar(Estado.tiene("karatasi_nombre") and karatasi.id == "karatasi" and Estado.tiene("karatasi_hablado"), "al darle su ficha, recupera el nombre y habla")
 	var chapa: Node = null
 	for a in get_tree().get_nodes_in_group("escribas"):
 		if a.nombre == "chapa":
@@ -390,7 +390,7 @@ func _ready() -> void:
 	await _leer_dialogo()
 	await _esperar(1.0)
 	await _leer_dialogo()
-	_comprobar(Estado.tiene("chapa_nombre") and chapa.id == "escriba" and Estado.tiene("chapa_hablado"), "y Chapa, la impresora, también")
+	_comprobar(Estado.tiene("chapa_nombre") and chapa.id == "chapa" and Estado.tiene("chapa_hablado"), "y Chapa, la impresora, también")
 
 	print()
 	print("RESULTADO: todo correcto" if _fallos == 0 else "RESULTADO: %d fallos" % _fallos)

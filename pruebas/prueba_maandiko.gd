@@ -43,6 +43,29 @@ func _vecino(id: String) -> Node:
 	return null
 
 
+## Las casillas a las que se llega andando (de una a otra, sin chocar)
+func _alcanzables(m: CharacterBody2D, desde: Vector2i) -> Dictionary:
+	var vistas := {desde: true}
+	var cola: Array[Vector2i] = [desde]
+	while not cola.is_empty():
+		var c: Vector2i = cola.pop_back()
+		var aqui := Transform2D(0.0, Vector2(c) * 16.0 + Vector2(8, 8))
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not vistas.has(c + d) and Rect2i(0, 0, 72, 56).has_point(c + d) and not m.test_move(aqui, Vector2(d) * 16.0):
+				vistas[c + d] = true
+				cola.append(c + d)
+	return vistas
+
+
+func _cerca(vistas: Dictionary, donde: Vector2) -> bool:
+	var c := Vector2i(donde / 16.0)
+	for x in range(-2, 3):
+		for y in range(-1, 3):
+			if vistas.has(c + Vector2i(x, y)):
+				return true
+	return false
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -73,15 +96,30 @@ func _ready() -> void:
 		for c in f:
 			cuenta[c] = cuenta.get(c, 0) + 1
 	_comprobar(cuenta.get("ḃ", 0) == 1 and cuenta.get("ḟ", 0) == 1, "el Gran Archivo y la fuente de la plaza")
-	_comprobar(cuenta.get("ḣ", 0) >= 5 and cuenta.get("ḱ", 0) == 1, "las casas de los escribas y la de Kalamu")
+	var ciudad := get_tree().current_scene
+	_comprobar(ciudad._casas.size() == 8 and cuenta.get("ḱ", 0) == 1, "una casa para cada escriba y la de Kalamu")
+	_comprobar(ciudad._casas.values().all(func(s: Sprite2D) -> bool: return s.frame == 0), "y las ocho a oscuras")
 	_comprobar(cuenta.get("ṗ", 0) >= 4 and cuenta.get("ṫ", 0) == 1, "los puestos del mercado y el taller de Taa")
 	for id in ["kalamu", "mauti", "wino", "taa"]:
 		_comprobar(_vecino(id) != null, "%s está en la ciudad" % id)
-	var blancos := get_tree().get_nodes_in_group("aldeanos").filter(func(a: Node) -> bool: return a.id == "escriba_blanco")
+	var blancos := get_tree().get_nodes_in_group("aldeanos").filter(func(a: Node) -> bool: return a.is_in_group("escribas") and String(a.id).ends_with("_blanco"))
 	_comprobar(blancos.size() >= 5, "escribas en blanco por las calles (%d)" % blancos.size())
 
-	print("Kalamu y el mapa:")
 	var m := get_tree().get_first_node_in_group("maisha") as CharacterBody2D
+	var andando := _alcanzables(m, Vector2i(36, 32))
+	for n: Node2D in get_tree().get_nodes_in_group("aldeanos") + get_tree().get_nodes_in_group("faroles_runicos") + get_tree().get_nodes_in_group("charcos_tinta"):
+		_comprobar(_cerca(andando, n.global_position), "se llega andando a la casilla %s" % Vector2i(n.global_position / 16.0))
+	for c: Vector2i in ciudad.CASAS.values() + ciudad.VECINDARIO.map(func(v: Array) -> Vector2i: return v[1]) + ciudad.FICHAS.map(func(f: Array) -> Vector2i: return f[1]) + [ciudad.ARCHIVO, Vector2i(36, 54)]:
+		_comprobar(_cerca(andando, Vector2(c) * 16.0 + Vector2(8, 24)), "y a la puerta, la ficha o la salida de %s" % c)
+	var donde := m.global_position
+	m.global_position = Vector2(8, 18) * 16.0
+	await ciudad._sacar_de_las_casas()
+	_comprobar(m.global_position.distance_to(Vector2(36, 32) * 16.0) < 30.0, "una partida guardada dentro de una casa nueva sale a la plaza")
+	m.global_position = donde
+	Estado.marcar("chapa_nombre")
+	_comprobar(ciudad._casas["chapa"].frame == 1 and ciudad._casas["wimbo"].frame == 0, "al volver el nombre de Chapa se enciende su casa, y solo la suya")
+
+	print("Kalamu y el mapa:")
 	var kalamu := _vecino("kalamu")
 	m.global_position = (kalamu as Node2D).global_position + Vector2(-18, 6)
 	kalamu.interactuar()

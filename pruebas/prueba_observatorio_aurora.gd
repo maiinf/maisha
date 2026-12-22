@@ -360,13 +360,13 @@ func _ready() -> void:
 		for a in get_tree().get_nodes_in_group("escribas"):
 			if a.nombre == nombre:
 				e = a
-		_comprobar(e != null and e.id == "escriba_blanco", "en Maandiko, %s está en blanco" % nombre.capitalize())
+		_comprobar(e != null and e.id == nombre + "_blanco", "en Maandiko, %s está en blanco" % nombre.capitalize())
 		m.global_position = (e as Node2D).global_position + Vector2(-18, 6)
 		e.interactuar()
 		await _leer_dialogo()
 		await _esperar(1.0)
 		await _leer_dialogo()
-		_comprobar(Estado.tiene(nombre + "_nombre") and e.id == "escriba" and Estado.tiene(nombre + "_hablado"), "al darle su ficha, recupera el nombre y habla")
+		_comprobar(Estado.tiene(nombre + "_nombre") and e.id == nombre and Estado.tiene(nombre + "_hablado"), "al darle su ficha, recupera el nombre y habla")
 
 	print()
 	print("RESULTADO: todo correcto" if _fallos == 0 else "RESULTADO: %d fallos" % _fallos)
