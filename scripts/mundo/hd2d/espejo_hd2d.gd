@@ -1997,6 +1997,10 @@ func _actualizar_efectos_jardin() -> void:
 					_disco_suelo_3d(_rayos_mesh, Vector3(p2.x * PX, 0.055, p2.y * PX), 2.15, Color(1.0, 0.78, 0.36, 0.24 * pul), Color(1.0, 0.64, 0.22, 0.0), 16)
 					var llama := Vector3(p2.x * PX + 0.20, 1.72, p2.y * PX + 0.14)
 					_halo_vertical_3d(_rayos_mesh, llama, 0.85, Color(1.0, 0.88, 0.48, 0.56 * pul), Color(1.0, 0.66, 0.20, 0.0), 14)
+				for fa: Node2D in escena.get_tree().get_nodes_in_group("farolas_jioni"):
+					var f2 := fa.global_position
+					_disco_suelo_3d(_rayos_mesh, Vector3(f2.x * PX, 0.055, f2.y * PX), 2.0, Color(1.0, 0.78, 0.36, 0.22 * latido), Color(1.0, 0.64, 0.22, 0.0), 16)
+					_halo_vertical_3d(_rayos_mesh, Vector3(f2.x * PX, 2.8, f2.y * PX + 0.14), 0.85, Color(1.0, 0.88, 0.48, 0.5 * latido), Color(1.0, 0.66, 0.20, 0.0), 14)
 				var casas_v: Variant = escena.get("_casas")
 				if casas_v is Dictionary:
 					for sp in (casas_v as Dictionary).values():

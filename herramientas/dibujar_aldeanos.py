@@ -967,39 +967,153 @@ def kibatari():
     return l
 
 
-VECINOS_OCASO = {
-    # nombre: (ropa, accesorio)
-    "kesho": ("delantal", "pan"),        # el panadero: amasa y amasa la misma hogaza
-    "mto": ("flor", "cojin"),            # quien teje cojines que nadie usa
-    "ndoto": ("azul", ""),               # el más pequeño: nunca ha soñado
-    "pazia": ("morado", "cortina"),      # quien cose cortinas para fingir la noche
-    "ufagio": ("concha", "escoba"),      # quien barre la arena que vuelve
-    "kikombe": ("coral", "tetera"),      # quien sirve té, taza tras taza
-}
+def _triangulo(l, a, b, c, mat, tono=2):
+    for y in range(ALTO):
+        for x in range(ANCHO):
+            p = (x + 0.5, y + 0.5)
+            d = [(p[0] - v[0]) * (u[1] - v[1]) - (u[0] - v[0]) * (p[1] - v[1]) for u, v in ((a, b), (b, c), (c, a))]
+            if not (min(d) < 0 < max(d)):
+                l.px(x, y, mat, tono)
+
+
+def _cabeza_fenec(l, cx, cy, cansado, rx=5.0, ry=4.0, oreja=9.0, abre=5.5, pelo="fenec"):
+    """La cabeza de un fénec: orejas enormes (tiesas, o caídas a los lados si no duerme), hocico claro, mejillas"""
+    for s in (-1, 1):
+        punta = (cx + s * (rx + 2.2 + oreja * 0.42), cy + 5.2) if cansado else (cx + s * abre, cy - ry - oreja + 2.5)
+        dentro = (cx + s * (rx + 0.8 + oreja * 0.42), cy + 3.8) if cansado else (cx + s * (abre - 0.6), cy - ry - oreja + 5.0)
+        _triangulo(l, (cx + s * (rx - 1.0), cy + 2.2) if cansado else (cx + s * (rx + 0.2), cy + 0.6), punta, (cx + s * 1.2, cy - ry + 0.4), pelo, 2 if s < 0 else 1)
+        _triangulo(l, (cx + s * (rx - 0.8), cy - 0.6), dentro, (cx + s * 2.6, cy - ry + 0.8), "oreja_i", 2)
+    l.ovalo(cx, cy, rx, ry, pelo)
+    l.ovalo(cx, cy + 2.2, 2.8, 1.8, "hocico", plano=True)
+    x = int(cx)
+    l.px(x - 1, int(cy + 1), "nariz"); l.px(x, int(cy + 1), "nariz")
+    ojos(l, int(cy - 1), x - 4, x + 2, alto=1 if cansado else 2)
+    for q in (x - 4, x - 3, x + 2, x + 3):
+        if cansado:
+            l.px(q, int(cy), "malva", 3)                            # las ojeras
+    if not cansado:
+        l.px(x - 5, int(cy + 1), "rubor"); l.px(x + 4, int(cy + 1), "rubor")
+
+
+def _pies_fenec(l, x1, x2):
+    for x in (x1, x2):
+        l.rect(x, 30, x + 2, 30, "fenec", 2); l.px(x, 30, "fenec", 1)
+
+
+def _cola_fenec(l, cx, cy):
+    l.ovalo(cx, cy, 2.6, 2.1, "fenec"); l.px(int(cx) - 2, int(cy), "cana", 3); l.px(int(cx) - 1, int(cy) + 1, "cana", 2)
+
+
+def _kesho(l, cansado):
+    """KESHO, quien amasa: corpulento, gorro de panadero, delantal blanco con harina y la hogaza entre las manos"""
+    _cola_fenec(l, 3.4, 26.5)
+    l.ovalo(12, 23.5, 8.2, 7.0, "delantal")
+    l.ovalo(12, 24.5, 6.0, 6.0, "panuelo", recorte=lambda x, y: y >= 19)      # el delantal
+    l.px(8, 18, "panuelo", 2); l.px(15, 18, "panuelo", 2)
+    l.rect(7, 25, 16, 25, "panuelo", 1)
+    _cabeza_fenec(l, 12, 12.5, cansado, rx=5.6, ry=4.4, oreja=6.0, abre=8.0)
+    l.ovalo(12, 4.5, 5.0, 3.0, "cana"); l.rect(8, 7, 15, 8, "cana", 2); l.px(9, 8, "cana", 1); l.px(12, 8, "cana", 1); l.px(14, 8, "cana", 1)
+    l.ovalo(5.0, 21.5, 2.2, 2.6, "fenec"); l.ovalo(19.0, 21.5, 2.2, 2.6, "fenec")     # los brazos, remangados
+    l.ovalo(12, 22.0, 5.2, 2.4, "pecho"); l.px(9, 21, "pecho", 3); l.px(12, 22, "pecho", 1); l.px(14, 21, "pecho", 1)
+    l.px(17, 26, "cana", 3); l.px(8, 28, "cana", 3); l.px(5, 11, "cana", 3)            # harina por todas partes
+    _pies_fenec(l, 7, 14)
+
+
+def _mto(l, cansado):
+    """MTO, quien hace cojines: menudo, con pañuelo en la cabeza y una pila de cojines que le tapa medio cuerpo"""
+    _cola_fenec(l, 3.0, 25.5)
+    l.ovalo(9.5, 23.5, 4.6, 7.0, "flor")
+    for x, y, m in ((7, 22, "azul"), (10, 25, "ambar_f"), (7, 27, "morado"), (11, 28, "azul")):       # la túnica de retales
+        l.rect(x, y, x + 1, y + 1, m, 2)
+    _cabeza_fenec(l, 9.5, 12.5, cansado, rx=4.6, ry=4.0, oreja=8.0, abre=5.5)
+    l.rect(6, 9, 13, 9, "azul", 2); l.rect(7, 8, 12, 8, "azul", 3); l.px(14, 10, "azul", 1); l.px(15, 11, "azul", 2)
+    for y, m in ((26, "morado"), (22, "ambar_f"), (18, "azul"), (14, "rosa")):         # la pila, torcida
+        d = 1 if m in ("ambar_f", "rosa") else 0
+        l.rect(14 + d, y, 21 + d, y + 2, m, 2); l.rect(15 + d, y, 20 + d, y, m, 3); l.rect(15 + d, y + 3, 20 + d, y + 3, m, 1)
+        l.px(18 + d, y + 1, m, 0); l.px(14 + d, y, "laton", 3); l.px(21 + d, y, "laton", 3)
+    l.ovalo(13.5, 23.5, 1.8, 1.6, "fenec"); l.ovalo(15.0, 28.8, 1.8, 1.2, "fenec")
+    _pies_fenec(l, 6, 10)
+
+
+def _ndoto(l, cansado):
+    """NDOTO, el pequeño: medio metro de camisón con una estrella, orejas más grandes que el cuerpo y su mantita"""
+    l.ovalo(12, 26.5, 4.2, 4.6, "azul")
+    l.rect(8, 29, 15, 29, "azul", 1); l.px(11, 26, "ambar_f", 3); l.px(12, 26, "ambar_f", 3); l.px(12, 25, "ambar_f", 3); l.px(12, 27, "ambar_f", 2)
+    _cabeza_fenec(l, 12, 18.5, cansado, rx=5.2, ry=4.2, oreja=11.0, abre=7.5)
+    l.px(12, 13, "fenec", 3); l.px(11, 13, "fenec", 2); l.px(13, 12, "fenec", 3)       # el remolino del pelo
+    l.ovalo(7.0, 25.5, 1.5, 1.5, "fenec"); l.ovalo(17.0, 25.0, 1.5, 1.5, "fenec")
+    for y in range(26, 31):                                                           # la mantita, a rastras
+        l.rect(17 + (y - 26) // 2, y, 19 + (y - 26) // 2, y, "malva" if y % 2 else "cana", 3 if y % 2 else 2)
+    l.rect(19, 30, 22, 30, "malva", 2)
+    _pies_fenec(l, 8, 13)
+
+
+def _pazia(l, cansado):
+    """PAZIA, quien cose cortinas: alta y delgada, manto morado de un hombro al suelo, cinta de medir y una aguja"""
+    l.ovalo(12, 22.5, 4.0, 9.0, "malva")
+    l.rect(8, 27, 15, 29, "malva", 1)
+    for y in range(15, 29):                                                           # el manto, en diagonal
+        x0 = 15 - (y - 15) // 2
+        l.rect(max(8, x0 - 3), y, x0, y, "morado", 3 if (y % 4) < 2 else 2)
+    l.rect(8, 28, 15, 28, "ambar_f", 2)
+    _cabeza_fenec(l, 12, 9.5, cansado, rx=4.2, ry=3.7, oreja=7.0, abre=4.6)
+    l.rect(9, 14, 15, 14, "maiz", 3)                                                  # la cinta de medir, al cuello
+    for y in range(15, 23):
+        l.px(9, y, "maiz", 3 if y % 2 else 1)
+    l.px(15, 6, "morado", 3); l.px(16, 5, "morado", 2); l.px(16, 6, "rosa", 3)        # una flor de tela
+    for y in range(17, 30):                                                           # la cortina doblada en el brazo
+        l.rect(17, y, 20, y, "morado", 1 if y % 3 == 0 else 2)
+        l.px(17, y, "morado", 3)
+    l.rect(17, 28, 20, 28, "ambar_f", 2)
+    l.ovalo(17.5, 17.5, 2.6, 1.6, "fenec")
+    l.ovalo(6.5, 20.0, 1.6, 1.8, "fenec"); l.px(5, 18, "metal", 3); l.px(4, 17, "metal", 3); l.px(3, 16, "metal", 3)
+    _pies_fenec(l, 8, 13)
+
+
+def _ufagio(l, cansado):
+    """UFAGIO, quien barre: ya mayor, de pelo canoso, encorvado sobre la escoba, con turbante y chaleco"""
+    _cola_fenec(l, 20.0, 27.0)
+    l.ovalo(13.5, 22.0, 6.2, 6.6, "concha")                                           # la chepa
+    l.ovalo(12.5, 25.5, 5.6, 5.4, "panuelo")
+    l.rect(8, 21, 9, 28, "concha", 2); l.rect(15, 21, 17, 28, "concha", 2); l.px(9, 23, "laton", 3); l.px(9, 26, "laton", 3)
+    _cabeza_fenec(l, 9.5, 15.5, cansado, rx=4.8, ry=3.9, oreja=0.0 if cansado else 5.0, abre=7.0, pelo="liebre")
+    l.ovalo(9.5, 18.6, 3.0, 2.2, "cana"); l.px(8, 16, "nariz"); l.px(9, 16, "nariz"); l.px(9, 21, "cana", 3); l.px(8, 21, "cana", 2)
+    l.px(5, 13, "cana", 3); l.px(6, 13, "cana", 3); l.px(11, 13, "cana", 3); l.px(12, 13, "cana", 3)
+    l.ovalo(9.5, 10.6, 5.0, 2.6, "coral"); l.rect(6, 11, 12, 11, "coral", 1); l.px(9, 9, "ambar_f", 3); l.px(14, 12, "coral", 2); l.px(15, 13, "coral", 1)
+    for y in range(9, 28):                                                            # la escoba
+        l.px(19, y, "concha", 3 if y % 5 else 2)
+    l.rect(18, 25, 20, 25, "rojo", 2)
+    for y in range(26, 31):
+        l.rect(18 - (y - 26) // 2, y, 20 + (y - 26) // 2, y, "paja", 2 if y % 2 else 1)
+    l.ovalo(17.5, 19.0, 1.8, 1.5, "liebre"); l.ovalo(18.0, 23.0, 1.8, 1.5, "liebre")
+    _pies_fenec(l, 7, 13)
+
+
+def _kikombe(l, cansado):
+    """KIKOMBE, quien sirve el té: redonda, fez con borla, falda de vuelo y la bandeja en alto con la tetera"""
+    l.ovalo(10.5, 27.0, 8.0, 5.0, "coral", recorte=lambda x, y: y <= 29)
+    l.rect(3, 28, 18, 29, "coral", 1)
+    for x in range(3, 19, 3):
+        l.px(x, 27, "ambar_f", 3); l.px(x + 1, 28, "ambar_f", 2)
+    l.ovalo(10.5, 21.0, 5.2, 4.6, "coral")
+    l.ovalo(10.5, 25.0, 3.8, 4.0, "cana", recorte=lambda x, y: y >= 21)
+    _cabeza_fenec(l, 10.5, 13.0, cansado, rx=5.2, ry=4.2, oreja=6.5, abre=7.0)
+    l.rect(8, 6, 12, 9, "rojo", 2); l.rect(8, 6, 9, 8, "rojo", 3); l.px(13, 6, "laton", 3); l.px(14, 7, "laton", 3); l.px(14, 8, "laton", 2)
+    l.ovalo(4.6, 21.5, 1.8, 2.4, "fenec")
+    l.rect(16, 18, 17, 20, "coral", 2); l.ovalo(18.0, 17.5, 1.8, 1.6, "fenec")       # el brazo que sostiene la bandeja
+    l.rect(14, 15, 23, 15, "laton", 3); l.rect(15, 16, 22, 16, "laton", 1)
+    l.ovalo(18.5, 12.5, 2.7, 2.4, "azul"); l.px(18, 9, "laton", 3); l.px(21, 12, "azul", 3); l.px(22, 11, "azul", 3)
+    l.rect(15, 13, 15, 14, "cana", 3)
+    l.px(22, 8, "vapor", 3); l.px(21, 7, "vapor", 2); l.px(22, 6, "vapor", 3)
+    _pies_fenec(l, 7, 12)
+
+
+VECINOS_OCASO = {"kesho": _kesho, "mto": _mto, "ndoto": _ndoto, "pazia": _pazia, "ufagio": _ufagio, "kikombe": _kikombe}
 
 
 def vecino_ocaso(nombre, cansado):
-    ropa, cosa = VECINOS_OCASO[nombre]
     l = Lienzo()
-    _mbweha_base(l, ropa, cansado=cansado, joven=nombre == "ndoto")
-    if cosa == "pan":
-        l.ovalo(18.0, 22.0, 3.0, 2.0, "pecho")
-        l.px(17, 21, "delantal", 2); l.px(19, 22, "delantal", 2)
-    elif cosa == "cojin":
-        l.rect(15, 19, 20, 23, "rosa", 2); l.rect(15, 19, 20, 19, "rosa", 3)
-        l.px(17, 21, "flor", 1)
-    elif cosa == "cortina":
-        for y in range(16, 28):
-            l.px(18, y, "morado", 3 if y % 3 else 2); l.px(19, y, "morado", 2)
-    elif cosa == "escoba":
-        for y in range(12, 28):
-            l.px(18, y, "concha", 2)
-        l.rect(16, 27, 20, 29, "paja", 2)
-    elif cosa == "tetera":
-        l.ovalo(18.0, 22.0, 2.6, 2.2, "metal")
-        l.px(21, 21, "metal", 2); l.px(18, 19, "metal", 3)
-    if not cansado:
-        l.px(10, 16, "rubor"); l.px(13, 16, "rubor")
+    VECINOS_OCASO[nombre](l, cansado)
     return l
 
 
@@ -1348,7 +1462,8 @@ def alza_derecha(l, filas=2, desde_x=17, desde_y=0):
 
 
 ## Desde qué columna (y fila) se levanta lo de la mano derecha en el gesto por defecto (para no mover picos ni orejas)
-ALZA = {"mwanga": (16, 0), "mwamba": (16, 0), "mwamba_gris": (16, 0), "mhunzi": (16, 0), "chuma": (16, 0), "kito": (16, 0), "kito_gris": (16, 0), "moto": (16, 0), "moto_gris": (16, 0), "pigo": (16, 0), "pigo_gris": (16, 0),
+ALZA = {**{n + s: (16, 0 if n in ("ufagio", "mto") else 16) for n in VECINOS_OCASO for s in ("", "_desvelado")}, "kikombe": (14, 5), "kikombe_desvelado": (14, 18),
+        "mwanga": (16, 0), "mwamba": (16, 0), "mwamba_gris": (16, 0), "mhunzi": (16, 0), "chuma": (16, 0), "kito": (16, 0), "kito_gris": (16, 0), "moto": (16, 0), "moto_gris": (16, 0), "pigo": (16, 0), "pigo_gris": (16, 0),
         **{"artesano_" + t + s: (16, 0) for t in "abc" for s in ("", "_gris")}, "bibi": (19, 0), "mfereji": (16, 0), "mfereji_blanco": (16, 0), "nyota": (15, 18), "nyota_blanco": (15, 18), "msafiri": (20, 0), "korongo": (20, 0), "mbuzi": (19, 0), "mdiria": (16, 15), "bata": (19, 0),
         "kasia": (17, 0), "sungura": (19, 0)}
 

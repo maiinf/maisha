@@ -74,7 +74,8 @@ Iam ha tomado la decisión firme y con todo el cariño al proyecto de que **Mais
 | Asterhaul: La Fundición de Escoria (barcaza, cabrestante, bloque-imán, placa, compuerta, Kovu, Nyundo) | `pintar_fundicion.py` |
 | Asterhaul: La Aguja Caída (monolito, peñasco, Popo, pluma-cuchilla, estela, Kipanga) | `pintar_aguja.py` |
 | El Valle del Ocaso: El Mirador del Ocaso (obelisco, reloj de sol, espejo, Farol de la Hora, arcos, Kivuli) | `pintar_mirador.py` |
-| El Valle del Ocaso: Jioni (casa, puesto, Torre del Reloj de Arena, poste, Puerta del Horizonte) | `pintar_jioni.py` |
+| El Valle del Ocaso: Jioni (puesto, Torre del Reloj de Arena, poste, Puerta del Horizonte) | `pintar_jioni.py` |
+| Jioni: las casas de cada vecino y las cosas de la calle (fuente, palmera, farolas…) | `pintar_casas_jioni.py` |
 | El Valle del Ocaso: Las Dunas de Penumbra (vela, espejo enterrado, Pesa del Oeste, Kivuli) | `pintar_dunas.py` |
 | El Valle del Ocaso: El Jardín de los Faroles (Prisma Solar, espejos, prisma, verja, celosía, polilla, Mondo, Pesa del Este, pabellón) | `pintar_jardin.py` |
 | El Valle del Ocaso: La Calzada de los Obeliscos (Centinela de Reloj, Saa-Mchanga, Pesa del Sur, pilar) | `pintar_calzada.py` |

@@ -1242,7 +1242,8 @@ La ciudad de los zorros fénec, al pie del Arco del Atardecer (`documentacion/bo
 | Kibatari | El aprendiz de Mwanga, en el centro de la plaza (`kibatari()`). Pide los faroles y, con dos colgados, cuenta los tres caminos y las tres pesas del reloj (`kibatari_caminos`) |
 | La Torre del Reloj de Arena | Se lee: el reloj parado y las tres cadenas que suben al sol |
 | Las salidas | Dunas de Penumbra (oeste), Jardín de los Faroles (este), Calzada de los Obeliscos (sureste): aún no existen (Maisha lo piensa). La **Puerta del Horizonte** (sur), sellada hasta `tres_pesos` |
-| Arte | `herramientas/pintar_jioni.py` → `arte/mundos/ocaso/jioni/` (casa con cortinas, puesto, torre, poste, Puerta del Horizonte) |
+| Arte | `herramientas/pintar_jioni.py` → `arte/mundos/ocaso/jioni/` (puesto, torre, poste, Puerta del Horizonte); `herramientas/pintar_casas_jioni.py` → en la misma carpeta, **una casa por vecino** (la panadería de Kesho, los cojines de Mto, el cuarto de Ndoto, las cortinas de Pazia), dos del vecindario y lo de las calles (fuente, palmeras, ropa tendida, bancos, tinajas, macetas, cajas, farolas). El antes y el después: `documentacion/jioni_antes_despues.png` |
+| Poner o quitar cosas | En `jioni.gd`, `VECINDARIO` (casas sin dueño) y `CALLE` (dibujo → casillas). `prueba_jioni` comprueba que se sigue llegando andando a cada vecino, poste y salida |
 | Misión | `jioni` («La Ciudad de los Faroles») |
 | Prueba | `prueba_jioni` |
 | Falta | Parte 2: el Mercado del Crepúsculo (tienda) y lo que dan los vecinos al descansar; los tres caminos; música propia (ahora suena la del Mirador); verlo en HD-2D |

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de4w4ee3oq5pk"
-path="res://.godot/imported/casa.png-af4602fb5b2cd7fed2f1f9c96de92e77.ctex"
+uid="uid://g6imuo56tngs"
+path="res://.godot/imported/tendedero.png-b94d26dc3fa2c0ee4e1ba7cfb2f4d0c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/mundos/ocaso/jioni/casa.png"
-dest_files=["res://.godot/imported/casa.png-af4602fb5b2cd7fed2f1f9c96de92e77.ctex"]
+source_file="res://arte/mundos/ocaso/jioni/tendedero.png"
+dest_files=["res://.godot/imported/tendedero.png-b94d26dc3fa2c0ee4e1ba7cfb2f4d0c5.ctex"]
 
 [params]
 

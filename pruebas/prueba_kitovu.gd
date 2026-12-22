@@ -135,10 +135,16 @@ func _lejos(zona: Node2D, p: Vector2) -> float:
 
 ## Un punto justo fuera del borde de aviso, al sur de la zona
 func _fuera_del_borde(zona: Node2D) -> Vector2:
-	var p: Vector2 = zona.global_position
-	while _lejos(zona, p) < 1.0:
-		p.y += 2.0
-	return p + Vector2(0, 12)
+	# (por el sur; si ahí cae en una mancha vecina sin limpiar, que se cerraría antes, por otro lado)
+	var p := Vector2.ZERO
+	for lado: Vector2 in [Vector2.DOWN, Vector2.UP, Vector2.RIGHT, Vector2.LEFT]:
+		p = zona.global_position
+		while _lejos(zona, p) < 1.0:
+			p += lado * 2.0
+		p += lado * 12.0
+		if get_tree().get_nodes_in_group("zonas").all(func(z: Node2D) -> bool: return z == zona or z.estado == 4 or not z.en_borde(p)):
+			break
+	return p
 
 
 ## Un punto dentro de la zona, cerca de su umbral (al sur)
@@ -402,7 +408,7 @@ func _ready() -> void:
 		zona = practicas[i]
 		maisha = _maisha()
 		# entra andando desde fuera del borde (como un jugador), no de un salto
-		var desde := _fuera_del_borde(zona) + Vector2(0, 8)
+		var desde := _fuera_del_borde(zona)
 		var hasta := _dentro(zona)
 		for paso in 24:
 			maisha.global_position = desde.lerp(hasta, paso / 23.0)

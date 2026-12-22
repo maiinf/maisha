@@ -18,7 +18,8 @@ import numpy as np
 import cv2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pintor import Lienzo, rampa, hex2, desplazar, RAIZ  # noqa: E402
+from scipy.spatial import cKDTree
+from pintor import Lienzo, rampa, hex2, desplazar, cuantizar, guardar_png_ligero, PALETA, RAIZ  # noqa: E402
 
 CASILLA = 16
 SUELOS = ".,#~=%/-|'\"0"
@@ -1110,6 +1111,56 @@ def pintar_aguja(nombre, salida=None):
     print("Suelo pintado:", destino, (lz.w, lz.h))
 
 
+LOSA_JIONI = ["#4c3730", "#674e41", "#7e6452", "#927865", "#a38b78", "#b29e89", "#bdad9a"]
+ARENA_JIONI = ["#85674f", "#9c7c60", "#ad8f71", "#baa184", "#c6b298"]
+CANTO_JIONI = ["#24161e", "#42292c", "#5e3f3a", "#7c584a", "#98725c", "#b48e70"]     # la roca del borde y su murete
+CALLE_JIONI = ["#4e3330", "#694944", "#805d54", "#947165", "#a48374", "#b39585"]
+
+
+def _empedrado_jioni(lz, suelo, fina, media, grande):
+    """El suelo de la ciudad: losas irregulares de arenisca clara, cada una con su tono y su bisel, y arena fina que
+    el viento ha dejado en las juntas y en los rincones."""
+    rng = np.random.default_rng(630)
+    px, py = 22, 15
+    pts = np.array([(x * px + (y % 2) * px / 2 + rng.uniform(-6, 6), y * py + rng.uniform(-4, 4))
+                    for y in range(-1, lz.h // py + 3) for x in range(-1, lz.w // px + 3)])
+    tono = rng.random(len(pts))
+    # (la distancia cuenta más en vertical: losas anchas)
+    d, i = cKDTree(pts * (1.0, 1.4)).query(np.stack([lz.x.ravel(), lz.y.ravel() * 1.4], 1), k=2)
+    borde = (d[:, 1] - d[:, 0]).reshape(lz.H, lz.W)
+    cual = i[:, 0].reshape(lz.H, lz.W)
+    rel = np.clip(((lz.x - pts[cual, 0]) * -0.6 + (lz.y - pts[cual, 1]) * -0.9) / 14, -1, 1)
+    v = 0.56 + (tono[cual] - 0.5) * 0.34 + rel * 0.07 + (fina - 0.5) * 0.08 + (grande - 0.5) * 0.12
+    lz.pintar(suelo, rampa(LOSA_JIONI, np.clip(v, 0, 1)))
+    lz.pintar(suelo * (borde < 3.2) * (rel > 0.1), LOSA_JIONI[6], 0.35)                # el canto con luz...
+    lz.pintar(suelo * (borde < 3.2) * (rel < -0.1), LOSA_JIONI[1], 0.3)                # ...y el canto en sombra
+    lz.pintar(suelo * (borde < 1.5), LOSA_JIONI[0], 0.8)
+    grieta = (np.abs(lz.ruido(26, 3, semilla=631) - 0.5) < 0.006) * (tono[cual] > 0.72) * (borde > 2)
+    lz.pintar(suelo * grieta, LOSA_JIONI[0], 0.6)
+    # la arena: montoncitos suaves, más contra el pretil
+    dist = lz.distancia(suelo)
+    a = lz.ruido(58, 3, semilla=632) + np.clip(1 - dist / 34, 0, 1) * 0.22
+    arena = np.clip((a - 0.69 + (fina - 0.5) * 0.05) * 22, 0, 1) * suelo
+    ondas = np.sin((lz.x * 0.5 + lz.y + ruido_torcido_local(lz, 30, 633) * 20) * 0.62) * 0.5 + 0.5
+    lz.pintar(arena, rampa(ARENA_JIONI, np.clip(0.55 + (ondas - 0.5) * 0.22 + (a - 0.8) * 0.8 + (fina - 0.5) * 0.12, 0, 1)), 0.92)
+
+
+def _calles_jioni(lz, camino, fina, media):
+    """Las calles: hiladas de adoquín rosado, cada uno abombado, entre dos bordillos claros."""
+    fila = np.floor(lz.y / 8)
+    u = lz.x + (fila % 2) * 7
+    col = np.floor(u / 14)
+    tono = (np.sin(fila * 12.9898 + col * 78.233) * 43758.5453) % 1
+    fx, fy = (u % 14) / 14, (lz.y % 8) / 8
+    v = 0.52 + (tono - 0.5) * 0.3 - (fx - 0.5) * 0.14 - (fy - 0.5) * 0.28 + (fina - 0.5) * 0.08 + (media - 0.5) * 0.1
+    lz.pintar(camino, rampa(CALLE_JIONI, np.clip(v, 0, 1)))
+    lz.pintar(camino * ((fx < 0.06) | (fy < 0.1)), CALLE_JIONI[0], 0.55)
+    dist = lz.distancia(camino)
+    bordillo = camino * (dist < 4.5)
+    lz.pintar(bordillo, rampa(LOSA_JIONI, np.clip(0.8 + (fina - 0.5) * 0.14, 0, 1)))
+    lz.pintar(bordillo * ((((lz.x + lz.y) % 13) < 0.9) | (dist < 0.9) | (np.abs(dist - 4.4) < 0.5)), LOSA_JIONI[0], 0.6)
+
+
 def pintar_mirador(nombre, salida=None):
     """El suelo de EL MIRADOR DEL OCASO (el Valle del Ocaso): mesetas de ARENISCA ROSADA, con ondas de arena que el
     viento peina y losas gastadas, colgadas sobre el ABISMO DEL ATARDECER: un cielo que se ve hacia abajo, malva
@@ -1154,7 +1205,7 @@ def pintar_mirador(nombre, salida=None):
     baja = np.clip(lz.distancia(suelo) / 34.0, 0, 1)
     franja = np.sin((lz.y + ruido_torcido_local(lz, 16, 618) * 10) * 0.55) * 0.5 + 0.5
     canto = canto * (baja < 0.95 - (np.sin(lz.x * 0.3 + media * 6) * 0.5 + 0.5) * 0.35)
-    lz.pintar(canto, rampa(["#2a1020", "#4a1c2c", "#6e2c38", "#944044", "#b45a50"], np.clip(0.75 - baja * 0.6 + (franja - 0.5) * 0.25, 0, 1)))
+    lz.pintar(canto, rampa(CANTO_JIONI if nombre == "jioni" else ["#2a1020", "#4a1c2c", "#6e2c38", "#944044", "#b45a50"], np.clip(0.75 - baja * 0.6 + (franja - 0.5) * 0.25, 0, 1)))
     # LA ARENISCA: rosa y albaricoque, con ondas de arena y lajas gastadas
     onda = np.sin((lz.x * 0.6 + lz.y + ruido_torcido_local(lz, 24, 619) * 26) * 0.32) * 0.5 + 0.5
     vs = 0.52 + (grande - 0.5) * 0.22 + (media - 0.5) * 0.12 + (fina - 0.5) * 0.07 + (onda - 0.5) * 0.1
@@ -1169,6 +1220,8 @@ def pintar_mirador(nombre, salida=None):
     S = lz.s
     camino = np.zeros((lz.H, lz.W), np.float32)
     jioni = nombre == "jioni"
+    if jioni:
+        _empedrado_jioni(lz, suelo, fina, media, grande)
     calles = ((30, 0, 33, 14), (0, 20, 26, 22), (38, 26, 63, 28), (29, 30, 34, 43), (52, 29, 56, 43), (42, 26, 56, 30)) if jioni \
         else ((36, 1, 38, 10), (30, 38, 56, 41))
     if nombre == "dunas_penumbra":
@@ -1182,8 +1235,11 @@ def pintar_mirador(nombre, salida=None):
     camino = lz.desenfocar(camino, 3) > 0.5
     cw = (lz.y % 9) < 0.8
     cu = ((lz.x + np.floor(lz.y / 9) * 7) % 14) < 0.8            # (las losas, a matajunta)
-    lz.pintar(camino * 1.0, rampa(["#7a4a3a", "#a06a50", "#c08a66", "#d8a880"], np.clip(0.5 + (fina - 0.5) * 0.6 + (media - 0.5) * 0.3, 0, 1)))
-    lz.pintar(camino * (cu | cw), "#5a2e2a", 0.35)
+    if jioni:
+        _calles_jioni(lz, camino * suelo, fina, media)
+    else:
+        lz.pintar(camino * 1.0, rampa(["#7a4a3a", "#a06a50", "#c08a66", "#d8a880"], np.clip(0.5 + (fina - 0.5) * 0.6 + (media - 0.5) * 0.3, 0, 1)))
+        lz.pintar(camino * (cu | cw), "#5a2e2a", 0.35)
     if jioni:
         # LA PLAZA DE LOS DOCE FAROLES: un gran disco de losas en corro
         cx, cy = 32.0 * 16, 22.0 * 16
@@ -1192,7 +1248,9 @@ def pintar_mirador(nombre, salida=None):
         anillo = np.floor(rp / 22)
         sector = np.floor((np.arctan2(lz.y - cy, lz.x - cx) + np.pi) / (2 * np.pi) * (12 + anillo * 4))
         celda = (np.sin(anillo * 12.9898 + sector * 78.233) * 43758.5453) % 1
-        lz.pintar(plaza, rampa(["#8a5444", "#b07a5e", "#cc9a74", "#e2b892"], np.clip(0.45 + (celda - 0.5) * 0.4 + (fina - 0.5) * 0.3, 0, 1)))
+        lz.pintar(plaza, rampa(LOSA_JIONI[1:], np.clip(0.62 + (celda - 0.5) * 0.5 + (fina - 0.5) * 0.12, 0, 1)))
+        # una losa de cada varias, de barro vidriado violeta (como la puerta del Horizonte)
+        lz.pintar(plaza * (celda > 0.88) * (rp > 88) * (rp < 132), "#5e4470", 0.62)
         junta_p = plaza * ((np.abs((rp % 22) - 11) > 10.2) | (np.abs(((np.arctan2(lz.y - cy, lz.x - cx) + np.pi) / (2 * np.pi) * (12 + anillo * 4)) % 1 - 0.5) > 0.47))
         lz.pintar(junta_p, "#5a2e2a", 0.45)
         lz.pintar(plaza * (np.abs(rp - 150) < 2.0), "#5a2e2a", 0.8)
@@ -1216,11 +1274,20 @@ def pintar_mirador(nombre, salida=None):
     if nombre == "jioni":
         # el pretil: un murete de arenisca al borde de la meseta
         pretil = suelo * (dist < 7.0)
-        lz.pintar(pretil, rampa(["#5a2a2a", "#8a4a3e", "#b46a52", "#d48c66"], np.clip(0.4 + (7.0 - dist) / 14.0 + (fina - 0.5) * 0.3, 0, 1)))
+        lz.pintar(pretil, rampa(CANTO_JIONI[2:], np.clip(0.4 + (7.0 - dist) / 14.0 + (fina - 0.5) * 0.3, 0, 1)))
         lz.pintar(suelo * (np.abs(dist - 7.0) < 0.8), "#3a1420", 0.7)
-        lz.pintar(pretil * ((lz.x % 18) < 0.8), "#5a2a2a", 0.6)
+        lz.pintar(pretil * ((lz.x % 18) < 0.8), CANTO_JIONI[1], 0.6)
     destino = salida or os.path.join(RAIZ, "arte", "mundos", "ocaso", "suelos", nombre + "_suelo.png")
     os.makedirs(os.path.dirname(destino), exist_ok=True)
+    if jioni:
+        # (la paleta de las cinemáticas no tiene beis y la arenisca saltaba a naranja, en vetas que parecían lava)
+        propios = np.concatenate([rampa(r, np.linspace(0, 1, 14)) for r in (LOSA_JIONI, ARENA_JIONI, CALLE_JIONI, CANTO_JIONI, ["#5a4066", "#927890"])])
+        peq = cv2.resize(lz.img.astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA).astype(float)
+        fuera = cv2.resize((vacio * (1 - canto)).astype(np.float32), (lz.w, lz.h), interpolation=cv2.INTER_AREA)[..., None] > 0.5
+        img = np.where(fuera, cuantizar(peq, 0.014), cuantizar(peq, 0.008, np.concatenate([PALETA, propios])))
+        guardar_png_ligero(destino, (np.clip(img, 0, 1) * 255).round().astype(np.uint8))
+        print("Suelo pintado:", destino, (lz.w, lz.h))
+        return
     lz.guardar(destino, tramado=0.014)
     print("Suelo pintado:", destino, (lz.w, lz.h))
 

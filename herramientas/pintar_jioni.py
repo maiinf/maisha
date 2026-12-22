@@ -3,9 +3,7 @@
     python3 herramientas/pintar_jioni.py
 
 Genera en arte/mundos/ocaso/jioni/:
-  casa.png      2 × 72×76  una casa de arenisca de los fénec: tejado de tejas corales en dos aguas, alero de madera,
-                           puerta redonda y una ventana. 0 con las cortinas echadas (dentro, alguien que no duerme
-                           intenta hacerse de noche) · 1 con las cortinas abiertas y una lucecita (ya descansa)
+  (las casas y las cosas de la calle, en pintar_casas_jioni.py)
   puesto.png    2 × 60×52  un puesto del Mercado del Crepúsculo: toldo a rayas, mostrador y tarros. 0 cerrado (la
                            lona echada) · 1 abierto
   torre.png     96×168     LA TORRE DEL RELOJ DE ARENA: una torre de arenisca con un gran reloj de arena de latón en
@@ -28,51 +26,6 @@ TEJA = ["#3a1218", "#6a2228", "#9a3a36", "#c45a48", "#e48a66", "#f8b48a"]
 MADERA = ["#1e1210", "#3a2418", "#5a3a24", "#7a5634", "#9a7446"]
 CORTINA = ["#1e0e2a", "#3a1a4e", "#5a2c72", "#7e4896", "#a46cba"]
 LONA = ["#2a2a3e", "#4a4a66", "#6e6e8e", "#9696b2"]
-
-
-def casa(f):
-    W, H = 72, 76
-    lz = Lienzo(W, H, s=4, semilla=13000 + f)
-    muro = lz.poligono([(8, 75), (64, 75), (64, 34), (8, 34)])
-    lz.sombrear(muro, ARENISCA[1:], 8.0, LUZ, textura=lz.ruido(1.8, 3, semilla=13001), fuerza_tex=0.3)
-    for y in (44, 54, 64):                                                   # las hiladas
-        lz.pintar(lz.trazo([(8, y), (64, y)], 0.35) * muro, ARENISCA[1], 0.5)
-    lz.pintar(muro * (lz.x > 52), ARENISCA[1], 0.3)
-    # la puerta redonda, de madera
-    puerta = np.clip(lz.poligono([(28, 75), (44, 75), (44, 60), (28, 60)]) + lz.elipse(36, 60, 8, 7) * (lz.y <= 60), 0, 1)
-    lz.sombrear(puerta, MADERA, 4.0, LUZ)
-    for x in (32, 36, 40):
-        lz.pintar(lz.trazo([(x, 54), (x, 75)], 0.35) * puerta, MADERA[0], 0.7)
-    lz.pintar(lz.circulo(41, 67, 1.1), BRONCE[4])
-    # la ventana: cortinas echadas (0) o abiertas con una lucecita (1)
-    ventana = lz.elipse(53, 47, 6, 6)
-    lz.sombrear(np.clip(lz.elipse(53, 47, 7.5, 7.5) - ventana, 0, 1), MADERA[1:], 2.0, LUZ)
-    if f == 0:
-        lz.sombrear(ventana, CORTINA, 3.0, LUZ)
-        for x in (50, 53, 56):
-            lz.pintar(lz.trazo([(x, 41), (x, 53)], 0.35) * ventana, CORTINA[0], 0.7)
-    else:
-        lz.pintar(ventana, "#3a1a10")
-        lz.pintar(ventana, AMBAR[2], 0.6)
-        lz.sumar_luz(lz.desenfocar(ventana, 3), AMBAR[3], 0.7)
-        for lado in (-1, 1):                                                 # las cortinas recogidas a los lados
-            lz.sombrear(lz.elipse(53 + lado * 5, 47, 2, 6) * lz.elipse(53, 47, 7, 7), CORTINA, 1.5, LUZ)
-    # el tejado en dos aguas, de tejas corales, con su alero de madera
-    tejado = lz.poligono([(2, 36), (70, 36), (60, 12), (12, 12)])
-    filas = (np.sin(lz.y * 1.4) * 0.5 + 0.5)
-    lz.sombrear(tejado, TEJA[1:], 6.0, LUZ, textura=filas, fuerza_tex=0.25)
-    lz.pintar(tejado * ((lz.y % 4.5) < 0.6), TEJA[0], 0.6)
-    lz.pintar(tejado * (((lz.x + np.floor(lz.y / 4.5) * 3) % 6) < 0.5), TEJA[1], 0.5)
-    alero = lz.poligono([(1, 35), (71, 35), (71, 38), (1, 38)])
-    lz.sombrear(alero, MADERA[1:], 1.5, LUZ)
-    cumbre = lz.poligono([(12, 12), (60, 12), (58, 9), (14, 9)])
-    lz.sombrear(cumbre, TEJA[:5], 1.5, LUZ)
-    # una chimenea pequeña y un farolillo apagado junto a la puerta
-    chim = lz.poligono([(48, 14), (54, 14), (54, 2), (48, 2)])
-    lz.sombrear(chim, ARENISCA[1:], 2.0, LUZ)
-    lz.pintar(lz.trazo([(20, 52), (20, 58)], 0.5), MADERA[1])
-    lz.sombrear(lz.poligono([(18, 58), (22, 58), (22.5, 64), (17.5, 64)]), BRONCE, 1.2, LUZ)
-    return lz.sprite(contorno=0.4)
 
 
 def puesto(f):
@@ -193,7 +146,6 @@ if __name__ == "__main__":
     def tira(nombre, fn, n):
         Image.fromarray(np.concatenate([fn(f) for f in range(n)], axis=1), "RGBA").save(os.path.join(SALIDA, nombre + ".png"))
 
-    tira("casa", casa, 2)
     tira("puesto", puesto, 2)
     Image.fromarray(torre(), "RGBA").save(os.path.join(SALIDA, "torre.png"))
     tira("poste", poste, 2)

@@ -649,3 +649,14 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Ayudas en pantalla | Tecla o botón según lo último usado (`scripts/globales/mando.gd`), con los nombres del mando de Xbox. En los textos, la tecla va entre llaves: `{J}`. |
 | `cambiar_explosivo` (Q) | Borrada: no la usaba nada. |
 | Versión de la portada | Sale de `application/config/version`. |
+
+### 2026-12-22 · Las ciudades, una a una: Jioni (Iam: «Sí, las ciudades»)
+| Qué | Decisión |
+| :--- | :--- |
+| Orden | Primero Jioni (la que peor estaba). Si a Iam le gusta, el mismo nivel en Maandiko y en Mji-Jiwe. |
+| Suelo | Losas de piedra, montones de arena y calles de adoquín. Parecía lava porque la paleta no tenía beis y todo saltaba a naranja: Jioni usa ahora su propia paleta. |
+| Casas | Una distinta por vecino, y cuentan quién vive dentro. El horno de Kesho está **frío** mientras no descansa (no se atreve a acabar la hogaza) y se enciende cuando descansa. Cuatro casas más, sin dueño, para que sea una ciudad. |
+| Calles | Fuente, palmeras, ropa tendida, bancos, tinajas, macetas, cajas y diez farolas que se encienden en la Primera Noche. |
+| Vecinos | Cada fénec, con su cuerpo, su ropa y su oficio, despierto y desvelado. |
+| Partidas guardadas | Si alguien guardó donde ahora hay una casa, aparece en la plaza. |
+| Prueba del Kitovu | Fallaba de vez en cuando, también antes de esto: si el sorteo ponía dos manchas pegadas, la prueba dejaba a Maisha dentro de la vecina. Ahora entra por un lado libre (42 de 42). El juego no cambia. |

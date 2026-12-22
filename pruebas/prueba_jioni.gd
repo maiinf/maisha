@@ -67,6 +67,29 @@ func _puerta(id: String) -> Node2D:
 	return null
 
 
+## Las casillas a las que se llega andando desde «desde», con el cuerpo de Maisha (casas y cosas de la calle incluidas)
+func _alcanzables(m: CharacterBody2D, desde: Vector2i) -> Dictionary:
+	var vistas := {desde: true}
+	var cola: Array[Vector2i] = [desde]
+	while not cola.is_empty():
+		var c: Vector2i = cola.pop_back()
+		var aqui := Transform2D(0.0, Vector2(c) * 16.0 + Vector2(8, 8))
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not vistas.has(c + d) and Rect2i(0, 0, 64, 44).has_point(c + d) and not m.test_move(aqui, Vector2(d) * 16.0):
+				vistas[c + d] = true
+				cola.append(c + d)
+	return vistas
+
+
+func _cerca(vistas: Dictionary, donde: Vector2) -> bool:
+	var c := Vector2i(donde / 16.0)
+	for x in range(-2, 3):
+		for y in range(-2, 3):
+			if vistas.has(c + Vector2i(x, y)):
+				return true
+	return false
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -119,6 +142,16 @@ func _ready() -> void:
 	await _hablar(m, _vecino("kibatari"))
 	_comprobar(Estado.tiene("kibatari_caminos"), "Kibatari habla de las Dunas, el Jardín y la Calzada")
 	_comprobar(Misiones.estado(Misiones.buscar("jioni")) == "hecha", "la misión, hecha (%s)" % Misiones.estado(Misiones.buscar("jioni")))
+
+	print("Las calles:")
+	var andando := _alcanzables(m, Vector2i(32, 16))
+	for v: Node2D in get_tree().get_nodes_in_group("vecinos_jioni") + postes:
+		_comprobar(_cerca(andando, v.global_position), "se llega andando a la casilla %s" % Vector2i(v.global_position / 16.0))
+	for id in ["mirador", "dunas", "jardin", "calzada", "horizonte"]:
+		_comprobar(_puerta(id) != null and _cerca(andando, _puerta(id).global_position), "y a la salida «%s»" % id)
+	m.global_position = Vector2(9, 14) * 16.0
+	await get_tree().current_scene._sacar_de_las_casas()
+	_comprobar(m.global_position.distance_to(Vector2(32, 22) * 16.0) < 60.0, "una partida guardada dentro de una casa nueva sale a la plaza")
 
 	print("Las salidas:")
 	for id in ["dunas", "jardin", "calzada", "horizonte"]:

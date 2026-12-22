@@ -32,6 +32,20 @@ const VECINOS := {
 }
 ## los puestos del Mercado que aún no tienen dueño (la tienda, más adelante)
 const PUESTOS_CERRADOS := [Vector2i(52, 17), Vector2i(56, 22)]
+## las casas del vecindario, sin nadie con quien hablar: [dibujo, dónde, del revés]
+const VECINDARIO := [["casa_norte", Vector2i(24, 11), false], ["casa_norte", Vector2i(49, 11), true],
+	["casa_sur", Vector2i(23, 37), false], ["casa_sur", Vector2i(46, 36), true]]
+## lo que hay por las calles: dibujo → [dónde..., ancho y fondo de lo que ocupa]
+const CALLE := {
+	"fuente": [[Vector2i(14, 26)], Vector2(52, 16)],
+	"palmera": [[Vector2i(4, 13), Vector2i(29, 9), Vector2i(35, 9), Vector2i(4, 30), Vector2i(58, 31), Vector2i(41, 32), Vector2i(58, 14)], Vector2(24, 10)],
+	"tendedero": [[Vector2i(7, 26), Vector2i(23, 31)], Vector2(66, 4)],
+	"banco": [[Vector2i(22, 18), Vector2i(41, 18), Vector2i(17, 26), Vector2i(41, 25)], Vector2(34, 8)],
+	"tinajas": [[Vector2i(43, 17), Vector2i(13, 14), Vector2i(59, 22), Vector2i(27, 37)], Vector2(34, 8)],
+	"macetas": [[Vector2i(27, 13), Vector2i(36, 15), Vector2i(4, 24), Vector2i(28, 31), Vector2i(35, 31), Vector2i(13, 31), Vector2i(45, 11)], Vector2(34, 8)],
+	"cajas": [[Vector2i(49, 17), Vector2i(53, 22), Vector2i(56, 17)], Vector2(40, 10)],
+	"farol": [[Vector2i(29, 13), Vector2i(35, 13), Vector2i(8, 19), Vector2i(16, 19), Vector2i(48, 25), Vector2i(59, 25), Vector2i(28, 35), Vector2i(35, 35), Vector2i(51, 33), Vector2i(57, 36)], Vector2(10, 6)],
+}
 ## salida: [id, destino, casilla, hacia dónde sale Maisha al volver, tamaño, marca que la abre]
 const SALIDAS := [["dunas", "dunas_penumbra", Vector2i(1, 21), Vector2.RIGHT, Vector2(12, 48), ""],
 	["jardin", "jardin_faroles", Vector2i(62, 27), Vector2.LEFT, Vector2(12, 48), ""],
@@ -107,12 +121,41 @@ func _poner_cosas() -> void:
 	for nombre: String in VECINOS:
 		var v: Array = VECINOS[nombre]
 		if v[1] != "":
-			var cosa := _poner_adorno(v[1], v[2], 56 if v[1] == "casa" else 52, 14)
+			var casa: bool = v[1] == "casa"
+			var cosa := _poner_adorno("casa_" + nombre if casa else v[1], v[2], 100 if casa else 52, 44 if casa else 14)
 			var sprite := cosa.get_child(0) as Sprite2D
 			sprite.hframes = 2
 			sprite.frame = 1 if descansa(nombre) else 0
 			_casas[nombre] = sprite
 		_poner_vecino(nombre)
+	_poner_calles()
+
+
+## Las casas del vecindario y lo que hay por las calles (sus luces se encienden en la Primera Noche)
+func _poner_calles() -> void:
+	var noche := 1 if Estado.tiene("ocaso_libre") else 0
+	for v: Array in VECINDARIO:
+		var sprite := _poner_adorno(v[0], v[1], 74 if v[0] == "casa_norte" else 96, 44).get_child(0) as Sprite2D
+		sprite.hframes = 2
+		sprite.frame = noche
+		sprite.flip_h = v[2]
+		_casas["%s_%d" % [v[0], v[1].x]] = sprite
+	for cosa: String in CALLE:
+		for c: Vector2i in CALLE[cosa][0]:
+			var tam: Vector2 = CALLE[cosa][1]
+			var sprite := _poner_adorno(cosa, c, tam.x, tam.y).get_child(0) as Sprite2D
+			if cosa == "farol":
+				sprite.hframes = 2
+				sprite.frame = noche
+				sprite.add_to_group("farolas_jioni")
+	_sacar_de_las_casas.call_deferred()
+
+
+## Una partida guardada antes de que hubiera tantas casas puede dejar a Maisha dentro de una: vuelve a la plaza
+func _sacar_de_las_casas() -> void:
+	await get_tree().physics_frame
+	if is_inside_tree() and _maisha.test_move(_maisha.global_transform, Vector2.ZERO):
+		_maisha.global_position = PLAZA * 16.0 + Vector2(8, 40)
 
 
 func _poner_vecino(nombre: String) -> void:
@@ -188,14 +231,14 @@ func _anochecer() -> void:
 	luz.energy = 0.55
 	luz.position = Vector2(0, -10)
 	_maisha.add_child(luz)
-	for nombre: String in _casas:
+	for sprite: Node2D in _casas.values() + get_tree().get_nodes_in_group("farolas_jioni"):
 		var ventana := PointLight2D.new()
 		ventana.texture = luz.texture
 		ventana.color = Color(1.0, 0.72, 0.4)
 		ventana.energy = 0.45
 		ventana.texture_scale = 0.6
 		ventana.position = Vector2(0, -18)
-		(_casas[nombre] as Node2D).add_child(ventana)
+		sprite.add_child(ventana)
 
 
 func volver_a_su_musica() -> void:
