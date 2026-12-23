@@ -183,6 +183,8 @@ Nada de confirmar cosa por cosa. **Confiamos y nos contamos lo que hacemos.**
 - 2026-12-23 · claude · **Mji-Jiwe repintada** (`pintar_casas_mji_jiwe.py`, suelo en `pintar_suelo.py`, los ocho artesanos en `dibujar_aldeanos.py`). En tu zona he tocado `edificios_hd2d.gd` (fichas de las casas y la Gran Forja; el horno y el yunque son más sencillos, que parecían un cañón y una losa) y `espejo_hd2d.gd` (solo añadir `humo_chimenea.gd` a `DE_PIE`).
 - 2026-12-23 · claude · **Maandiko repintada** (`pintar_casas_maandiko.py`, suelo y Plaza del Índice en `pintar_suelo.py`, los ocho escribas en `dibujar_aldeanos.py`). Las casas `ḣ` ya no están en el mapa: las pone `maandiko.gd`. En tu zona he tocado `edificios_hd2d.gd`: doce fichas de Maandiko en `CATALOGO` y un arreglo para todos los mundos (un edificio puesto del revés con `flip_h` se rompía en 3D; ahora se da la vuelta la malla entera).
 - 2026-12-22 · claude · **Jioni repintada** (`pintar_casas_jioni.py`, suelo en `pintar_suelo.py`, vecinos en `dibujar_aldeanos.py`): `casa.png` ya no existe, ahora hay seis casas. En tu zona he tocado `edificios_hd2d.gd` (sus seis fichas en `CATALOGO`) y `espejo_hd2d.gd` (halo de las farolas, grupo `farolas_jioni`). Después van Maandiko y Mji-Jiwe, si a Iam le gusta.
+- 2026-12-23 · claude · **Diálogos reescritos** en los cinco `datos/dialogos/*.json`: más naturales y con Maisha contestando. En `scripts/interfaz/dialogo.gd`, una línea `@Maisha: …` la dice otro personaje (nombre en verde, sin retrato). Prueba nueva: `prueba_dialogos`.
+
 ---
 
 ## 📬 Pedidos

@@ -10,6 +10,7 @@ extends CanvasLayer
 ##   "pensamiento"  lo que piensa Maisha: caja más suave, borde de puntos y una nubecita
 ##   "narrador"     el narrador: banda arriba, sin nombre, y el juego se para mientras habla
 ##   await dialogo.decir("", ["Esos seres son..."], "narrador")
+## Una línea puede decirla otro personaje: «@Maisha: ¿Y tú quién eres?» (sale su nombre, en verde).
 ## Y susurros: un comentario flotando sobre un personaje que no para el juego
 ##   dialogo.susurrar(nodo, "(...No puede ser.)")
 ##
@@ -35,7 +36,8 @@ const PIEL := preload("res://scripts/interfaz/piel.gd")
 
 var hablando := false
 var _lineas: Array = []
-var _nombre := ""
+var _nombre := ""                   # quién dice la línea que se ve
+var _nombre_base := ""              # de quién es la conversación
 var _indice := 0
 var _letras := 0.0
 var _abierto_en := -1
@@ -107,7 +109,7 @@ func decir(nombre: String, lineas: Array, estilo := "normal", retrato: Texture2D
 	if estilo == "narrador" and not get_tree().paused:
 		get_tree().paused = true      # el mundo se para mientras habla el narrador
 		_pause_mio = true
-	_nombre = nombre
+	_nombre_base = nombre
 	_lineas = lineas
 	_indice = 0
 	_letras = 0.0
@@ -128,10 +130,15 @@ func _caja_narrador() -> Rect2:
 func _poner_linea() -> void:
 	var linea := Mando.texto(String(_lineas[_indice]))
 	_retrato = _retrato_base
+	_nombre = _nombre_base
+	if linea.begins_with("@") and linea.contains(": "):
+		_nombre = linea.substr(1, linea.find(": ") - 1)
+		_retrato = null
+		linea = linea.substr(linea.find(": ") + 2)
 	if linea.begins_with("[") and linea.find("]") > 0:
 		var cara := linea.substr(1, linea.find("]") - 1)
 		linea = linea.substr(linea.find("]") + 1).strip_edges()
-		if _retrato_base:
+		if _retrato:
 			var ruta := _retrato_base.resource_path.get_basename() + "_" + cara + ".png"
 			if ResourceLoader.exists(ruta):
 				_retrato = load(ruta)
@@ -355,7 +362,7 @@ func _dibujar() -> void:
 		PIEL.caja(_lienzo, pestana, "cristal", 0.96 * a_dlg)
 		var dc := Vector2(pestana.position.x + 10, pestana.position.y + 10)
 		_lienzo.draw_colored_polygon(PackedVector2Array([dc + Vector2(0, -3), dc + Vector2(3, 0), dc + Vector2(0, 3), dc + Vector2(-3, 0)]), Color(PIEL.ORO_BRILLO, a_dlg))
-		_lienzo.draw_string(_fuente, pestana.position + Vector2(17, 15), _nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(PIEL.ORO_BRILLO, a_dlg))
+		_lienzo.draw_string(_fuente, pestana.position + Vector2(17, 15), _nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(PIEL.ORO_BRILLO if _nombre == _nombre_base else Color("b8ef8e"), a_dlg))
 	# indicador tactil sobre el borde inferior derecho cuando la linea esta completa
 	if _linea_completa():
 		var dy := roundf(sin(_tiempo * 6.0))

@@ -93,6 +93,11 @@ Iam ha tomado la decisión firme y con todo el cariño al proyecto de que **Mais
 
 Para comprobar el arte, mira los PNG que salen (abrirlos con la herramienta de leer imágenes).
 
+## Diálogos
+Personas, no guías: que interrumpan, duden, bromeen, malinterpreten y hablen de lo suyo; cada cual con su manía y sin acabar en
+sentencia. Maisha contesta en voz alta con frases cortas: la línea empieza por `@Maisha: `. Nadie habla más de seis líneas seguidas.
+La clave de cada personaje es única entre los cinco archivos de `datos/dialogos/` (lo vigila `prueba_dialogos`).
+
 ## Mapas
 Cada mapa es `datos/mapas/<mapa>.txt` (una letra por casilla de 16 px) + `.puertas` + `.zonas`.
 Letras nuevas de los caminos: `0` peña, `"` obstáculo que se abre (pasarela rota / derrumbe / foso / escala de cuerda, según el
@@ -105,7 +110,7 @@ El grafo de caminos para la flecha de misiones está en `datos/misiones.json` �
 & "C:\Users\iamin\Godot\extraido\Godot_v4.7.2-stable_win64_console.exe" --headless --import --path .
 & "C:\Users\iamin\Godot\extraido\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://pruebas/ejecutar.tscn -- prueba_senda_surcos
 ```
-Hay 53 pruebas (`pruebas/prueba_*.gd`; las del 3D, archivadas en `pruebas/archivo_3d/`); todas deben acabar en «RESULTADO: todo correcto».
+Hay 54 pruebas (`pruebas/prueba_*.gd`; las del 3D, archivadas en `pruebas/archivo_3d/`); todas deben acabar en «RESULTADO: todo correcto».
 
 ## Dónde estamos
 Fase 6. Raíz es un mundo libre con caminos con nombre (Sendero del Puente, Las Pasarelas, Camino Cobrizo,

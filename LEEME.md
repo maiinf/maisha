@@ -521,6 +521,9 @@ Todos los textos están en `datos/dialogos/raiz.json`. Cada personaje tiene vari
 - `"tiene"`: objetos que Maisha tiene que llevar · `"entrega"`: objetos que da al terminar · `"despues"`: líneas que se dicen un poco más tarde · `"aviso"`: mensaje que sale arriba al final.
 - `{seta_luminosa}` y `{mineral}` se cambian por cuántos lleva Maisha.
 - Marcas que ya existen: `bibi_conocida`, `rescatado_pino`, `rescatado_corteza`, `encargo_pino`, `encargo_corteza`, `construido_casa_seta`, `construido_taller`, `vigia`, `cetro_templado`, `bibi_aldea_viva`, `bibi_casas`, `zona/prados_del_eco/2`…
+- **Que conteste Maisha:** una línea que empieza por `@Maisha: ` la dice Maisha (su nombre sale en verde y sin retrato). Vale con cualquier nombre: `@Bata: ¡Eh!`.
+- Los demás mundos están en `kitovu.json`, `sigilia.json`, `asterhaul.json` y `ocaso.json`. **No repitas una clave** de otro archivo: ganaría la primera y la otra charla no saldría nunca.
+- `pruebas/prueba_dialogos.gd` avisa si una línea no cabe en la caja, si dos personajes dicen lo mismo, si alguien suelta más de seis líneas seguidas o si hay una clave repetida.
 - Recuerda que Maisha es un espíritu sin género: nada de «bienvenido/a», «solo/a», «cansado/a»…
 
 ### Lo que el juego recuerda

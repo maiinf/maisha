@@ -87,15 +87,16 @@
 					"mwanga_reloj"
 				],
 				"lineas": [
-					"¡Anda! Una visita. Perdona que no me levante, es que hace un rato que estoy aquí sentado. Un rato de... bueno, aquí todo es el mismo rato.",
-					"Me llamo Mwanga. Era el farolillero de Jioni, la ciudad de ahí abajo. Cada tarde, cuando se iba el sol, encendía los doce faroles de la plaza. Uno por hora.",
-					"El último que encendí fue esta tarde. Esta. No ha habido otra desde entonces.",
-					"Los míos le tenían tanto miedo a la noche que ataron el sol al cielo con relojes. Que no se vaya, decían. Que no se acabe el día, que no se nos acabe nada.",
-					"Y sin noche, para qué quieres faroles. Se apagaron solos y se perdieron por el valle. Doce Faroles de la Hora, rodando por ahí.",
-					"Pero bueno, no te aburro. Te enseño el único truco que me queda. ¿Ves ese reloj de sol? Dale un golpecito, sin miedo.",
-					"El sol se corre un poco: del oeste al sur, del sur al este, y vuelta a empezar. Y las sombras de los obeliscos giran con él.",
-					"Aquí las sombras son tan viejas que se han endurecido. Se puede andar por ellas. Eso sí: si giras el sol con los pies encima de una... al vacío.",
-					"Ah, y ojo con los Kivuli, unos bichos de sombra con pinzas. En la penumbra no hay quien los toque. Pero el sol solo calienta el lado del valle donde está, y si les da de lleno, se quedan pasmados."
+					"¡Anda, una visita! Siéntate, que yo me acabo de sentar. O hace un rato. Aquí todo es el mismo rato.",
+					"@Maisha: ¿Por qué no se pone el sol?",
+					"Porque lo ataron. Los míos, los de Jioni, la ciudad de ahí abajo. Le tenían tanto miedo a la noche que le echaron cadenas. Y yo, de oficio, farolillero. Ya me dirás.",
+					"Soy Mwanga. Encendía los doce faroles de la plaza, uno por hora. El último lo encendí esta tarde. Fue hace siglos, pero esta tarde.",
+					"Luego se apagaron y acabaron rodando por el valle. Doce Faroles de la Hora. Si ves alguno, guárdamelo.",
+					"Ven, que te enseño un truco. ¿Ves ese reloj de sol? Dale un golpe. Sin miedo, que no se queja.",
+					"El sol se corre un poco: del oeste al sur, del sur al este, y vuelta a empezar. Y las sombras de los obeliscos se mueven con él. Son tan viejas que se puede andar por encima.",
+					"@Maisha: ¿Y si lo giro con los pies encima de una?",
+					"Que te caes. No lo hagas. Yo lo hice.",
+					"Ah, y ojo con los Kivuli, unos bichos de sombra con pinzas. En la penumbra no hay quien los toque. Pero si les da el sol de lleno, se quedan pasmados. Aprovecha."
 				],
 				"marca": [
 					"mwanga_reloj"
@@ -110,9 +111,8 @@
 					"arco_atardecer_abierto"
 				],
 				"lineas": [
-					"Al oeste, el sol da en las terrazas. Al este, en el balcón. Al sur, en el Arco. Si un Kivuli no se deja, mira dónde está el sol.",
-					"Abajo, en el Arco del Atardecer, hay dos espejos. El primero tiene que mirar al sol. El segundo, al primero. Con los dos llenos de luz, el arco se abre.",
-					"Y si te cruzas con un Farol de la Hora, guárdalo, ¿eh? Algún día habrá que volver a encenderlos. Digo yo."
+					"El sol del oeste da en las terrazas; el del este, en el balcón; el del sur, en el Arco. Si un Kivuli no se deja, mira dónde está el sol.",
+					"En el Arco del Atardecer hay dos espejos. El primero, que mire al sol. El segundo, que mire al primero. Yo me miré en el segundo y me llevé un disgusto."
 				]
 			},
 			{
@@ -120,9 +120,9 @@
 					"arco_atardecer_abierto"
 				],
 				"lineas": [
-					"¿Has abierto el Arco? Vaya. Hacía tanto que nadie bajaba a Jioni que ya no me acordaba del ruido que hace.",
-					"Ve con cuidado ahí abajo. Allí el miedo es más grande que aquí. Están muy cerca de donde se paró todo.",
-					"Y si alguien te pregunta por mí, dile que Mwanga aún tiene la mecha seca. Que está esperando."
+					"¿Has abierto el Arco? Ya decía yo que notaba corriente.",
+					"Abajo está Kibatari, que aprendía conmigo. Si pregunta por mí, dile que aquí sigo, con la mecha seca. Y que coma.",
+					"Y que se abrigue, que luego refresc... No. Nada. La costumbre."
 				]
 			}
 		]
@@ -195,7 +195,7 @@
 			{
 				"lineas": [
 					"Al este, una verja de hierro con enredaderas. Detrás brilla un jardín entero de faroles... y algo que revolotea alrededor de las luces.",
-					"Todavía no. Primero, la ciudad."
+					"Luego vengo. Antes quiero saber qué le pasa a esta gente."
 				]
 			}
 		]
@@ -207,7 +207,7 @@
 			{
 				"lineas": [
 					"Al sureste baja una calzada de losas, flanqueada por obeliscos. Sus sombras se mueven todas a la vez, como un reloj gigante.",
-					"Todavía no. Primero, la ciudad."
+					"Me quedaría mirándolas. Pero la plaza está llena de gente que no se tiene en pie."
 				]
 			}
 		]
@@ -233,9 +233,11 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"¡Es de noche! ¡De noche de verdad! Mira arriba... ¿eso son estrellas? ¡Hay miles! Mwanga decía que había muchas, pero no tantas.",
-					"Hace frío. Un frío bueno, de los que dan ganas de taparse. Nunca había tenido ganas de taparme.",
-					"He encendido mi primer farol, ¿sabes? Uno de verdad, para que alumbre la noche. Mwanga ha bajado a verlo y ha llorado un poquito. Dice que es por el viento."
+					"¡Es de noche! ¡Mira arriba! ¿Quién ha puesto todo eso ahí?",
+					"@Maisha: Son estrellas.",
+					"¡Ya sé que son estrellas! ¡Pero es que son MUCHAS!",
+					"He encendido mi primer farol. Se me ha apagado dos veces. A la tercera, Mwanga ha llorado. Dice que es por el viento. No hace viento.",
+					"Y he bostezado. ¡Mira, otra vez! ...Aaaah. ¿Lo has visto?"
 				]
 			},
 			{
@@ -246,11 +248,11 @@
 					"bendicion_crepusculo"
 				],
 				"lineas": [
-					"Doce. Doce faroles. Cuéntalos conmigo... ¡doce! Mwanga decía que no lo vería nunca, y mírala: la plaza entera encendida.",
-					"Escucha. No se oye nada. Nadie sirve té de pie, nadie amasa, nadie barre arena. Jioni entera está descansando. Por primera vez.",
-					"Mwanga me enseñó una cosa que se hacía antes, cuando terminaba la tarde: la Bendición del Crepúsculo. Nunca la había dicho de verdad.",
-					"«Que la última luz del día te guarde hasta la primera de la mañana». Ya está. Te noto más fuerte, ¿a que sí? Una hoja más, por lo menos.",
-					"Ahora ve al Horizonte. Y cuando vuelvas... a lo mejor ya sé cómo es la noche."
+					"...diez, once y doce. Espera, que los cuento otra vez. ¡DOCE!",
+					"¿Oyes? Nada. Nadie amasa, nadie barre. Están durmiendo. ¡Están TODOS durmiendo! Uy, perdón. Más bajito.",
+					"Mwanga me enseñó una bendición que se decía al acabar la tarde. La he ensayado con una cuchara. Con alguien no la he hecho nunca.",
+					"«Que la última luz del día te guarde hasta la primera de la mañana.» ...¿Ha funcionado? ¡Te ha salido una hoja! ¡Ha funcionado!",
+					"Ve al Horizonte. Yo me quedo aquí. Voy a probar a cerrar los ojos. Solo un momento, ¿eh? Para ver qué tal."
 				],
 				"marca": [
 					"bendicion_crepusculo"
@@ -261,12 +263,13 @@
 					"kibatari_conocido"
 				],
 				"lineas": [
-					"¡Eh! ¡Tú no eres de aquí! ¿Bajas del Mirador? ¿Has visto a Mwanga? ¿Está bien? ¿Sigue sentado en su piedra?",
-					"Soy Kibatari. Su aprendiz. Bueno, aprendiz de farolillero en una ciudad donde nunca anochece. Ya ves qué oficio.",
-					"Me sé de memoria cómo se enciende un farol. Lo que no he hecho nunca es encender uno. Ni he visto la noche. Nadie de mi edad la ha visto.",
-					"Mira a tu alrededor: aquí nadie duerme desde que ataron el sol. No pueden. Hay tanta luz que se les olvidó cómo se hace.",
-					"Mwanga dice que cada uno de esos doce postes era una hora de la tarde. Que cuando colgaba el farol, la ciudad sabía que el día iba terminando, y se iba calmando.",
-					"Si encuentras Faroles de la Hora, cuélgalos aquí. A lo mejor... a lo mejor alguien consigue cerrar los ojos un ratito."
+					"¡Eh! ¡Tú vienes de arriba! ¿Has visto a Mwanga? ¿Está bien? ¿Sigue sentado en la misma piedra?",
+					"@Maisha: Sí. Me ha enseñado a girar el sol.",
+					"¿A TI? ¡A mí me dijo que era muy pronto!",
+					"Soy Kibatari, aprendiz de farolillero. En una ciudad donde no anochece. Me sé de memoria cómo se enciende un farol y no he encendido ninguno.",
+					"Es que aquí no duerme nadie desde que ataron el sol. Kesho lleva con la misma masa desde que yo nací.",
+					"Esos doce postes eran las horas de la tarde. Se colgaba un farol, luego otro, y la gente iba bostezando. Eso cuentan. Yo no sé bostezar.",
+					"Si encuentras Faroles de la Hora, cuélgalos ahí. A ver si alguien consigue cerrar los ojos un ratito."
 				],
 				"marca": [
 					"kibatari_conocido"
@@ -280,8 +283,8 @@
 					"jioni/descansa_kikombe"
 				],
 				"lineas": [
-					"Los postes de la plaza. Si llevas un Farol de la Hora, acércate a uno y cuélgalo. Yo no puedo: Mwanga no me dejó llevarme ninguno.",
-					"Y no te preocupes por el orden. Las horas ya se apañan solas."
+					"¿Llevas algún farol? Acércate a un poste y cuélgalo. ¡Pero despacio, que quiero verlo!",
+					"El orden da igual. Se lo pregunté a Mwanga cuarenta veces."
 				]
 			},
 			{
@@ -293,12 +296,14 @@
 					"kibatari_caminos"
 				],
 				"lineas": [
-					"¿Lo has visto? ¡Kikombe se ha sentado! ¡Sentado! Lleva no sé cuánto sirviendo té de pie y ahora se ha sentado a bebérselo.",
-					"Y a Kesho se le han cerrado los ojos con la masa en las manos. Está roncando. Ronca fatal. Es precioso.",
-					"Vale. Vale, me centro. Faltan diez faroles, y Mwanga siempre decía que se perdieron por los tres caminos.",
-					"Al oeste, las Dunas de Penumbra: allí vive Kivuli, un alacrán de sombra del tamaño de una casa. Al este, el Jardín de los Faroles: allí vive Mondo, un serval de bronce que nunca está solo, porque se parte en reflejos.",
-					"Y al sureste, la Calzada de los Obeliscos. Allí está Saa-Mchanga, el relojero. Es quien ajustó las cadenas de la torre.",
-					"Cada uno guarda una pesa del reloj. Con las tres, la Puerta del Horizonte se abre. Y detrás... detrás está el sol, atado del todo."
+					"¿Lo has visto? ¡Kikombe se ha SENTADO! ¡Yo no sabía que se doblaba!",
+					"Y Kesho se ha dormido con las manos en la masa. ¿Eso que hace es roncar? ¡Es horrible! ¡Me encanta!",
+					"Vale. Me centro. Faltan diez, y están por los tres caminos.",
+					"Al oeste, las Dunas de Penumbra: allí vive Kivuli, un alacrán de sombra como una casa. Al este, el Jardín de los Faroles, con Mondo, un serval de bronce que se parte en reflejos. Nunca sabes a cuál mirar.",
+					"Y al sureste, la Calzada de los Obeliscos. Ese es Saa-Mchanga, el relojero que ajustó las cadenas. Cada uno guarda una pesa, y con las tres se abre la Puerta del Horizonte.",
+					"@Maisha: ¿Y detrás qué hay?",
+					"El sol. Atado del todo.",
+					"...¿Tú tienes miedo? Yo, un poco. Te lo digo por si tú también."
 				],
 				"marca": [
 					"kibatari_caminos"
@@ -310,7 +315,7 @@
 				],
 				"lineas": [
 					"Dunas al oeste, Jardín al este, Calzada al sureste. Tres pesas para la Puerta del Horizonte.",
-					"Y los faroles que encuentres, aquí, a la plaza. Yo me quedo vigilándolos. Es lo único que sé hacer de farolillero, de momento."
+					"Los faroles que encuentres, a la plaza. Yo los vigilo. Me he pasado un rato larguísimo delante de uno por si se caía. No se ha caído. Se me da muy bien."
 				]
 			}
 		]
@@ -323,8 +328,8 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"Mmm... ¿té? No, no. A estas horas, té no. A estas horas se duerme.",
-					"Siéntate un ratito, si quieres. Pero en silencio, que la ciudad está descansando."
+					"¿Té? No, a estas horas no, que desvela. Mira, ya hablo como mi madre.",
+					"Siéntate, si quieres. No hace falta que digamos nada."
 				]
 			},
 			{
@@ -332,9 +337,9 @@
 					"jioni/descansa_kikombe"
 				],
 				"lineas": [
-					"¿Té? ¿Quieres té? Hay té. Siempre hay té. Te sirvo una taza. ¿Otra? Otra.",
-					"Es que si paro de servir me quedo quieta, y si me quedo quieta me doy cuenta de lo cansada que estoy. Así que sirvo.",
-					"¿Ves? Otra taza. Ya ni sé para quién."
+					"¿Té? ¿Sí? Toma. ¿Otro? Toma. ¿Quién había pedido el de menta? ¿Tú?",
+					"@Maisha: Acabo de llegar.",
+					"Pues toma, de menta. Yo no me siento, ¿eh? Si me siento, me doy cuenta de lo cansada que estoy. ¿Otro?"
 				]
 			},
 			{
@@ -342,11 +347,11 @@
 					"jioni/descansa_kikombe"
 				],
 				"lineas": [
-					"Ay... perdona que no me levante. Es la primera vez en no sé cuánto que me siento.",
-					"Cuando has colgado ese farol, la luz se ha puesto un poquito más naranja. Y de pronto he notado las piernas. Y me he sentado. Así, sin más.",
-					"Toma, esta taza sí es para ti. Para que la bebas despacio. Aquí se nos había olvidado hacer las cosas despacio.",
-					"Y otra cosa. Mientras no dormíamos, en el Mercado hicimos de todo: relojes, lentes, botas, capas... Ya iba siendo hora de venderlo.",
-					"Ah, y esto. El farol de mi puesto. Lo tenía encendido para no quedarme sola. Ya no lo necesito: cuélgalo tú en la plaza."
+					"Perdona que no me levante. Es que me he sentado. ¿Tú sabías que esta silla era cómoda? La compré yo, y no la había probado.",
+					"Colgaste ese farol, cambió un poco la luz y, de repente, tenía piernas.",
+					"Toma, esta taza es para ti de verdad. Y yo me voy a tomar otra. ¡Está buenísimo! ¡Años sirviéndolo y nadie me lo había dicho!",
+					"En tantas horas sin dormir nos dio por fabricar cosas. Relojes, lentes, botas, capas... No sé ni dónde meterlas. Te las vendo.",
+					"Y llévate el farol de mi puesto. Lo tenía encendido para que me hiciera compañía. Cuélgalo con los demás."
 				],
 				"no": [
 					"kikombe_abierto"
@@ -364,7 +369,7 @@
 					"kikombe_abierto"
 				],
 				"lineas": [
-					"¿Otra tacita? Esta sí, despacio. Y mira el género mientras se enfría."
+					"¿Una tacita? Siéntate, que el género no se va a ir a ninguna parte."
 				],
 				"abre": "tienda_kikombe"
 			}
@@ -386,9 +391,10 @@
 					"jioni/descansa_kesho"
 				],
 				"lineas": [
-					"Amasa, dobla, amasa. Amasa, dobla, amasa. Esta hogaza lleva... no sé cuánto en mis manos.",
-					"No la meto al horno porque, si la meto, se hace. Y si se hace, se acaba. Y luego habría que hacer otra.",
-					"Amasa, dobla, amasa..."
+					"Amasa, dobla, gira. Amasa, dobla, gira. No me hables, que pierdo la vuelta.",
+					"@Maisha: ¿No la metes al horno?",
+					"¿Y luego qué? Se hace, se la comen y ya no hay pan. Así, por lo menos, tengo masa.",
+					"Amasa, dobla, gira..."
 				]
 			},
 			{
@@ -396,9 +402,9 @@
 					"jioni/descansa_kesho"
 				],
 				"lineas": [
-					"Mmh... ¿eh? Me he dormido. Con las manos en la masa. Literalmente.",
-					"He soñado con un horno. Uno de verdad, con la puerta abierta y el pan dentro, y olía... cómo olía.",
-					"Creo que voy a meterla al horno. Esta. Que se acabe. Mañana haré otra. Qué palabra tan rara, mañana."
+					"¿Eh? ¿Qué? ¿Me he dormido? ¿Cuánto? ¡Tengo masa en la oreja!",
+					"He soñado con el pan hecho. Crujía. Yo ya no me acordaba de que crujía.",
+					"Venga, al horno. Y mañana hago otra. «Mañana.» Qué palabra más rara, ¿no? Se te queda la boca abierta."
 				]
 			}
 		]
@@ -411,7 +417,8 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"¿Lo oyes? El río suena distinto de noche. Más bajito. Como si también se hubiera dormido."
+					"Chsss. ¿Oyes el río? De noche suena más bajito.",
+					"He dormido con once cojines. Me he caído de los once."
 				]
 			},
 			{
@@ -419,9 +426,9 @@
 					"jioni/descansa_mto"
 				],
 				"lineas": [
-					"Cojines. Hago cojines. Tengo la casa llena de cojines y nadie se sienta en ellos.",
-					"¿Para qué vas a apoyar la cabeza si no vas a dormir? Pero yo coso. Un cojín, otro cojín.",
-					"Me han dicho que antes la gente los abrazaba por la noche. Qué cosas."
+					"¿Un cojín? Llévate uno. Llévate cinco. Tengo tantos que ya no puedo abrir la puerta de casa.",
+					"@Maisha: ¿Para qué son?",
+					"Para apoyar la cabeza, me dijeron. ¿Y para qué hay que apoyarla? Ya no se acuerda nadie. Pero yo sigo cosiendo, por si acaso."
 				]
 			},
 			{
@@ -429,8 +436,9 @@
 					"jioni/descansa_mto"
 				],
 				"lineas": [
-					"He abrazado uno. Uno de los míos. Y me he quedado así un rato, con la cara en el cojín.",
-					"No he llegado a dormirme. Pero casi. Casi es mucho más de lo que había."
+					"He probado uno. De los míos. He puesto la cara encima. Así.",
+					"¡Se HUNDE! ¡Es blandísimo! ¿Por qué no me lo había dicho nadie?",
+					"Dormir, no he dormido. Pero he babeado un poco. Creo que se empieza por ahí."
 				]
 			}
 		]
@@ -443,7 +451,7 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"Ya no necesito coser cortinas para fingir la noche. Esta la he dejado abierta: quiero ver las estrellas desde la cama."
+					"He dejado la ventana abierta y entra oscuridad. ¡Sola! ¡Gratis! ¡Y yo años cosiéndola!"
 				]
 			},
 			{
@@ -451,9 +459,9 @@
 					"jioni/descansa_pazia"
 				],
 				"lineas": [
-					"Cortinas. Más gruesas. Más oscuras. Tienen que ser más oscuras.",
-					"Si consigo que dentro de casa esté oscuro, a lo mejor es de noche dentro de casa. A lo mejor.",
-					"Nunca funciona. La luz se cuela por la costura."
+					"¿Entra luz por ahí? ¿Y por ahí? Entra, ¿verdad? Otra capa. Más gruesa.",
+					"@Maisha: Es muy bonita.",
+					"Da igual que sea bonita. Tiene que ser NEGRA. Siempre queda una rendija. Es una rendija muy pequeña, y la veo hasta con los ojos cerrados."
 				]
 			},
 			{
@@ -461,8 +469,9 @@
 					"jioni/descansa_pazia"
 				],
 				"lineas": [
-					"He abierto las cortinas. Para ver el farol de la plaza. Es raro, ¿verdad? Toda la vida tapando la luz y ahora quiero mirar esa.",
-					"Es que esa no quema. Esa avisa. Dice: ya va siendo hora."
+					"He descorrido las cortinas. Las siete. Pesan una barbaridad.",
+					"Es que quería ver el farol de la plaza. Es una luz pequeñita, no se mete donde no la llaman.",
+					"Y he visto la calle. Hacía años que no la veía. ¿Esa fuente siempre ha estado ahí?"
 				]
 			}
 		]
@@ -475,7 +484,7 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"La arena se ha quedado quieta. Por primera vez en años, la escoba descansa apoyada en la pared. Y yo también."
+					"Ha parado el viento. He barrido el escalón y sigue barrido. Llevo un rato mirándolo."
 				]
 			},
 			{
@@ -483,9 +492,8 @@
 					"jioni/descansa_ufagio"
 				],
 				"lineas": [
-					"Barro la arena. La arena vuelve. Barro la arena. La arena vuelve.",
-					"El viento la trae de las dunas, del oeste. Antes, de noche, el viento paraba. Ahora no para nunca.",
-					"¿Te importa apartarte? Estás encima de mi arena."
+					"Barro la arena, vuelve la arena. Barro la arena... ¿Te apartas? Gracias. ...Vuelve la arena.",
+					"Viene de las dunas. Antes el viento paraba de noche y me daba tiempo a acabar. ¿Tú has acabado algo alguna vez? ¿Qué se siente?"
 				]
 			},
 			{
@@ -493,8 +501,9 @@
 					"jioni/descansa_ufagio"
 				],
 				"lineas": [
-					"Me he apoyado en la escoba. Solo un momento. Y la arena... ha seguido viniendo, claro.",
-					"Pero me da igual. Que venga. Ya la barreré luego. Luego. Qué bien suena luego."
+					"Me he parado un momento. Mira, se me está llenando el escalón.",
+					"¿Tú ves que pase algo? Yo no. Es arena.",
+					"Ya la barreré después de la siesta. No sé lo que es una siesta. Me ha salido así."
 				]
 			}
 		]
@@ -507,7 +516,8 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"¿Sabes qué he soñado? Que el sol se iba a dormir y volvía por la mañana. Y luego me he despertado... y era verdad."
+					"¡Mira, los puntitos! ¡Están todos! La abuela me los estaba diciendo por su nombre, pero se ha dormido a la mitad.",
+					"Del pez con zapatos, nada. Me voy a la cama, a ver si viene."
 				]
 			},
 			{
@@ -515,9 +525,9 @@
 					"jioni/descansa_ndoto"
 				],
 				"lineas": [
-					"¿Tú has soñado alguna vez? Kibatari dice que soñar es como ver cosas con los ojos cerrados.",
-					"Yo cierro los ojos muy fuerte y solo veo naranja. Naranja y naranja.",
-					"Mi abuela dice que antes de que pararan el sol ella soñaba con estrellas. Yo no sé qué son las estrellas."
+					"¿Tú sueñas? Kibatari dice que es ver cosas con los ojos cerrados. Yo los cierro fuerte, fuerte, y solo veo naranja.",
+					"Mi abuela soñaba con estrellas. Dice que son como agujeritos en la noche.",
+					"¿Y por ahí no se cae nadie?"
 				]
 			},
 			{
@@ -525,9 +535,9 @@
 					"jioni/descansa_ndoto"
 				],
 				"lineas": [
-					"¡He visto algo! Con los ojos cerrados. Era oscuro, oscuro, y había puntitos que brillaban.",
-					"La abuela dice que eso eran estrellas. ¡Estrellas!",
-					"Quiero volver a verlas. ¿Me ayudas a que vuelva la noche? Pero de verdad, ¿eh? Entera."
+					"¡He visto una cosa! ¡Con los ojos cerrados! Estaba oscuro, había puntitos, y salía un pez con zapatos.",
+					"La abuela dice que los puntitos eran estrellas. El pez no sabe.",
+					"¿Puedes hacer que vuelva la noche? Pero entera, ¿eh? Con el pez."
 				]
 			}
 		]
@@ -774,8 +784,9 @@
 					"ocaso_libre"
 				],
 				"lineas": [
-					"Mira arriba. Estrellas. Hacía tanto que nadie las veía aquí que se les había olvidado que existían.",
-					"Mañana el sol volverá a salir. Por eso ha podido irse a dormir esta noche."
+					"Mira cuántas. Había empezado a contarlas, y luego he pensado que no.",
+					"@Maisha: ¿Por qué no?",
+					"Porque mañana siguen ahí."
 				]
 			},
 			{
@@ -783,16 +794,19 @@
 					"horizonte/pesas"
 				],
 				"lineas": [
-					"Baja tú primero. La pasarela te va a pedir todo lo que has aprendido en el valle: sombras, espejos, el sol que se gira.",
-					"Cuando llegues abajo, no le hagas daño. Suéltalo. Yo iré en cuanto me necesites. Te lo prometo."
+					"Baja tú primero. Sombras, espejos y un sol que se gira: todo lo del valle, junto.",
+					"Y no le hagas daño. Suéltalo. Yo voy en cuanto me llames.",
+					"@Maisha: ¿Vas a contar los escalones?",
+					"...Puede."
 				]
 			},
 			{
 				"lineas": [
-					"Sabía que llegarías. Mira el sol, Maisha. ¿Lo ves? No está enfadado. Está agotado.",
-					"Lleva siglos sin poder ponerse. Los de Jioni tenían tanto miedo a que se acabara el día que lo ataron al altar. Y de ese miedo, tan grande y tan viejo, nació Giza.",
-					"Giza no vino de fuera. Nunca vino de fuera. Es lo que pasa cuando nadie se atreve a dejar que algo termine.",
-					"Las tres pesas del reloj van en ese pedestal. Con ellas, se abre el camino hasta él."
+					"Has llegado. Yo también. Hace un rato, pero no lo iba a decir.",
+					"@Maisha: El sol no parece enfadado.",
+					"No. Está agotado. Lo ataron porque les daba pena que se acabara el día. No eran malos, Maisha. Es que era un día muy bonito.",
+					"Pero esa pena se fue quedando en las cadenas. Y creció. Y un día le salieron ojos. Giza no vino de ninguna parte. Salió de aquí.",
+					"Las tres pesas van en ese pedestal. Con ellas se abre el camino hasta él."
 				]
 			}
 		]
@@ -876,9 +890,10 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Ya está. Ya está, ya está. Shhh.",
-					"Tiene miedo de lo mismo que tenían ellos: de que, si se va, ya no haya mañana. Giza era eso. El miedo a que algo bonito se acabe.",
-					"Pon el cetro aquí, junto a su cara. Yo pongo la mano. Le decimos que puede irse a dormir. Que nosotros nos quedamos. Que mañana volverá."
+					"Eh. Mírame. Yo tampoco quería soltarme.",
+					"Cree que, si se va, no vuelve. ¿Se lo dices tú? A ti lo de volver se te da mejor.",
+					"@Maisha: Puedes dormirte. Nos quedamos aquí hasta que salgas mañana.",
+					"¿Ves? Prometido. Pon el cetro junto a su cara. Yo le doy la mano. O lo que tenga."
 				]
 			}
 		]
@@ -893,7 +908,7 @@
 					"El sol cierra los ojos. Y empieza a bajar. Despacio, muy despacio, hasta que se esconde detrás del horizonte y deja una raya de oro.",
 					"Del velo morado de Giza no queda nada: se deshace como el humo de una vela que alguien sopla con cariño.",
 					"Arriba salen las estrellas. Abajo, en Jioni, doce faroles encendidos. Y todo el mundo, por fin, se va a dormir.",
-					"Es la primera noche. Mañana el sol volverá a salir. Por eso ha podido irse ahora."
+					"Es la primera noche. A mi lado, Mauti bosteza. Y luego bostezo yo."
 				]
 			}
 		]

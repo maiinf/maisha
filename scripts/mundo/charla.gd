@@ -6,6 +6,7 @@ extends RefCounted
 ##   "si" / "no"     marcas que tienen que estar (o no estar) puestas
 ##   "tiene"         objetos que Maisha tiene que llevar, p. ej. {"seta_luminosa": 3}
 ##   "lineas"        lo que se dice. {seta_luminosa} se cambia por cuántas lleva Maisha
+##                   Una línea que empieza por «@Maisha: » la dice Maisha (vale con cualquier nombre)
 ##   "entrega"       objetos que Maisha entrega al terminar
 ##   "recibe"        objetos que Maisha recibe al terminar, p. ej. {"sopa": 1}
 ##   "marca"         una marca (o una lista de marcas) que se pone al terminar
@@ -89,14 +90,16 @@ static func hablar(desde: Node, id: String) -> void:
 		return
 	var estilo := String(conv.get("estilo", datos().get(id, {}).get("estilo", "normal")))
 	var retrato := retrato_de(id)
-	await dialogo.decir(nombre(id), _rellenar(conv["lineas"]), estilo, retrato)
+	# lo que Maisha piensa ante alguien es de Maisha: si no, la caja chiva el nombre de quien lo ha perdido
+	var quien := "Maisha" if conv.get("estilo") == "pensamiento" else nombre(id)
+	await dialogo.decir(quien, _rellenar(conv["lineas"]), estilo, retrato)
 	if conv.has("historia"):
 		for parte in conv["historia"]:
 			dialogo.mostrar_ilustracion(load("res://arte/historia/%s.png" % parte["imagen"]))
-			await dialogo.decir(nombre(id), _rellenar(parte["lineas"]), estilo, retrato)
+			await dialogo.decir(quien, _rellenar(parte["lineas"]), estilo, retrato)
 		dialogo.ocultar_ilustracion()
 	if conv.has("tras_historia"):
-		await dialogo.decir(nombre(id), _rellenar(conv["tras_historia"]), estilo, retrato)
+		await dialogo.decir(quien, _rellenar(conv["tras_historia"]), estilo, retrato)
 	var entrega: Dictionary = conv.get("entrega", {})
 	if not entrega.is_empty():
 		Sonido.efecto("entregar")
@@ -118,7 +121,7 @@ static func hablar(desde: Node, id: String) -> void:
 		await arbol.create_timer(1.6).timeout
 		if not is_instance_valid(dialogo) or not dialogo.is_inside_tree():
 			return
-		await dialogo.decir(nombre(id), _rellenar(conv["despues"]), estilo, retrato)
+		await dialogo.decir(quien, _rellenar(conv["despues"]), estilo, retrato)
 	if String(conv.get("abre", "")).begins_with("tienda"):
 		var tienda: CanvasLayer = load("res://scripts/interfaz/tienda_tawi.gd").new()
 		tienda.tendero = String(conv["abre"]).trim_prefix("tienda_") if String(conv["abre"]) != "tienda" else "tawi"

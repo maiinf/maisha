@@ -12,10 +12,11 @@
 				],
 				"marca": "bibi_raiz_libre",
 				"lineas": [
-					"[sonrisa] Lo noto en las raíces, en las hojas, hasta en el caparazón: Raíz entera respira.",
-					"Hace siglos que no veía el Gran Árbol así de verde. Y todo empezó con una chispa que cayó en el Kitovu.",
-					"Pero el mapa de Mzee Shamba sigue partido. El trozo del norte... está en Sigilia, ¿verdad?",
-					"Cuando llegue el momento, el Arco te llevará más lejos. Y aquí siempre tendrás una casa, brotecito."
+					"[sonrisa] Ven, corre. Pon la oreja en el tronco. ¿Lo oyes?",
+					"@Maisha: Hace glu, glu.",
+					"¡Está bebiendo! No bebía así desde que yo tenía el caparazón nuevo.",
+					"A Shamba le sigue faltando el trozo norte del mapa. Estará en Sigilia, que es donde acaban todos los papeles.",
+					"Cruza el Arco cuando quieras, brotecito. Te dejo la tetera puesta. Lo que no prometo es que quede té."
 				]
 			},
 			{
@@ -24,14 +25,14 @@
 				],
 				"marca": "bibi_conocida",
 				"lineas": [
-					"¡Vaya, vaya! Un espíritu de luz paseando por Cuna de Musgo...",
-					"Perdona que no me levante. A mi edad, una tortuga tiene sus ritmos.",
-					"Soy Bibi Musgo, guardiana del Gran Árbol. He dormido mucho tiempo dentro de su tronco.",
-					"Al despertar, el prado estaba gris... y mis vecinos, convertidos en piedra.",
-					"Fue Giza. Esa sombra se lo come todo: el color, la vida... hasta los recuerdos.",
-					"Pero el Gran Árbol te ha dejado llegar hasta aquí. Eso solo lo hace con quien trae vida.",
-					"En los prados hay vecinos míos convertidos en piedra, junto a esas manchas grises. Si limpias las manchas... a lo mejor despiertan. Ojalá.",
-					"Y cuando necesites calma, entra en el árbol. Dentro está el Claro de Calma."
+					"¡Pino, bájate de ahí ahora mis...! Ah. No. Tú no eres Pino. Ay, si Pino está... Perdona. Es la costumbre.",
+					"@Maisha: Soy Maisha.",
+					"Y yo, Bibi Musgo. No me levanto a saludar, que tardo un rato y para cuando acabe ya te habrás ido.",
+					"Cuido del Gran Árbol. O él de mí, según el día. Me quedé dormida dentro del tronco, y al salir estaba todo gris y mis vecinos eran de piedra.",
+					"@Maisha: Eso lo hace Giza.",
+					"Nadie lo vio llegar, ¿sabes? Un día se fue el color de las cortinas. Le echamos la culpa al sol.",
+					"Mis vecinos siguen por los prados, al lado de esas manchas grises. Si limpias una... no sé, a lo mejor despiertan. Yo probaría.",
+					"Y si te cansas, entra en el árbol. Dentro hay un claro muy tranquilo."
 				]
 			},
 			{
@@ -44,9 +45,10 @@
 				],
 				"marca": "bibi_aldea_viva",
 				"lineas": [
-					"¡Pino y Corteza han vuelto! Hacía siglos que esta aldea no sonaba así.",
-					"Ayúdales con lo que necesiten. Una aldea se levanta casa a casa.",
-					"Las otras ruinas son de Juncia y de Tawi. Giza se las llevó más lejos... Ya llegará su momento."
+					"¿Has oído qué jaleo? Pino y Corteza llevan aquí diez minutos y ya han discutido dos veces. ¡Qué alegría!",
+					"Échales una mano con las casas, anda. Corteza te dirá que no hace falta. Hace falta.",
+					"@Maisha: ¿Y esas otras ruinas?",
+					"La cocina de Juncia y el puesto de Tawi. A ellos se los llevó más lejos. Les sigo poniendo plato en la mesa, por si acaso."
 				]
 			},
 			{
@@ -59,8 +61,8 @@
 				],
 				"marca": "bibi_casas",
 				"lineas": [
-					"Una casa-seta y un taller en pie... La aldea vuelve a respirar.",
-					"Mira el árbol: hasta sus frutos brillan más que antes."
+					"Anoche vi luz en dos ventanas. Me quedé mirándolas hasta que se me enfrió el té.",
+					"Y fíjate en el árbol. ¿A que los frutos brillan más? Dime que sí, que Corteza dice que son cosas mías."
 				]
 			},
 			{
@@ -72,11 +74,12 @@
 				],
 				"marca": "bibi_meditar",
 				"lineas": [
-					"Hueles a prado vivo, ¿lo sabías? Cada mancha que limpias te deja algo dentro. Nosotros lo llamamos Esencia.",
-					"Es la vida, que te da las gracias. Pero si la guardas en un bolsillo, se queda dormida. Hay que dejarla crecer.",
-					"Entra en el Gran Árbol. En el Claro de Calma hay un brote: siéntate a su lado y medita.",
-					"Verás el Árbol de la Vida, con sus ramas de luz. Cada una es un Arte. Elige la que te pida el corazón; yo no me meto.",
-					"Y si te duele algo, meditar también cura. A mi edad, es lo único que funciona."
+					"Acércate un poco. Hueles a prado. Eso es Esencia.",
+					"@Maisha: ¿Huelo mal?",
+					"¡Qué va! Es lo que te dan los prados por limpiarlos. Pero si la llevas encima y no la usas, se echa a dormir. Como yo.",
+					"Entra en el árbol y busca el brote del Claro de Calma. Siéntate a su lado y medita. O cierra los ojos y haz como que meditas. El brote no nota la diferencia.",
+					"Verás un árbol con ramas de luz. Cada rama es un Arte. ¿Cuál elegir? Ni idea. Yo elegí fatal y aquí me tienes, tan contenta.",
+					"Ah, y de paso se te curan los golpes. Lo de mis rodillas no. Lo he intentado."
 				],
 				"aviso": "Medita junto al brote del Claro de Calma"
 			},
@@ -92,11 +95,12 @@
 					"camino_cienaga"
 				],
 				"lineas": [
-					"Escucha, brotecito. Desde que despertaste, el Gran Árbol respira mejor... y sus raíces llegan más lejos.",
-					"Acabo de sentir cómo han secado dos murallas de espinas de Giza. Hay dos caminos abiertos.",
-					"Al norte de los prados, un bosque de hojas cobrizas. Allí vivía Tawi, un pájaro mercader. Y un ciervo guardián... no sé en qué lo habrá convertido Giza.",
-					"Al este de la aldea, la Ciénaga Quieta. Antes croaban las ranas toda la noche. Juncia, nuestra cocinera, vivía en la orilla.",
-					"Ve primero adonde quieras. Las dos te necesitan."
+					"¡Chis! ¿Has oído eso? Dos crujidos. Uno por allí y otro por allá.",
+					"Son las espinas de Giza, que se han secado. El árbol ha estirado las raíces esta noche. Normal que yo haya dormido tan mal.",
+					"Así que tienes dos caminos. Al norte de los prados, el Bosque Cobrizo. Allí vendía Tawi, y allí vivía un ciervo enorme que cuidaba del bosque. Del ciervo no sé nada, y eso no me gusta.",
+					"Y al este de la aldea, la Ciénaga Quieta. Juncia iba a por bayas y cantaba tan alto que se la oía desde aquí.",
+					"@Maisha: ¿Por cuál empiezo?",
+					"Por el que quieras. Si me preguntas a mí, por la cocinera. Pero es que yo tengo hambre."
 				],
 				"aviso": "Se han abierto dos caminos: al norte de los prados y al este de la aldea"
 			},
@@ -110,8 +114,8 @@
 				"marca": "camino_cienaga",
 				"aviso": "Las espinas del este de la aldea se han secado",
 				"lineas": [
-					"El Gran Árbol ha estirado otra raíz: las espinas del camino del este se han secado.",
-					"Por ahí se va a la Ciénaga Quieta. Juncia, la cocinera de la aldea, vivía en la orilla. Si sigue allí, tráela a casa."
+					"Otro crujido esta noche. Las espinas del este, secas del todo.",
+					"Por ahí se va a la Ciénaga Quieta. Si ves una rana de piedra con un cucharón, es Juncia. Tráetela, por favor. Llevo siglos desayunando musgo."
 				]
 			},
 			{
@@ -125,11 +129,12 @@
 				"marca": "camino_campo",
 				"aviso": "Las grandes espinas del norte de la aldea han caído",
 				"lineas": [
-					"Pembe y Konokono, libres. El bosque y la ciénaga vuelven a respirar... ¿Has oído ese crujido? Venía del norte.",
-					"Las grandes espinas que cerraban el camino del norte de la aldea han caído. Por ahí se va al Campo Segado.",
-					"Antes eran los campos de trigo de todo Raíz. Ahora solo queda una máquina que los siega una y otra vez, aunque ya no crece nada.",
-					"La Cosechadora... Giza la ha despertado. Su chapa no la rompe nada, pero dicen que la caldera de atrás es su punto débil.",
-					"Si se enreda en algo, quizá deje la espalda al descubierto. Ve con cuidado, brotecito. Es lo más fuerte que Giza tiene aquí."
+					"Esta noche ha croado una rana y ha bramado un ciervo. A la vez. No he pegado ojo y estoy encantada.",
+					"Y luego, ¡pum! Por el norte. Se han caído las espinas gordas, las que cerraban el camino del Campo Segado.",
+					"@Maisha: Eso es bueno, ¿no?",
+					"Mmm. Ahí crecía el trigo de todo Raíz. Ahora hay una máquina, la Cosechadora, que pasa y pasa aunque ya no quede nada que segar. La mueve Giza.",
+					"Por delante es todo chapa y cuchillas. Pero la caldera de atrás siempre fue una birria. Antes, los de la siega freían huevos encima.",
+					"Si se engancha con algo, te dará la espalda. Y si no se engancha, corres. ¿Me lo prometes?"
 				]
 			},
 			{
@@ -141,8 +146,8 @@
 				],
 				"marca": "bibi_pembe",
 				"lineas": [
-					"¿Has liberado a Pembe? ¡El guardián del bosque!",
-					"[sonrisa] Dicen que cuando un ciervo así inclina la cabeza ante alguien, el bosque entero lo recuerda."
+					"¿Que Pembe te ha hecho una reverencia? ¿A ti? ¿Con las astas y todo?",
+					"[sonrisa] A mí, en trescientos años, me ha estornudado encima. Una vez. Y me hizo ilusión."
 				]
 			},
 			{
@@ -154,10 +159,9 @@
 				],
 				"marca": "bibi_konokono",
 				"lineas": [
-					"La ciénaga vuelve a croar. Lo oigo desde aquí, ¿lo oyes tú?",
-					"[sonrisa] Konokono era la caracola más vieja de Raíz. Lleva el agua limpia en la concha desde antes que yo naciera.",
-					"Cada sitio que limpias, Giza pierde fuerza en Raíz. Lo noto en las raíces del árbol.",
-					"Pero al norte, en el Campo Segado, sigue algo enorme... Algún día tendrás que ir. Hoy no: hoy, sopa."
+					"Calla, calla. ¿Oyes eso? ¡Ranas! Qué mal cantan. Qué gusto.",
+					"[sonrisa] Konokono ya era vieja cuando yo era un huevo. Una vez le pregunté una cosa y me contestó al año siguiente.",
+					"Queda el Campo Segado, al norte. Pero hoy no. Hoy hay sopa."
 				]
 			},
 			{
@@ -168,8 +172,8 @@
 					"rescatado_corteza"
 				],
 				"lineas": [
-					"¡Pino ha vuelto! Ese pequeño no se está quieto ni un segundo.",
-					"Aún queda alguien de piedra en los prados. Lo noto en las raíces."
+					"¡Ha vuelto Pino! Ya me ha preguntado cuatro veces cuántos años tengo.",
+					"Aún falta alguien. Busca otra mancha gris por los prados, que las piedras con cara no se ponen ahí solas."
 				]
 			},
 			{
@@ -180,8 +184,8 @@
 					"rescatado_pino"
 				],
 				"lineas": [
-					"Corteza ha vuelto. Gruñe mucho, pero se le nota contenta.",
-					"Aún queda alguien de piedra en los prados. Lo noto en las raíces."
+					"Ha vuelto Corteza. Me ha dicho «hmpf» y se ha ido a mirar los escombros. Está contentísima.",
+					"En los prados queda otra estatua. Pequeña, con cara de susto. Ese es Pino, seguro."
 				]
 			},
 			{
@@ -189,14 +193,14 @@
 					"bibi_aldea_viva"
 				],
 				"lineas": [
-					"¿El Gran Árbol? Es más viejo que mis recuerdos...",
-					"...y hay recuerdos míos que no encuentro por ninguna parte. Qué cosa más rara."
+					"¿Que cuántos años tiene el Gran Árbol? Uf. Cuando yo nací ya se quejaban de que daba demasiada sombra.",
+					"Y antes de él hubo otro, me parece. Más grande. Lo tengo en la punta de la lengua... Nada. Se me ha ido."
 				]
 			},
 			{
 				"lineas": [
-					"¿Has visto a alguien de piedra por ahí? Mira cerca de las manchas grises. Limpia una y ven a contármelo.",
-					"Y si un día se te apaga un poco la luz, entra en el árbol. El Claro de Calma siempre está tranquilo."
+					"¿Alguna novedad? Busca por los prados, al lado de las manchas grises. Limpia una y vienes a contármelo. Con detalles.",
+					"Y si te duele algo, métete en el árbol un rato. El Claro de Calma siempre está abierto."
 				]
 			}
 		]
@@ -210,11 +214,11 @@
 				],
 				"marca": "encargo_pino",
 				"lineas": [
-					"¡Hola! ¡Soy Pino! ¡Me has despertado! Bueno... me has des-piedrado.",
-					"Ser de piedra es lo más aburrido del mundo. No podía ni rascarme la nariz.",
-					"Mi casa estaba aquí. Giza la rompió entera.",
-					"Si encuentras setas luminosas por los prados, ¿me las traes? Con tres la hago crecer otra vez.",
-					"¡Y cuando esté en pie subiré al tejado a vigilar! Voy a ser explorador, ¿sabes?"
+					"¡Hola! ¡Eres tú! ¡Soy yo, Pino, el que era de piedra!",
+					"@Maisha: ¿Duele ser de piedra?",
+					"¡No! ¡PICA! Me picaba la nariz y no me la podía rascar. ¡Siglos! Es lo peor que le ha pasado a nadie nunca.",
+					"Esta era mi casa. Era una seta. Ahora es... esto. Pero si me traes tres setas luminosas de los prados, vuelve a crecer. Creo. Lo vi hacer una vez.",
+					"Y entonces me subo al tejado y vigilo, porque voy a ser explorador. Bibi dice que primero tengo que aprender a no perderme."
 				]
 			},
 			{
@@ -235,13 +239,13 @@
 					"vigia"
 				],
 				"lineas": [
-					"¡¡Tres setas luminosas!! ¡Las has encontrado!",
-					"Vale, vale... apártate un poco. ¡Que crezca, que crezca, que crezca!"
+					"¡¡Una, dos y TRES!! ¡Las has traído! ¿Te ha perseguido algo? ¿No? Qué pena.",
+					"Vale. Apártate. Más. Un poquito más. ¡¡CRECE!!"
 				],
 				"despues": [
-					"¡MI CASA! ¡Y con escalera al tejado!",
-					"Desde ahí arriba lo veo todo. Cuando vea un secreto por los prados, lo marcaré con un haz de luz para ti.",
-					"¡Pasa cuando quieras! Pero no toques mi mapa, que es secreto."
+					"¡MI CASA! ¡Ha funcionado! ¡No sabía si iba a funcionar!",
+					"¡Y tiene escalera al tejado! Cuando vea un secreto por los prados, te lo marco con un rayo de luz.",
+					"Entra cuando quieras. Mi mapa es secreto, pero lo puedes mirar. Los dragones son de verdad."
 				],
 				"aviso": "Torre del vigía: los secretos de los prados brillan desde lejos"
 			},
@@ -253,14 +257,30 @@
 					"construido_casa_seta"
 				],
 				"lineas": [
-					"¿Llevas {seta_luminosa}? ¡Tres! ¡Hacen falta tres! Bueno, perdona, es que me hace mucha ilusión.",
-					"Crecen a la sombra de los árboles y brillan un poco. ¡No tienen pérdida!"
+					"¿Cuántas llevas? ¿{seta_luminosa}? ¡Hacen falta tres! ¿Voy contigo? No puedo, Bibi no me deja.",
+					"Salen a la sombra de los árboles y brillan. Si te comes una, te brilla la lengua. Me lo han contado. No la he probado. Hoy."
+				]
+			},
+			{
+				"si": [
+					"construido_casa_seta",
+					"zona/bosque_cobrizo/4"
+				],
+				"no": [
+					"pino_ciervo"
+				],
+				"marca": "pino_ciervo",
+				"lineas": [
+					"¿Es verdad que has montado en el ciervo?",
+					"@Maisha: No. Bajó la cabeza y se fue.",
+					"Ah.",
+					"...¿Puedo decir que montaste? Es que ya se lo he contado a todo el mundo."
 				]
 			},
 			{
 				"lineas": [
-					"¡Ahora soy el vigía oficial de Cuna de Musgo!",
-					"¿Ves esos haces de luz en los prados? Son secretos. ¡Ve a por ellos!"
+					"¡Vigía Pino al habla! Sin novedad. Corteza ha estornudado.",
+					"¿Ves esas luces en los prados? ¡Son secretos! Ve tú, que yo no puedo abandonar el puesto."
 				]
 			}
 		]
@@ -274,11 +294,12 @@
 				],
 				"marca": "encargo_corteza",
 				"lineas": [
-					"Hmpf. Así que me has sacado tú de esa piedra.",
-					"...Gracias. No se lo digas a nadie, que tengo una reputación.",
-					"Soy Corteza, herrera. O lo era, hasta que Giza me tiró el taller encima.",
-					"Sin forja no hay herrera. Tráeme dos trozos de mineral de los prados y la encenderé otra vez.",
-					"¿Y ese palo que llevas? ¿Un cetro? Con la forja encendida podría hacerle maravillas."
+					"Hmpf. Así que me has sacado tú de la piedra.",
+					"@Maisha: De nada.",
+					"No te he dado las gracias todavía.",
+					"...Gracias. Ya está. No me hagas repetirlo.",
+					"Soy Corteza, la herrera. Y eso de ahí era mi taller, hasta que Giza me lo tiró encima. Tráeme dos trozos de mineral de los prados y lo levanto.",
+					"¿Y ese palo que llevas? ¿Eso es un cetro? Cuando tenga la forja encendida, hablamos."
 				]
 			},
 			{
@@ -299,13 +320,13 @@
 					"cetro_templado"
 				],
 				"lineas": [
-					"¿Eso es mineral? ¿Dos trozos? Hmpf... no está mal.",
-					"Atrás, que esto va a hacer ruido."
+					"A ver. Uno. Dos. Hmpf. Los he visto peores.",
+					"Atrás. Si salta una chispa, yo no he sido."
 				],
 				"despues": [
-					"La forja vuelve a rugir. Hacía siglos que no oía este sonido.",
-					"Trae ese cetro... Así. Templado al fuego de Raíz: ahora tu golpe llega más lejos.",
-					"Estaré en el taller. No me hagas esperar, que me aburro."
+					"...Oye cómo suena. No, no hables. Escúchala.",
+					"Ejem. Trae ese palo. Fuego por aquí, un golpe por allá... Toma. Ahora llegas más lejos cuando pegas.",
+					"¿Qué miras? Se me ha metido hollín en el ojo. Venga, largo."
 				],
 				"aviso": "¡Cetro templado! El golpe llega más lejos"
 			},
@@ -317,8 +338,8 @@
 					"construido_taller"
 				],
 				"lineas": [
-					"Hmpf. {mineral} de dos. Las matemáticas no fallan: falta mineral.",
-					"Asoma en algunas rocas de los prados. El cetro no puede con ellas... prueba con una semilla."
+					"Me has traído {mineral}. Te pedí dos. Hmpf.",
+					"Asoma en algunas rocas de los prados. A golpes no sale. Con una de esas semillas que explotan, sí."
 				]
 			},
 			{
@@ -330,13 +351,13 @@
 				],
 				"marca": "corteza_busca_llave",
 				"lineas": [
-					"¿Nungu? ¿El erizo de las gafas?",
-					"Ese pesado me tuvo tres semanas con la cerradura de su armario. «Que no la abra ni el viento, Corteza.» Hmpf. Me quedó preciosa.",
-					"¿La llave de repuesto? Claro que me la dejó. La guardé en un sitio seguro.",
-					"...Tan seguro que no me acuerdo de cuál. Búscala por el taller. Y no toques la forja."
+					"¿Nungu? ¿El erizo de las gafas? No me hables de Nungu.",
+					"Tres semanas me tuvo con la cerradura de su armario. «Que no la abra ni el viento, Corteza.» El viento, dice. ¿Cuándo ha abierto el viento un armario?",
+					"@Maisha: ¿Y la llave?",
+					"Me dejó la de repuesto. La guardé en un sitio segurísimo. Tan seguro que... hmpf."
 				],
 				"despues": [
-					"Puede que en el banco. O con las herramientas. O... yo qué sé. ¡Busca!"
+					"Mira en el banco. O con las herramientas. Yo qué sé. Y no me toques la forja."
 				]
 			},
 			{
@@ -347,7 +368,7 @@
 					"llave_nungu"
 				],
 				"lineas": [
-					"¿La has encontrado? ¿No? Pues sigue, que yo tengo trabajo."
+					"¿Nada? Pues sigue mirando. Que conste que no la he perdido. La he guardado muy bien."
 				]
 			},
 			{
@@ -359,15 +380,31 @@
 				],
 				"marca": "corteza_llave_hablado",
 				"lineas": [
-					"¡Esa es! Negra de hollín... Ya decía yo que el barril del carbón era un buen escondite.",
-					"Si encuentras a Nungu, dile que me debe tres semanas de trabajo.",
-					"...Y ten cuidado. Aquel erizo hablaba de cosas que crecían bajo tierra. No me gustó nada cómo lo decía."
+					"¡El barril del carbón! ¡Lo sabía! No me mires así, claro que lo sabía.",
+					"Si das con Nungu, dile que me debe tres semanas. Y que...",
+					"@Maisha: ¿Y que qué?",
+					"Que vuelva de una vez. Andaba diciendo no sé qué de cosas que crecen bajo tierra, y tenía mala cara. Pero lo de las tres semanas díselo primero."
+				]
+			},
+			{
+				"si": [
+					"nungu_casa_hablado"
+				],
+				"no": [
+					"corteza_nungu"
+				],
+				"marca": "corteza_nungu",
+				"lineas": [
+					"¿Que Nungu está en su casa? Ah. Pues vale. Me da igual.",
+					"...¿Come? ¿Está muy flaco?",
+					"@Maisha: Dice que te pagará las tres semanas. Algún día.",
+					"Hmpf. Dile que los jueves hay sopa. Yo no lo invito, ¿eh? Yo solo digo que los jueves hay sopa."
 				]
 			},
 			{
 				"lineas": [
-					"Pasa, pasa. Mi forja vuelve a rugir.",
-					"Si encuentras materiales raros, tráemelos: a ese cetro aún le caben muchas formas."
+					"Hmpf. Pasa, que se escapa el calor.",
+					"Y si encuentras algún material raro, tráelo. No es que me haga ilusión. Es trabajo."
 				]
 			}
 		]
@@ -377,8 +414,8 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Una estatua de piedra con forma de seta pequeña. Tiene cara de susto.",
-					"La zona corrupta de al lado la mantiene así..."
+					"Una seta pequeña, de piedra, con cara de susto. ...¿Una seta con cara?",
+					"Las grietas grises vienen de la mancha de al lado. Si la limpio, a lo mejor..."
 				]
 			}
 		]
@@ -388,8 +425,8 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Una estatua de piedra con forma de escarabajo. Sujeta un martillo con fuerza.",
-					"La zona corrupta de al lado la mantiene así..."
+					"Un escarabajo de piedra que agarra un martillo con fuerza. Qué ceño más fruncido.",
+					"La mancha de al lado le llega hasta los pies. Ahí empieza todo."
 				]
 			}
 		]
@@ -399,9 +436,9 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"¡Puaj! ¡Por fin! ¡Me picaba la nariz desde hace siglos!",
-					"¿Me has salvado tú? ¡Gracias, gracias, gracias!",
-					"¡Me voy corriendo a Cuna de Musgo! ¡Te espero allí, al otro lado del puente!"
+					"¡AAA... AAA... ACHÍS! ¡Por fin! ¡Llevaba siglos con ese estornudo dentro!",
+					"¿Has sido tú? ¡Gracias, gracias, gracias! ¿Cómo lo has hecho? ¡No, no me lo cuentes, que no llego a merendar!",
+					"¡Estoy en Cuna de Musgo! ¡Al otro lado del puente! ¡Es facilísimo, yo solo me pierdo a veces!"
 				]
 			}
 		]
@@ -411,8 +448,8 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"...Hmpf. Pensaba que me quedaba de piedra para siempre.",
-					"Te debo una. Nos vemos en Cuna de Musgo: tengo un taller que levantar."
+					"...Hmpf. ¿Cuánto rato llevo con el brazo así?",
+					"Me voy a Cuna de Musgo, a ver qué queda de mi taller. Pásate. O no te pases. Pero pásate."
 				]
 			}
 		]
@@ -717,7 +754,7 @@
 			{
 				"lineas": [
 					"Una estatua de piedra con forma de pájaro, con un saco a la espalda. Tiene el pico abierto, como si estuviera regateando.",
-					"La zona corrupta de al lado la mantiene así..."
+					"La mancha gris está a dos pasos. No le dio tiempo ni a cerrar el saco."
 				]
 			}
 		]
@@ -727,9 +764,10 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"¡...y por eso te digo que es un precio justo! ¿Eh? ¿Dónde estoy?",
-					"¡Me he pasado siglos con el pico abierto! ¡Qué vergüenza para un mercader!",
-					"Gracias, gracias. Soy Tawi, para servirte. ¡Me vuelvo volando a Cuna de Musgo! Búscame en mi puesto."
+					"¡...y por eso te digo que es un precio justo! ¿Eh? ¿Y el cliente? ¡Lo tenía casi convencido!",
+					"@Maisha: Te habías vuelto de piedra.",
+					"¿De piedra? ¿Con el pico abierto? ¿Y me ha visto alguien?",
+					"Bah. Soy Tawi. Me vuelvo volando a Cuna de Musgo, que tendré el puesto lleno de polvo. Búscame allí y te hago un precio."
 				]
 			}
 		]
@@ -743,11 +781,11 @@
 				],
 				"marca": "encargo_tawi",
 				"lineas": [
-					"¡Mi puesto! ¡Mi precioso puesto! El toldo hecho jirones, el mostrador partido...",
-					"Un mercader sin puesto es como un pájaro sin alas. Bueno, yo tengo alas. Pero ya me entiendes.",
-					"En el Bosque Cobrizo hay troncos caídos, blanditos por dentro. Una de esas semillas tuyas que explotan... ¡y madera a montones!",
-					"Si me traes tres trozos de madera, lo arreglo en un periquete. Y te daré algo que vale su peso en semillas.",
-					"No, no es una estafa. ¡Palabra de Tawi!"
+					"¡Mi puesto! ¿Quién ha hecho esto? ¡El toldo era de importación!",
+					"@Maisha: Ha sido Giza.",
+					"Pues que sepa que le voy a mandar la factura.",
+					"A ver, hablemos de negocios. En el Bosque Cobrizo hay troncos caídos, blandos por dentro. Les pones una de esas semillas tuyas, ¡pum!, y sale madera.",
+					"Tú me traes tres trozos y yo te doy una cosa que no tiene precio. Todo tiene precio, pero esta te la regalo."
 				]
 			},
 			{
@@ -769,14 +807,14 @@
 				],
 				"aviso": "¡Mapa de Raíz! Míralo en la mochila ({Tab})",
 				"lineas": [
-					"¡Madera del bosque! ¡Y huele a hojas de cobre!",
-					"Atrás, atrás, que esto se monta solo... ¡Martillo, clavo, toldo!"
+					"Una, dos y tres. No es que no me fíe. Es que contar me relaja.",
+					"Sujeta esto. Y esto. No, al revés. ¡Martillo! ¡Clavo! ¡Ay! ¡Toldo!"
 				],
 				"despues": [
-					"¡Tachán! El puesto más bonito de todo Raíz. Bueno, el único.",
-					"Toma, lo prometido: un mapa de Raíz. Lo dibujé yo mismo, volando por encima de cada rincón.",
-					"Ahí verás los prados, el bosque, la ciénaga del este, el campo del norte... y dónde estás tú.",
-					"Cuando vuelva a tener mercancía, abriré la tienda. ¡Semillas, objetos, rarezas de otros mundos!"
+					"¡Mira qué puesto! El mejor de todo Raíz. También es el único, pero eso no hace falta ir contándolo.",
+					"Y lo prometido: un mapa de Raíz. Lo dibujé volando, por eso las líneas tiritan un poco.",
+					"Ahí están los prados, el bosque, la ciénaga del este, el campo del norte... y ese puntito eres tú.",
+					"En cuanto me llegue género, abro la tienda. Díselo a tus amigos. ¿Tienes amigos con dinero?"
 				]
 			},
 			{
@@ -787,15 +825,16 @@
 					"construido_puesto"
 				],
 				"lineas": [
-					"¿{madera} de tres? ¡Casi, casi! Los troncos blanditos están en el Bosque Cobrizo, no tienen pérdida.",
-					"Ah, y no les pegues con el palo ese, que rebota. ¡Semilla y a correr!"
+					"¿{madera}? Dijimos tres. Se regatea antes, no después.",
+					"Los troncos blandos están en el Bosque Cobrizo. Con el palo ese no, que rebota. ¡Semilla y a correr!"
 				]
 			},
 			{
 				"lineas": [
-					"¿Sabes lo que dicen en la Ciénaga Quieta? Que Juncia, la rana cocinera, sigue allí... de piedra.",
-					"Y en el Campo Segado hay una máquina oxidada que no deja crecer nada. Yo no me acerco ni por todo el mineral del mundo.",
-					"Por cierto: ¡la tienda está abierta! Cristales del Nexo a cambio de rarezas. Pásate cuando quieras."
+					"Acércate, que esto te lo cuento gratis. En el Campo Segado había una máquina que segaba día y noche.",
+					"@Maisha: ¿Y qué segaba?",
+					"¡Nada! ¡No quedaba nada! ¿Quién paga eso?",
+					"Por cierto, la tienda está abierta. Cristales del Nexo a cambio de rarezas. Mira sin compromiso. Con un poquito de compromiso."
 				],
 				"si": [
 					"construido_puesto"
@@ -812,7 +851,7 @@
 				],
 				"abre": "tienda",
 				"lineas": [
-					"¡Bienvenida sea tu luz a mi humilde puesto! A ver, a ver..."
+					"¡Pasa, pasa! Hoy está todo tirado de precio. Igual que ayer."
 				]
 			},
 			{
@@ -871,8 +910,8 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Una estatua de piedra con forma de rana, con un cucharón en la mano y la boca abierta, como si cantara.",
-					"La zona corrupta de al lado la mantiene así..."
+					"Una estatua de piedra con forma de rana, con un cucharón en la mano y la boca muy abierta. ¿Estaba cantando?",
+					"El gris de la mancha le sube por las patas."
 				]
 			}
 		]
@@ -882,9 +921,10 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"...¡y una pizca de sal, y otra de cariño! ¿Eh? ¿Dónde está mi olla?",
-					"¡Ay, qué frío! Me he quedado de piedra a mitad de canción. ¡Literalmente!",
-					"Gracias, gracias. Soy Juncia, cocinera de Cuna de Musgo. ¡Me vuelvo a casa saltando! Búscame junto a mi cocina."
+					"...¡y una pizca de saaal, y se remueve despaaa...! ¿Eh? ¿Y mi olla?",
+					"Uy, qué frío. ¿Me he quedado de piedra a mitad de canción? ¿Por dónde iba?",
+					"@Maisha: Por la sal.",
+					"¡La mejor parte! Soy Juncia. Me vuelvo a Cuna de Musgo saltando, que así entro en calor. ¡Ven a cenar! Cuando tenga cocina."
 				]
 			}
 		]
@@ -898,11 +938,11 @@
 				],
 				"marca": "encargo_juncia",
 				"lineas": [
-					"¡Mi cocina! El tejado de juncos hundido, la olla volcada... ¡y ni una baya en la despensa!",
-					"Sin cocina, esta aldea come hierba cruda. ¡Hierba cruda! Qué horror.",
-					"En la Ciénaga Quieta crecen bayas moradas en las matas, y juncos dorados en la orilla.",
-					"Tráeme cuatro bayas y tres juncos. Con eso arreglo el tejado y pongo la olla al fuego.",
-					"Y te enseñaré mi receta secreta. Bueno, no es secreta. Pero es mía."
+					"¿Tú has visto esto? La olla boca abajo, el tejado en el suelo... ¿Y qué ha comido esta gente todo este tiempo?",
+					"@Maisha: Bibi, musgo.",
+					"¡MUSGO! Ay, que me da algo.",
+					"Necesito cuatro bayas moradas y tres juncos dorados. Las bayas, de las matas de la Ciénaga Quieta. Los juncos, de la orilla. Con eso techo la cocina y enciendo el fuego.",
+					"Y te enseño mi receta secreta. La sabe todo el mundo, pero no le sale a nadie."
 				]
 			},
 			{
@@ -929,13 +969,13 @@
 				},
 				"aviso": "¡Sopa de Juncia! Tómala con {F} cuando te falte vida",
 				"lineas": [
-					"¡Bayas moradas! ¡Juncos dorados! ¡Huelen a ciénaga viva!",
-					"Un junco aquí, otro allá... ¡y arriba ese tejado!"
+					"Trae, trae. Esta baya está en su punto. Esta también. Esta no, esta me la como yo.",
+					"Un junco por aquí, otro por allá... ¡Aguanta el tejado! ¡Con la cabeza no!"
 				],
 				"despues": [
-					"¡Mi cocina, como nueva! Y la olla ya está cantando.",
-					"Toma, dos cuencos de sopa de estreno. Cuando te falte vida, te tomas una y listo. Hasta en plena pelea.",
-					"Cuando quieras más, tráeme dos bayas y un junco y te cocino otra. Las matas vuelven a dar fruto al cabo de un rato."
+					"¡Ya huele a casa! Prueba. ¡Sopla primero!",
+					"Te pongo dos cuencos para el camino. Si te hacen daño, te tomas uno. Aunque estés en mitad de una pelea. Que esperen.",
+					"Si quieres más, tráeme dos bayas y un junco. Las matas vuelven a dar fruto en un rato, pero no me las dejes peladas."
 				]
 			},
 			{
@@ -946,8 +986,8 @@
 					"construido_cocina"
 				],
 				"lineas": [
-					"Llevas {bayas} de las cuatro bayas y {junco} de los tres juncos.",
-					"Las bayas crecen en matas moradas; los juncos, en la orilla. ¡Todo en la Ciénaga Quieta!"
+					"¿Cómo vas? {bayas} de cuatro bayas y {junco} de tres juncos. Con eso no me da ni para un caldo.",
+					"Las bayas, en las matas moradas. Los juncos, en la orilla. Todo en la Ciénaga Quieta. ¡Y no te las comas por el camino!"
 				]
 			},
 			{
@@ -967,8 +1007,8 @@
 				},
 				"aviso": "+1 Sopa de Juncia (tómala con {F})",
 				"lineas": [
-					"¡A la olla! Dos bayas, un junco, y una canción para que no se pegue...",
-					"¡Lista! Calentita. No te quemes la lengua."
+					"Dos bayas, un junco... y ahora hay que cantarle, que si no, se pega.",
+					"Ya está. ¡Cuidado, que quema! ...Te has quemado, ¿a que sí?"
 				]
 			},
 			{
@@ -977,8 +1017,8 @@
 					"zona/cienaga_quieta/4"
 				],
 				"lineas": [
-					"¡La ciénaga vuelve a croar! Mis primas me han mandado recuerdos por el arroyo.",
-					"Cuando quieras sopa, ya sabes: dos bayas y un junco. Y si no tienes, te la cuento. Pero no alimenta."
+					"¡Mis primas han vuelto a cantar! Anoche montaron una... Desafinan muchísimo. Estoy muy orgullosa.",
+					"Para sopa, dos bayas y un junco. Si no traes nada, te la cuento, pero no alimenta."
 				]
 			},
 			{
@@ -986,9 +1026,9 @@
 					"construido_cocina"
 				],
 				"lineas": [
-					"Dos bayas y un junco, y te hago una sopa. Las matas de la ciénaga vuelven a dar fruto al cabo de un rato.",
-					"Dicen que en lo más hondo de la ciénaga hay una caracola enorme, oxidada... Konokono. Antes era amiga de todas.",
-					"Si se traga algo que no debe, se marea. ¡Como yo con las setas picantes!"
+					"Dos bayas y un junco, y tienes sopa. Las matas dan fruto otra vez al cabo de un rato.",
+					"Oye, si vas por lo hondo de la ciénaga, ten ojo con Konokono. Es una caracola así de grande. Antes era un encanto; ahora está oxidada y no conoce a nadie.",
+					"Eso sí, se lo traga todo sin mirar. Una vez se tragó mi cazo y estuvo mareada hasta la noche."
 				]
 			}
 		]
@@ -1110,12 +1150,12 @@
 					"encargo_msafiri"
 				],
 				"lineas": [
-					"¡Oh! Una lucecita que camina. ¡Qué suerte! Me llamo Msafiri, y soy... bueno, viajero. Y cronista.",
-					"Voy de mundo en mundo apuntando historias en mi diario. Las de la gente, las de los árboles, las de las piedras.",
-					"Pero esta mañana sopló un viento de los que despeinan las escamas, y se me volaron tres páginas.",
-					"Una cruzó el puente y subió a las ruinas del norte. Otra bajó a la orilla, por debajo del puente.",
-					"Y la tercera... se metió en esa cosa gris de Giza, junto al camino. Yo ahí no entro, que me enrosco de miedo.",
-					"¿Me las traerías? A cambio te contaré por qué he venido hasta aquí. Es un secreto muy bueno."
+					"Un momento, no te muevas. «Esta mañana... he visto... una luz con patas.» Ya está. Hola.",
+					"@Maisha: ¿Me estás apuntando?",
+					"Lo apunto todo. Soy Msafiri. Viajo y escribo lo que me cuentan. Pero hoy ha soplado viento y se me han volado tres páginas.",
+					"Una cruzó el puente, hacia las ruinas del norte. Otra cayó en la orilla, debajo del puente. Y la tercera se metió en esa mancha gris del camino.",
+					"Fui a cogerla, no te creas. Di dos pasos y me hice una bola. Me pasa cuando me asusto. Tardé una hora en desenroscarme.",
+					"Si me las traes, te cuento a qué he venido. No se lo he dicho a nadie. Tampoco me lo ha preguntado nadie."
 				]
 			},
 			{
@@ -1136,14 +1176,14 @@
 					"cuaderno_ecos"
 				],
 				"lineas": [
-					"¡Mis páginas! ¡Las tres! Y casi sin arrugas. Gracias, lucecita.",
-					"Te lo prometí, así que escucha: he venido porque dicen que en Raíz las piedras hablan.",
-					"Piedras antiguas, con una espiral tallada. Guardan voces de antes de Giza. Ecos."
+					"A ver... esta es la del barquero, esta la de la sopa... ¡y esta es la importante! Casi ni se han mojado.",
+					"Vale. He venido porque en Raíz hay piedras que hablan.",
+					"@Maisha: ¿Las piedras?",
+					"¡Esa misma cara puse yo! Son antiguas, con una espiral tallada. Guardan voces de antes de Giza."
 				],
 				"despues": [
-					"Hay uno en el islote, bajo el puente. Yo lo oí anoche: hablaba del Primer Árbol.",
-					"Creo que hay más por todos los caminos de Raíz. Y que juntos cuentan algo que alguien quiso que se olvidara.",
-					"Toma, te regalo este cuaderno. Apunta en él cada eco que escuches. Yo seguiré buscando por mi cuenta."
+					"Hay una en el islote, bajo el puente. Anoche la oí. Dijo algo de un Primer Árbol y se me quitó el sueño de golpe.",
+					"Tiene que haber más por los caminos. Toma este cuaderno y apúntame lo que oigas. Con tus palabras. No hace falta que quede bonito."
 				],
 				"aviso": "Cuaderno de ecos: apunta cada eco perdido que escuches"
 			},
@@ -1155,8 +1195,8 @@
 					"msafiri_diario"
 				],
 				"lineas": [
-					"Llevas {pagina} de las tres páginas.",
-					"Una en las ruinas del norte, otra en la orilla bajo el puente y otra dentro de la mancha de Giza. ¡Ánimo!"
+					"Llevas {pagina}. Eran tres. ¿O cuatro? No, tres. Lo tengo apuntado... en una de las que faltan.",
+					"En las ruinas del norte, en la orilla de debajo del puente y dentro de la mancha. Yo te animo desde aquí."
 				]
 			},
 			{
@@ -1164,15 +1204,16 @@
 					"eco/sendero_del_puente"
 				],
 				"lineas": [
-					"¿Lo has oído? ¿El eco del islote? «Para que nadie quedara solo en una orilla»...",
-					"El Primer Árbol dio la piedra de este puente. Nadie en Raíz recuerda ese árbol. Ni Bibi, me apuesto las escamas.",
-					"Busca más ecos por los caminos. Yo voy a seguir el río, a ver adónde lleva."
+					"¿Lo has oído? ¿Qué decía? Despacio, que apunto.",
+					"@Maisha: Que hicieron el puente para que nadie se quedara solo en una orilla.",
+					"«...solo en una orilla». Espera. Se me ha metido algo en el ojo.",
+					"Le pregunté a Bibi por ese Primer Árbol y se quedó callada. ¡Bibi! Sigue buscando piedras, por favor. Yo voy a seguir el río, a ver qué me cuentan por ahí."
 				]
 			},
 			{
 				"lineas": [
-					"El eco duerme en el islote, bajo el puente. Yo bajaría por la orilla del oeste y cruzaría por las piedras del vado. Despacio, que resbalan.",
-					"Y cuando llegues, no hables. Las piedras viejas hablan bajito, como yo cuando escribo de noche."
+					"El islote está justo debajo del puente. Baja por la orilla del oeste y cruza por las piedras. Resbalan. Lo sé porque me he caído. Dos veces.",
+					"Y luego me lo cuentas todo, ¿eh? ¡Todo!"
 				]
 			}
 		]
@@ -1239,12 +1280,14 @@
 					"encargo_korongo"
 				],
 				"lineas": [
-					"¡Chis! Sin moverte, sin moverte... que se me espantan los peces. Ah. No eres un pez. Eres una lucecita.",
-					"Soy Korongo. Pesco en estas aguas desde que las pasarelas eran nuevas. Que ya ni me acuerdo.",
-					"Desde que llegó lo gris, salen ranas de piedra del agua. Saltan sobre las tablas como si fueran suyas.",
-					"Y se han llevado mis tres nasas. Una está al norte de mi islote, otra en el islote del sur...",
-					"...y la otra en el islote grande, donde manda la mancha de Giza. Ahí yo no meto ni una pluma.",
-					"Si me las traes, te arreglo la pasarela del sureste. Lleva a un islote donde, de noche, el agua canta."
+					"Chsss.",
+					"...",
+					"¿Ves? Ya se ha ido. Un pez así de gordo.",
+					"@Maisha: Perdón.",
+					"Da igual. Más ruido hacen las ranas. Desde que llegó lo gris, salen ranas de piedra del agua. Se me han llevado las tres nasas.",
+					"Una está al norte de mi islote. Otra, en el islote del sur. La otra, en el islote grande, con la mancha. A ese que vaya otro.",
+					"@Maisha: Voy yo.",
+					"Mmm. Pues si me las traes, te arreglo la pasarela del sureste. Allí, de noche, canta el agua. A mí me espanta la pesca, pero a ti igual te gusta. Soy Korongo."
 				]
 			},
 			{
@@ -1268,12 +1311,12 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"¡Mis nasas! Las tres, y ni un agujero nuevo. Tienes más vista que una garza, lucecita.",
-					"Toma, dos cuencos de sopa de pescado. Y ahora, lo prometido: ¡a por la pasarela!"
+					"Una. Dos. Tres. Y esta, con pez dentro. Ese es tuyo.",
+					"Ten. Dos cuencos de sopa. Y ahora me toca hacer ruido a mí. Qué rabia me da."
 				],
 				"despues": [
-					"¡Listo! Tablas nuevas hasta el islote del sureste.",
-					"Ve a ver qué canta allí. Yo me quedo aquí, que los peces no se pescan solos."
+					"Ya. Se puede pasar hasta el islote del sureste.",
+					"Luego me cuentas qué canta. Bajito."
 				],
 				"aviso": "Korongo ha arreglado la pasarela del sureste"
 			},
@@ -1285,8 +1328,8 @@
 					"korongo_nasas"
 				],
 				"lineas": [
-					"Llevas {nasa} de mis tres nasas.",
-					"Al norte de mi islote, en el islote del sur y en el islote grande de la mancha. ¡Cuidado con las ranas!"
+					"{nasa} de tres. Bien.",
+					"Al norte, en el islote del sur y en el islote grande. Si una rana se agacha, es que va a saltar. Quítate de su sombra."
 				]
 			},
 			{
@@ -1294,15 +1337,17 @@
 					"eco/las_pasarelas"
 				],
 				"lineas": [
-					"¿Has oído al agua? Mi abuela decía que bajo Las Pasarelas duerme algo tranquilo, muy tranquilo.",
-					"Lo llamaba «el Silencio». Decía que cuidaba de que nada creciera demasiado deprisa.",
-					"Ahora el agua está quieta de otra manera. Fea. No sé explicarlo."
+					"¿Qué decía el agua?",
+					"@Maisha: Hablaba de Kimya. El Silencio.",
+					"Mmm. Pues eso explica lo del lago. Allí tiras una piedra y no suena.",
+					"Aquí también se ha callado todo, pero no es lo mismo. Antes era un silencio a gusto. Este da dolor de barriga."
 				]
 			},
 			{
 				"lineas": [
-					"¿El islote del sureste? Al final de la pasarela nueva, la que me arreglaste. De noche canta; de día, susurra. Como yo, que de día pesco callado.",
-					"Y si una rana de piedra se agacha... mira dónde cae su sombra y quítate de ahí. Hazme caso, que yo tengo las patas muy finas."
+					"¿El islote del sureste? Por la pasarela nueva, hasta el final. Mejor de noche.",
+					"...",
+					"¿Sigues ahí? Ah. Quieres conversación. Hoy he pescado dos."
 				]
 			}
 		]
@@ -1323,7 +1368,7 @@
 							"«Mira abajo, lucecita. Esas luces son las raíces del Primer Árbol. Llegan hasta aquí a beber.»",
 							"«¿Y esa sombra plateada que se mueve entre ellas?»",
 							"«Es Kimya. El Silencio. Cuida de que nada crezca demasiado deprisa, ni se pudra demasiado pronto.»",
-							"«¿Kimya es buena?»  «Kimya es necesaria. Como la noche. Como el invierno.»"
+							"«¿Y da miedo?»  «Un poco. Como la noche. Pero sin noche no hay quien duerma.»"
 						]
 					}
 				],
@@ -1369,12 +1414,12 @@
 					"encargo_fuko"
 				],
 				"lineas": [
-					"¿Quién anda ahí? Huele a... hojas nuevas. Y a luz. ¡Qué olor más raro para un camino tan triste!",
-					"Perdona que no te mire: soy Fuko, y no veo más allá de mis gafas. Pero oigo crecer las raíces, ¿sabes?",
-					"Bajo este camino hay galerías por todas partes. Yo cuelgo campanillas de cobre en los cruces: tilín, a la izquierda; tilín-tilín, a casa.",
-					"Pero han salido topos de piedra, de esos con grietas moradas, y se han llevado mis tres campanillas. ¡Les gusta todo lo que brilla!",
-					"Una sonaba junto al arroyo, al oeste. Otra entre los árboles del sur. Y la tercera... dentro de esa mancha fea de Giza.",
-					"Tráemelas y despejo la boca de la galería vieja, la de la peña. Hace años que nadie entra. Dicen que dentro las piedras cantan."
+					"¿Sungura? ¿Eres tú? No. Sungura no aguanta callada tanto rato.",
+					"@Maisha: Soy Maisha.",
+					"¡Gente nueva! Hueles a hoja recién salida. Yo soy Fuko. Estoy mirando hacia otro lado, ¿verdad? Sin las gafas no veo, y con ellas tampoco.",
+					"Para no perderme cuelgo campanillas en las galerías: una suena a la izquierda, otra a la derecha y otra a casa. Y unos topos de piedra me las han quitado. Llevo tres noches durmiendo en el pasillo.",
+					"He oído una junto al arroyo, al oeste. Otra, entre los árboles del sur. Y la otra suena dentro de una mancha que huele fatal.",
+					"Tráemelas y te abro la galería vieja, la de la peña. Dentro hay una piedra que canta. Los demás dicen que me lo invento."
 				]
 			},
 			{
@@ -1398,12 +1443,12 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"Tilín... tilín... ¡Son ellas! ¡Las tres! Las reconocería con los ojos cerrados. Bueno, siempre los tengo medio cerrados.",
-					"Toma, dos cuencos de sopa de raíces: calientan hasta las uñas. Y ahora, ¡a la galería!"
+					"Espera, no me digas nada. Tilín... tilín... ¡y tilín! ¡Las tres! ¡Hoy duermo en mi cama!",
+					"Toma, dos cuencos de sopa. Creo que es sopa. Huele a sopa. Y ahora, a cavar."
 				],
 				"despues": [
-					"¡Listo! La boca de la galería vuelve a estar abierta. Entra tú: yo me quedo colgando campanillas.",
-					"Si de verdad hay una piedra que canta, vuelve a contármelo. Me encantan las canciones de piedra."
+					"¡Abierta! Yo no entro, que todavía no he colgado las campanillas y acabaría en la ciénaga.",
+					"Si oyes cantar a la piedra, vuelve y dímelo delante de Sungura. Que se entere."
 				],
 				"aviso": "Fuko ha despejado la boca de la vieja galería"
 			},
@@ -1415,8 +1460,8 @@
 					"fuko_campanillas"
 				],
 				"lineas": [
-					"Llevas {campanilla} de mis tres campanillas.",
-					"Junto al arroyo al oeste, entre los árboles del sur y en la mancha de Giza. ¡Ojo con los topos de piedra! Antes de salir, el suelo tiembla."
+					"Te oigo tintinear. Llevas {campanilla} de tres.",
+					"Junto al arroyo del oeste, entre los árboles del sur y en la mancha. Si el suelo tiembla, apártate: es un topo que sube."
 				]
 			},
 			{
@@ -1424,14 +1469,16 @@
 					"eco/camino_cobrizo"
 				],
 				"lineas": [
-					"¿Has oído la piedra de la galería? ¿Dos voces? Una clara... y otra que suena como hojas cayendo.",
-					"Mi abuela decía que cada otoño pasa alguien recogiendo las hojas viejas, para que la tierra las guarde. Yo creía que era un cuento."
+					"¿La has oído? ¡LA HAS OÍDO! ¿Y qué decía?",
+					"@Maisha: Hablaba alguien que se llama Mauti. Recogía las hojas para que la tierra las guardara.",
+					"Ah... Entonces era eso. Yo de pequeño oía pasos por encima, todos los otoños. Un paso, un crujido. Un paso, un crujido.",
+					"Hace mucho que no pasa nadie. Las hojas se quedan donde caen, y a mí se me atasca la puerta."
 				]
 			},
 			{
 				"lineas": [
-					"La galería está tras la peña del noreste. Por donde estaba el derrumbe, ¿te acuerdas? Ahora suena hueco, se oye desde aquí.",
-					"Las piedras que cantan, cantan bajito. Yo las oigo porque no veo; tú acércate mucho."
+					"La galería está detrás de la peña del noreste, donde el derrumbe. Ahora suena hueca, hasta tú lo vas a notar.",
+					"Pega la oreja a la piedra, que canta bajito. Y saluda antes, por educación."
 				]
 			}
 		]
@@ -1498,12 +1545,12 @@
 					"encargo_sungura"
 				],
 				"lineas": [
-					"¡Ay, ay, ay! ¿Una lucecita? ¿Aquí? ¡Qué alegría! Perdona, hablo deprisa, es que las liebres no sabemos hablar despacio.",
-					"Soy Sungura. Guardo semillas: las de antes, las que sembraban los labradores cuando la senda estaba llena de huertas.",
-					"Si se pierde una semilla, se pierde para siempre un sabor, un color, una manera de crecer. Por eso las guardo en mi hórreo.",
-					"Pero esos cuervos de hierro de Giza me han robado tres mazorcas de maíz antiguo. ¡Les encanta todo lo que brilla, y el maíz dorado brilla!",
-					"Una cayó en el bancal del oeste. Otra junto a la acequia, al sureste. Y la otra... en esa mancha morada del este. Allí no me acerco ni de un salto.",
-					"Si me las traes, cierro la compuerta y vacío el foso del huerto viejo. Hace años que nadie entra. Dicen que allí la tierra recuerda."
+					"¡Alguien! ¡Por fin! Hola, soy Sungura, guardo semillas, vivo aquí, ese es mi hórreo, luego te lo enseño, es que tengo un problema, ¿tienes un momento?",
+					"@Maisha: Sí.",
+					"¡Qué bien! Pues mira, yo tenía tres mazorcas de maíz antiguo, del que ya no queda, y vinieron unos cuervos de hierro y zas, zas y zas.",
+					"Una se les cayó en el bancal del oeste, otra junto a la acequia, al sureste, y la otra en esa mancha morada del este. Fui a por esa, vi la mancha y volví. Muy deprisa. Volver se me da muy bien.",
+					"Es que si se pierden, nadie vuelve a probar ese maíz. ¡Nadie! ¡Y sabe a nuez! No lo puedo ni pensar.",
+					"Tráemelas y te vacío el foso del huerto viejo, que en medio hay una piedra rarísima y desde aquí no llego. Y mira que salto."
 				]
 			},
 			{
@@ -1527,12 +1574,12 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"¡Mis mazorcas! ¡Las tres, con todos sus granos! Esta roja de aquí es la más rara de todas. Gracias, gracias, gracias.",
-					"Toma, dos cuencos de sopa de maíz. Y ahora, ¡a la compuerta! Una vuelta... dos vueltas... ¡ya está!"
+					"¡Las tres! ¡Con todos los granos! Los he contado. Sí, ya, cuento deprisa.",
+					"Toma, sopa de maíz, dos cuencos. ¡No es de ESTE maíz, no pongas esa cara! ¡Y ahora, a la compuerta!"
 				],
 				"despues": [
-					"¿Lo oyes? Glu, glu, glu... El foso se vacía. En un momento se podrá pasar por el barro.",
-					"Entra en el huerto viejo. Y si la tierra te cuenta algo, vuelve a contármelo, que yo apunto hasta lo que dicen las semillas."
+					"¿Oyes? Glu, glu, glu. Se está vaciando. Tarda un poco. Odio que las cosas tarden un poco.",
+					"¡Ya casi! ¡Ve, ve! Y luego me lo cuentas, y si puede ser, empieza por el final."
 				],
 				"aviso": "Sungura ha cerrado la compuerta: el foso del huerto se vacía"
 			},
@@ -1544,8 +1591,8 @@
 					"sungura_mazorcas"
 				],
 				"lineas": [
-					"Llevas {mazorca} de mis tres mazorcas.",
-					"En el bancal del oeste, junto a la acequia del sureste y en la mancha del este. ¡Cuidado con los cuervos! Antes de lanzarse, marcan una raya en el suelo."
+					"¿{mazorca} de tres? Vas bien, vas muy bien, no quiero meterte prisa. ¿Te estoy metiendo prisa?",
+					"El bancal del oeste, la acequia del sureste y la mancha del este. Los cuervos marcan una raya en el suelo antes de tirarse. Si la ves, ¡salta!"
 				]
 			},
 			{
@@ -1553,14 +1600,16 @@
 					"eco/senda_surcos"
 				],
 				"lineas": [
-					"¿Una fiesta de la cosecha? ¿Con faroles y canciones? Mi abuela hablaba de eso: la última noche de la siega, todo Raíz bailaba.",
-					"Decía que bailaban dos espíritus pequeños: uno que despertaba las semillas y otro que guardaba lo segado. Y que el campo nunca estaba quieto."
+					"¿Una fiesta? ¿Aquí? ¿Con música? ¿Y qué comían?",
+					"@Maisha: Olía a pan. Bailaban porque ya habían recogido la última gavilla.",
+					"¡Por eso hay un gancho en cada poste! ¡Eran para los faroles! Yo los usaba para tender la ropa.",
+					"Este año la hago. Aviso a Mbuzi, aviso a Fuko... Fuko baila fatal, pero siempre es quien primero oye la música."
 				]
 			},
 			{
 				"lineas": [
-					"¡El huerto viejo! Al noreste, donde la acequia hace la vuelta. Ahora que corre el agua, ¡se oye cantar desde aquí!",
-					"Mi abuela decía que allí la tierra se acuerda de todo. Yo nunca me quedé el rato suficiente para comprobarlo. Las liebres no esperamos bien."
+					"¡Al noreste, donde la acequia da la vuelta! En el foso ya solo queda barro, y el barro se quita, ¡corre!",
+					"Yo intenté quedarme callada para oír la piedra. Conté hasta cuatro. Deprisa."
 				]
 			}
 		]
@@ -1627,12 +1676,12 @@
 					"encargo_mbuzi"
 				],
 				"lineas": [
-					"¡Eh, tú, lucecita! No corras, que aquí la peña repite todo lo que haces y luego no hay quien pegue ojo.",
-					"Me llamo Mbuzi. Cuido cabras en esta cañada desde que tenía los cuernos así de cortitos.",
-					"Tengo doce. Las llamaba con tres cencerros: el grave, para volver a casa; el alegre, para salir a pastar; y uno rajado que solo tocaba cuando venía tormenta.",
-					"Cuando llegó el gris, la peña empezó a devolver los sonidos torcidos. Mis cabras se asustaron, se subieron a las mesetas y ya no hay quien las baje.",
-					"Y yo, corriendo detrás de ellas, fui perdiendo los cencerros. Uno en el vado del oeste. Otro al pie de la pared sur, ya cerca del bosque. Y el rajado... dentro de esa mancha que huele a hierro.",
-					"Si me los traes, te descuelgo la escala de la cornisa. Arriba hay una piedra con una espiral que habla sola. Yo ya me la sé de memoria, pero a lo mejor a ti te cuenta otra cosa."
+					"¡Eh, lucecita! Pisa más flojo, que aquí la peña lo repite todo y llevo dos noches sin dormir.",
+					"Soy Mbuzi. Tengo doce cabras y ahora mismo no tengo ninguna. ¿Ves eso que mastica allí arriba? Es Tumbo. Me está mirando. Lo hace a propósito.",
+					"@Maisha: ¿Por qué no bajan?",
+					"Con lo gris, la peña empezó a devolver los ruidos torcidos y se asustaron. Yo las llamo con tres cencerros, y corriendo detrás de ellas perdí los tres. Un desastre.",
+					"Uno, en el vado del oeste. Otro, al pie de la pared sur, cerca del bosque. Y el rajado, en esa mancha que huele a hierro.",
+					"Tráemelos y te descuelgo la escala de la cornisa. Arriba hay una piedra que habla sola. A mí me ha contado lo mismo cuarenta veces, pero a ti te pillará de nuevas."
 				]
 			},
 			{
@@ -1656,13 +1705,13 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"Clonc, clinc... clan. ¡Esos son! Hasta el rajado, que suena como una olla vieja.",
-					"Espera, que pruebo el grave. ¡Clooonc!",
-					"Toma, dos cuencos de sopa con leche de cabra, que entona el cuerpo. Y ahora la escala, que te lo he prometido."
+					"Clonc, clinc... clan. ¡Esos son! El rajado suena a olla vieja. Me encanta.",
+					"A ver el grave. ¡Clooonc! ...Mira a Tumbo. Mira cómo hace que no lo ha oído.",
+					"Ten, dos cuencos de sopa con leche de cabra. Y voy a por la escala."
 				],
 				"despues": [
-					"Ya está colgada. La cuerda tiene más años que tú, así que sube despacito y no te asomes mucho por el borde.",
-					"Y si la piedra empieza a hablar, no la interrumpas. Se lía y vuelve a empezar desde el principio."
+					"Colgada. Tiene más años que tú y que yo, así que sube despacio y no saltes.",
+					"Y a la piedra no la interrumpas, que pierde el hilo y empieza otra vez. Te lo digo por experiencia."
 				],
 				"aviso": "Mbuzi ha descolgado la escala de cuerda hasta la cornisa"
 			},
@@ -1674,8 +1723,8 @@
 					"mbuzi_cencerros"
 				],
 				"lineas": [
-					"Llevas {cencerro} de tres.",
-					"Uno en el vado del oeste, otro al pie de la pared sur y el rajado en la mancha gris. Y ojo con los murciélagos: cuando se paran en el aire y abren las alas, quítate de delante."
+					"{cencerro} de tres. Tumbo te está mirando, que lo sepas.",
+					"Vado del oeste, pared sur y la mancha gris. Y si un murciélago se para en el aire con las alas abiertas, quítate de delante."
 				]
 			},
 			{
@@ -1683,8 +1732,10 @@
 					"eco/canada_eco"
 				],
 				"lineas": [
-					"¿Tres voces y solo dos ecos? Eso me pasaba a mí de cría, las tardes de viento. Pensaba que era la peña, que se equivocaba.",
-					"Mi abuela decía que la tercera voz era de alguien que vive en el agua quieta del lago, al oeste, y que por eso allí nunca hay olas. Yo nunca he tenido paciencia para ir a comprobarlo."
+					"¿Tres voces y dos ecos? ¡Eso me pasaba a mí! De cría gritaba con mis hermanas, éramos tres, y siempre volvían tres. Menos en la orilla del lago. Allí no volvía ninguno.",
+					"@Maisha: La que no tiene eco es la de Kimya.",
+					"Pues ya es mala suerte, vivir por aquí y no tener eco. ¿Y con quién discute?",
+					"Si pasas por el lago, al oeste, salúdale de mi parte. Con la mano, supongo."
 				]
 			},
 			{
@@ -1692,8 +1743,8 @@
 					"mbuzi_cencerros"
 				],
 				"lineas": [
-					"¿Ves arriba, en el borde de la meseta? Han oído el grave y se van acercando. La negra es Tumbo: siempre la última en bajar.",
-					"La escala está al norte, pasado el puentecito. Y el lago, al oeste, al final de la cañada."
+					"¡Ya bajan! Van por la mitad. La negra, la última, es Tumbo. Se para en cada piedra a ver si me enfado.",
+					"La escala está al norte, pasado el puentecito. El lago, al oeste, al final de la cañada. ¡Tumbo! ¡Que te estoy viendo!"
 				]
 			},
 			{
@@ -1828,9 +1879,11 @@
 				],
 				"lineas": [
 					"...",
-					"Ah. Eres tú. Te oí llegar desde la cañada: tus pasos sonaban dos veces allí, y aquí ninguna.",
-					"Me llamo Kimya. En la cañada me llaman el Silencio, porque no tengo eco. Aquí no me llama nadie: hace mucho que nadie viene a hablar.",
-					"Gracias por soltar a Kambare. Giza le había llenado de barro por dentro y no podía parar de moverse. Llevaba años sin dormir, el pobre."
+					"Ah. Hola. No te había oído. Eso me gusta.",
+					"@Maisha: ¿Eres Kimya?",
+					"Sí. En la cañada me llaman el Silencio. Allí tus pasos sonaban dos veces. Aquí, ninguna. ¿Te has fijado?",
+					"Gracias por lo de Kambare. Tenía barro hasta en los sueños y no podía parar de moverse. Ahora duerme ahí debajo. Ronca burbujas.",
+					"Ven. Quiero enseñarte una cosa, y contar se me da mal."
 				],
 				"historia": [
 					{
@@ -1845,13 +1898,17 @@
 				],
 				"tras_historia": [
 					"Yo no puedo salir del agua. Tú sí.",
-					"Quedan ecos por los caminos de Raíz; cada uno es un trozo de lo que pasó. Cuando los hayas oído todos, se abrirá el camino olvidado. Por ahí se fue Mauti."
+					"Quedan ecos por los caminos de Raíz. Cada uno es un trozo de lo que pasó. Cuando los tengas todos, se abrirá el Sendero Olvidado. Por ahí se fue Mauti.",
+					"@Maisha: Iré a buscarle.",
+					"Ya lo sé. Por eso te lo he enseñado."
 				]
 			},
 			{
 				"lineas": [
-					"¿Otra vez por aquí? Me alegro. El agua está más contenta cuando viene alguien.",
-					"Si alguna vez te pierdes, no te muevas un momento y mira el agua. No es magia: es que, sin moverte, se ve mejor."
+					"Has vuelto. Si el agua está revuelta, espera sin moverte. Yo hago lo mismo.",
+					"¿Nos quedamos un rato sin decir nada?",
+					"...",
+					"Ha estado bien."
 				]
 			}
 		]
@@ -1873,10 +1930,11 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"¡Puaj! Tengo la boca llena de barro. ¿Cuánto tiempo llevo aquí plantado?",
-					"Me acuerdo de que el viejo Bigotes, Kambare, se puso a dar coletazos como loco y lo puso todo perdido... y luego, nada.",
-					"Soy Mdiria. Pesco en este lago desde antes de que hubiera embarcadero. Lo hice yo, el embarcadero. Bueno, casi todo.",
-					"Me voy a mi sitio, que con el agua así de limpia hoy pican seguro."
+					"¡Puaj! ¡Barro! ¿Por qué tengo barro en el pico? ¿Qué hora es? ¡Se me van los peces!",
+					"@Maisha: Te habías vuelto de piedra.",
+					"¿Yo? Si lo último que vi fue a Bigotes dando coletazos como loco. Kambare, vamos. Yo le llamo Bigotes. ¿Está bien?",
+					"@Maisha: Ya está tranquilo. Se ha ido al fondo.",
+					"Menos mal. Soy Mdiria. Ese embarcadero lo hice yo, y se nota. Me voy para allá, que con el agua así hoy pican."
 				]
 			}
 		]
@@ -1892,10 +1950,11 @@
 					"mdiria_conocido"
 				],
 				"lineas": [
-					"Ah, eres tú, la lucecita que soltó a Bigotes. Kambare, quiero decir. Yo le llamo Bigotes; a él no le importa.",
-					"Llevamos años compartiendo el lago: él se come lo que yo no pesco, y yo pesco lo que él no espanta. Un trato justo.",
-					"¿Ves esas tablas de luz que salen cuando el agua se queda lisa? Las veo desde que era así de pequeño. Mi abuela decía que eran el camino de quien vive en el agua.",
-					"Yo nunca las he pisado, ¿eh? Tengo las rodillas para pocos sustos."
+					"¡La lucecita! ¿Te he contado lo del pez de aquella vez? ¿No? Era así de grande.",
+					"@Maisha: Eso es pequeño.",
+					"Espera, que no he abierto el ala entera. ASÍ.",
+					"Ya casi lo tenía, y entonces salieron unas tablas de luz del agua, como un puente, hasta la isla. Del susto solté la caña. Mi abuela decía que ese camino es de quien vive en el agua.",
+					"Yo no lo he pisado nunca. Con estas rodillas, si se apaga a la mitad, me quedo ahí con Bigotes."
 				]
 			},
 			{
@@ -1903,14 +1962,16 @@
 					"kimya_conocida"
 				],
 				"lineas": [
-					"¿Has hablado con quien vive en la isla? ¡Ja! Mi abuela tenía razón, y yo pensando que eran cuentos.",
-					"Cuando vuelvas, dile que el viejo Mdiria deja cada mañana una concha en el altar. Desde hace cuarenta años. Por si acaso."
+					"¿Que has hablado con quien vive en la isla? ¿Y qué te ha dicho? ¿Le gustan las conchas?",
+					"Es que cada mañana le dejo una en el altar. Desde hace cuarenta años. Nunca he sabido si las quería.",
+					"@Maisha: Las he visto. No falta ninguna.",
+					"...Pues mañana llevo dos."
 				]
 			},
 			{
 				"lineas": [
-					"Si quieres ver bien el fondo, no hagas ruido y espera. El lago es como los peces: si corres, se esconde.",
-					"El altar de la orilla del este lo puso alguien antes que yo. Yo solo le llevo conchas."
+					"Para ver el fondo hay que esperar sin hacer ruido. Yo espero muy bien. Lo de no hacer ruido, regular.",
+					"¿Te he contado lo del pez? Era como de aquí a la barca."
 				]
 			}
 		]
@@ -1951,11 +2012,12 @@
 					"encargo_kasia"
 				],
 				"lineas": [
-					"¡Hola, hola! ¿Vienes de la ciénaga? ¿A pie? ¡Qué valiente! Yo por ahí solo paso remando, que el barro se me mete entre los dedos.",
-					"Soy Kasia. Tengo la balsa más rápida de este río. Bueno, la única. Pero es rápida.",
-					"O lo era, porque ahora no tengo remos. Los dejé secando en la orilla, vino una crecida, se los llevó la corriente... y esos cangrejos de hierro los han ido pescando.",
-					"No los quieren para nada, ¿eh? Les gusta cualquier cosa que flote. Tienen uno junto a la playa del sur, otro río abajo y otro entre los juncos del norte.",
-					"Si me los traes, saco la balsa del agua, la arreglo y te cruzo al banco de arena. Desde allí se oye cantar una piedra, ¿sabes? Por las noches."
+					"¡Te echo una carrera hasta el poste! ...Vale, no, que no tengo remos. Pero ganaba yo.",
+					"@Maisha: ¿Y los remos?",
+					"Los dejé secando, subió el río y hala. Ahora los tienen unos cangrejos de hierro. ¡Que ni reman! Se los quedan porque flotan.",
+					"Uno está junto a la playa del sur. Otro, río abajo. Y el otro, entre los juncos del norte.",
+					"Soy Kasia. Tengo la balsa más rápida de este río. Bata dice que la suya es más grande. Y yo digo: ¿quién ha preguntado eso?",
+					"Tráeme los remos y te cruzo al banco de arena en lo que tardas en decir «banco de arena». Allí hay una piedra que canta por las noches."
 				]
 			},
 			{
@@ -1979,12 +2041,12 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"¡Mis remos! Este de la cinta roja es el bueno, el que no se tuerce. ¡Gracias, gracias!",
-					"Toma, dos cuencos de sopa de pescado, que la hago yo y está riquísima. ¡Y ahora a por la balsa!"
+					"¡El de la cinta roja! ¡Es el bueno! Con este le gané a un tronco. Y el tronco iba lanzado.",
+					"Toma, dos cuencos de sopa de pescado. La hago yo. Si está sosa, no me lo digas. ¡A por la balsa!"
 				],
 				"despues": [
-					"Ya está a flote. Súbete cuando quieras: la balsa ya se sabe el camino, solo hay que dejarla ir.",
-					"Y no te asomes por el borde, que el río aquí es más hondo de lo que parece."
+					"¡Al agua! Súbete cuando quieras, que se sabe el camino. Y no te asomes, que aquí cubre más de lo que parece.",
+					"¡Cuenta en voz alta mientras cruzas! ¡A ver si batimos el récord!"
 				],
 				"aviso": "Kasia ha sacado la balsa del agua: ya puedes cruzar al banco de arena"
 			},
@@ -1996,14 +2058,29 @@
 					"kasia_remos"
 				],
 				"lineas": [
-					"Llevas {remo} de mis tres remos.",
-					"Uno junto a la playa del sur, otro río abajo y otro entre los juncos del norte. Y cuidado con los cangrejos: de frente no hay quien les haga nada. Espera a que pellizquen y dales entonces."
+					"¿{remo} de tres? Yo a estas alturas ya habría acabado. ...No es verdad.",
+					"Playa del sur, río abajo y juncos del norte. A los cangrejos, de frente, no hay quien les haga nada. Espera a que pellizquen y dales entonces."
+				]
+			},
+			{
+				"si": [
+					"bata_kasia"
+				],
+				"no": [
+					"kasia_bata"
+				],
+				"marca": "kasia_bata",
+				"lineas": [
+					"¿Has visto a Bata? ¿Está bien? ¿Come? ¿Ha dicho algo de mí?",
+					"@Maisha: Dice que su barca es más grande.",
+					"¡JA!",
+					"...Vale. Está bien, entonces."
 				]
 			},
 			{
 				"lineas": [
-					"La balsa está en el embarcadero, aquí al lado. Ya sabes: te subes, y ella sola.",
-					"Al norte, río arriba, está el Embarcadero Junco. Allí no he vuelto desde que se puso todo gris."
+					"La balsa está ahí al lado. Te subes y va sola. Se llama «la Rápida». Se lo he puesto yo.",
+					"Río arriba está el Embarcadero Junco. No he vuelto desde que se puso todo gris. Si ves a Bata... No, nada. Que si lo ves."
 				]
 			}
 		]
@@ -2206,68 +2283,85 @@
 					"bata_conocido"
 				],
 				"lineas": [
-					"¿Ves ese trasto escorado? Es el transbordador. Mi transbordador. Subía y bajaba el río todos los días: piedras, sacos de grano, abuelas con sus nietos...",
-					"Río arriba está la Gruta de las Raíces. Antes de lo gris, llevábamos allí las semillas para que durmieran el invierno.",
-					"Y ahora tiene un boquete en el que cabe un cangrejo. Lo sé porque había uno dentro. Lo eché. Me miró mal.",
-					"Hay que arreglarlo. Pero antes... algo grande se mueve en la dársena. No pienso arreglar nada con eso suelto."
-				]
-			},
-			{
-				"no": [
-					"mamba_vencido"
-				],
-				"lineas": [
-					"Ni me pidas que toque la barca con eso suelto en la dársena. Que yo ya he oído cómo muerde la madera.",
-					"Cuando quieras ir a por él, yo voy contigo. Con la pértiga. Desde lejos. Bastante lejos."
-				]
-			},
-			{
-				"si": [
-					"mamba_vencido"
-				],
-				"no": [
-					"boquete_tapado"
-				],
-				"lineas": [
-					"Bueno. Ya nadie muerde nada. Ahora, el boquete.",
-					"Tus semillas hacen crecer cosas, ¿no? Pues... ¿y si plantas una en la punta del muelle, pegada al agujero? A ver qué sale.",
-					"No tengo ni idea de si funcionará. Pero tampoco tengo tablas."
-				]
-			},
-			{
-				"si": [
-					"boquete_tapado"
-				],
-				"no": [
-					"transbordador_listo"
-				],
-				"lineas": [
-					"El agujero está tapado, pero sigue escorada. Pesa como un buey dormido.",
-					"Pégate al casco y empuja con ese latido tuyo. Yo hago fuerza con la pértiga. Bueno, hago como que hago fuerza."
-				]
-			},
-			{
-				"si": [
-					"transbordador_listo"
-				],
-				"lineas": [
-					"Está lista. Cuando el río se calme, zarpamos.",
-					"Río arriba, a la Gruta. Si de verdad alguien pasó por ahí en una barca sin remos, allí habrá dejado algo."
+					"¿Ves ese trasto torcido? Es mi transbordador. Subía y bajaba el río todos los días: piedras, sacos, abuelas con sus nietos. Una vez, una vaca. No lo recomiendo.",
+					"Ahora tiene un boquete en el que cabe un cangrejo. Lo sé porque había uno dentro. Lo eché. Me miró mal.",
+					"@Maisha: ¿Se puede arreglar?",
+					"Se puede. Pero hay algo muy grande dando vueltas por la dársena, y yo no meto una pata en el agua hasta que se vaya."
 				]
 			},
 			{
 				"si": [
 					"eco/orilla_juncos"
 				],
+				"no": [
+					"bata_abuelo"
+				],
+				"marca": "bata_abuelo",
 				"lineas": [
-					"¿Una luz pequeña, lila, que se fue río arriba en una barquita? Hmm...",
-					"Mi abuelo contaba algo así. Que una noche, hace muchísimo, vio pasar una barca sin remos, con una luz dentro. Y que nunca bajó.",
-					"Él decía que fue a la Gruta. Pero mi abuelo también decía que los peces hablaban, así que..."
+					"Oye, ¿tú buscas a alguien? Es que miras mucho río arriba.",
+					"@Maisha: A Mauti. Se fue en una barca, con una luz lila.",
+					"¿Una barca pequeña? ¿Sin remos? ...Ay, madre. Mi abuelo contaba que la vio pasar una noche. Subía ella sola, contra la corriente. Y no volvió a bajar.",
+					"Nadie le hizo caso. También decía que los peces hablaban, claro. Pero lo de la barca lo contaba siempre igual: iba a la Gruta de las Raíces."
 				]
 			},
 			{
+				"no": [
+					"mamba_vencido"
+				],
 				"lineas": [
-					"El río siempre vuelve a pasar por el mismo sitio. Lo que no vuelve es el agua. ¡Cuac!"
+					"Ni me pidas que toque la barca con eso suelto en la dársena. Lo he oído masticar. Masticaba un pilote.",
+					"Si vas a por él, voy contigo. Con la pértiga. Desde lejos. Bastante lejos."
+				]
+			},
+			{
+				"si": [
+					"mamba_vencido"
+				],
+				"no": [
+					"boquete_tapado"
+				],
+				"lineas": [
+					"Bueno. Ya no muerde nadie. Ahora, el boquete. Tablas no tengo. Ideas, una, y es mala.",
+					"¿Y si plantas una de tus semillas en la punta del muelle, pegada al agujero? A ver qué sale.",
+					"@Maisha: ¿Y si explota?",
+					"Pues tendremos dos boquetes. Venga, va."
+				]
+			},
+			{
+				"si": [
+					"boquete_tapado"
+				],
+				"no": [
+					"transbordador_listo"
+				],
+				"lineas": [
+					"El agujero está tapado, pero sigue torcida. Pesa como una vaca. Sé de lo que hablo.",
+					"Pégate al casco y empuja con ese latido tuyo. Yo cuento hasta tres y pongo cara de esfuerzo."
+				]
+			},
+			{
+				"si": [
+					"transbordador_listo",
+					"kasia_conocida"
+				],
+				"no": [
+					"bata_kasia"
+				],
+				"marca": "bata_kasia",
+				"lineas": [
+					"¿Conoces a Kasia? ¿Sigue con esa balsa? ¿La que hace agua?",
+					"@Maisha: Dice que es la más rápida del río.",
+					"Rápida, sí. Hacia el fondo.",
+					"...Dile que la mía es más grande. Y que me alegro de que siga por ahí. No, eso no se lo digas."
+				]
+			},
+			{
+				"si": [
+					"transbordador_listo"
+				],
+				"lineas": [
+					"Está lista. Cuando quieras, zarpamos. He puesto un cojín. Es para mí, pero te lo puedo dejar un rato.",
+					"Río arriba, a la Gruta. Si Mauti pasó por ahí, algo habrá dejado."
 				]
 			}
 		]
@@ -2376,7 +2470,7 @@
 			{
 				"lineas": [
 					"¿Pero qué...? ¡Juncos! ¡Han salido juncos del agua y se han tejido solos en el agujero!",
-					"Mi abuela tejía así las nasas. Bueno, más despacio. Y con las manos.",
+					"¡Y yo pagando a un carpintero!",
 					"Ahora solo falta enderezarla, que sigue torcida como un pato con tortícolis. ¿Y si la empujas con eso que haces? Lo del latido."
 				]
 			}
@@ -2555,12 +2649,14 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"...Mmm. Qué sueño tan largo. Y tan feo. Soñaba que me movían como a un muñeco de ramas.",
-					"Tú me has despertado, ¿verdad, lucecita de hojas? Tienes la misma luz que la otra. La lila.",
-					"Mauti. Sí. Mauti durmió aquí, a mi lado, una noche entera. Me contaba cosas para que yo no tuviera pesadillas. Qué ironía.",
-					"Por la mañana siguió hacia arriba, por el Sendero Olvidado, a las Ruinas del Primer Árbol. Dijo que allí estaba quien no quería que nada se segara.",
-					"El sendero está cerrado. Lo cerró el propio Primer Árbol cuando empezó a enfermar. Solo se abre con todas sus voces: los nueve ecos.",
-					"Cuando los tengas, vuelve. Yo te abriré el paso. Ah, y esa maraña del atajo... ya no hace falta. Ya no tengo miedo de que entre nadie."
+					"...Mmm. Cinco minutos más.",
+					"Ah. No. Que ya llevo unos cuantos años. Soñaba que me movían como a un muñeco de ramas. Qué sueño más feo.",
+					"Tú tienes la misma luz que la otra visita. La suya era lila.",
+					"@Maisha: ¡Mauti! ¿Estuvo aquí?",
+					"Una noche entera. Me vio dormir mal y se quedó a contarme cosas. Algo de una hoja. Me quedé frito a la mitad, así que lo contaba bien.",
+					"Por la mañana subió por el Sendero Olvidado, a las Ruinas del Primer Árbol. Iba a hablar con quien no quiere que nada se acabe.",
+					"El sendero lo cerró el propio árbol, cuando se puso malo. Solo se abre con sus nueve voces: los nueve ecos. Cuando los tengas, vuelve y te abro. Si me ves dormir, tose.",
+					"Ah, y esa maraña del atajo ya la quito. La puse para que no entrara nadie. Ahora me apetece que entre alguien de vez en cuando."
 				]
 			}
 		]
@@ -2577,9 +2673,9 @@
 				],
 				"marca": "sendero_abierto",
 				"lineas": [
-					"...¿Lo oyes? El Primer Árbol se oye desde aquí. Nueve voces, lucecita. Las has juntado todas.",
-					"Entonces me toca cumplir lo prometido. Aparta un poco, que estas raíces son muy viejas y crujen.",
-					"Ya está. El Sendero Olvidado sube desde el fondo, hacia el norte. Ve con cuidado: allí arriba hace frío y la niebla engaña."
+					"...¿Eh? No dormía. ¿Qué es ese ruido? Espera. Siete, ocho... ¡Nueve! ¡Son las nueve!",
+					"Aparta, que estas raíces llevan mucho sin moverse. Y yo también.",
+					"Ya. El sendero sale del fondo y sube hacia el norte. Hace frío y hay niebla. Ponte... no sé, más hojas."
 				]
 			},
 			{
@@ -2587,13 +2683,13 @@
 					"sendero_abierto"
 				],
 				"lineas": [
-					"Las nueve voces. El sendero ya te reconoce. Ve. Y si ves a Mauti, dile que el viejo ciervo duerme bien."
+					"Sube, que está abierto. Y si ves a Mauti, pregúntale cómo acababa lo de la hoja. Me dormí en lo mejor."
 				]
 			},
 			{
 				"lineas": [
-					"Nueve ecos, lucecita. Cuantos más escuches, más fuerte se oirá el Primer Árbol desde aquí.",
-					"Yo me quedo. Alguien tiene que cuidar de las semillas que duermen. Y de no volver a soñar con muñecos."
+					"¿Cuántos ecos llevas? No, no me lo digas, que me pongo a contar y me duermo.",
+					"Tienen que ser los nueve. Yo me quedo aquí, cuidando de que las semillas duerman. Es un trabajo hecho a mi medida."
 				]
 			}
 		]
@@ -2861,16 +2957,17 @@
 				],
 				"aviso": "¡Investigación de Nungu!",
 				"lineas": [
-					"Uf... uf. ¿Ya? ¿Se ha callado? Llevaba no sé cuánto tiempo oyéndola dentro de la cabeza.",
-					"«Descansa, Nungu. Yo decido.» Y era tan cómodo... Qué vergüenza. Un científico que deja de hacerse preguntas.",
-					"Gracias, lucecita. Y gracias por leer mis páginas: alguien tenía que hacer caso a lo de cortar hilos.",
-					"Toma, mi cuaderno. Ahí está todo lo que sé de la piedra violeta. No es piedra: CRECE. Y crece hacia el norte, hacia las Ruinas del Primer Árbol.",
-					"Se alimenta de lo que se queda quieto. Por eso Kuvu quería que nadie decidiera nada... Bueno. Me vuelvo a casa. Tengo un armario que arreglar."
+					"¿Ya? ¿Se ha callado? ¿Seguro? Dime un número, el que sea.",
+					"@Maisha: Siete.",
+					"¡Siete! ¡Es impar! ¡Lo he pensado yo solo! No sabes lo que es esto. Esa seta decidía hasta cuándo tenía hambre.",
+					"Y era comodísimo. Eso es lo que más vergüenza me da.",
+					"Toma mi cuaderno. Primero: lo violeta no es piedra. Segundo: CRECE. Tercero: crece hacia el norte, hacia las Ruinas del Primer Árbol. Cuarto... el cuarto estaba en otro papel.",
+					"Y se alimenta de lo que se queda parado. Así que me voy a mi casa ahora mismo. Andando. Moviendo mucho los brazos."
 				]
 			},
 			{
 				"lineas": [
-					"Si encuentras más vetas violetas, apúntalas en el cuaderno. Y no respires esporas, ¿eh?"
+					"¿Más vetas violetas? Apúntalas en el cuaderno, con la fecha. Y no respires las esporas. Eso tendría que haberlo puesto en la primera página, ya lo sé."
 				]
 			}
 		]
@@ -2880,10 +2977,11 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"¡Lucecita! Pasa, pasa, perdona el desorden. Bueno, el desorden era así antes también.",
-					"Estoy apuntando todo lo que recuerdo de abajo. Al norte, Giza crece más deprisa. Si vas hacia las Ruinas, ve con cuidado.",
-					"Y dile a Corteza que le pagaré las tres semanas. Algún día."
-				]
+					"¡Pasa! Cuidado con ese montón. Y con ese. Ese no es un montón, es la cena.",
+					"Estoy pasando a limpio lo de abajo. En el norte, lo violeta crece el doble de deprisa. Lo he comprobado dos veces. La segunda, corriendo.",
+					"Dile a Corteza que le pagaré las tres semanas. Algún día. ¿Sigue enfadada? ¿Mucho, o lo normal?"
+				],
+				"marca": "nungu_casa_hablado"
 			}
 		]
 	},
@@ -3001,7 +3099,7 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"En lo alto de la montaña, entre columnas rotas, hay un árbol enorme. Gris. Medio de piedra. Le cuelgan unas pocas hojas secas que no terminan de caer."
+					"En lo alto de la montaña, entre columnas rotas, hay un árbol enorme. Gris. Medio de piedra. Le quedan unas hojas secas que no acaban de caer."
 				],
 				"historia": [
 					{
@@ -3061,9 +3159,11 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Gracias por subir. Hacía tanto frío ahí dentro que ya no me acordaba de mi nombre.",
-					"Me quedo un rato con el árbol: alguien tiene que acompañarle mientras se le caen las hojas.",
-					"Luego bajaré. Tengo muchas cosas que guardar... y tú muchas que despertar."
+					"Has subido. Con la nieve que hay. Y con mi hoja.",
+					"@Maisha: Dijiste que te la trajera.",
+					"Ya. Pero eso se dice y luego... No pensaba que... Gracias.",
+					"Siéntate aquí un momento, que todavía tengo frío en los pies.",
+					"Voy a quedarme un rato con el árbol, contándole las hojas. Hoy han caído once. Tú ve tirando. Luego te alcanzo. O llego antes que tú, ya veremos."
 				]
 			}
 		]

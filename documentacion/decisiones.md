@@ -683,3 +683,15 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Suelo | Terraza alta de roca malva con una ronda de adoquín que llega a cada puerta. Menos naranja, para que resalten las casas. |
 | Sitios | Las casas se han movido un poco hacia la pared del cráter, para dejar libre la ronda. Los hornos, los yunques y las Esquirlas siguen donde estaban. |
 | Otros mapas | El taller de Kito (Galerías) y la caseta de Moto (Fundición) usan la casa nueva. |
+
+## 2026-12-23 · Los diálogos, reescritos
+
+| Qué | Decisión |
+| --- | --- |
+| Por qué | A Iam le sonaban robóticos: todos con el mismo molde, explicando la historia en orden y cerrando con una frase bonita. La historia no cambia. |
+| **Maisha habla** | Contesta en voz alta, con frases cortas. Antes solo pensaba. Pendiente de que Iam lo confirme al jugar. |
+| Manías | Cada personaje tiene la suya: Mauti lo cuenta todo y dice que ha llegado antes; Korongo susurra; Sungura no para; Corteza da las gracias una sola vez. |
+| Se conocen | Kasia y Bata se pican, Nungu le debe tres semanas a Corteza, Shamba y Kalamu se escribían cartas, Pino presume del ciervo. Seis charlas nuevas. |
+| «Mi abuela decía» | Solo Shamba, Mdiria y Ndoto (y el abuelo de Bata, por la trama). |
+| Sin tocar | Los pensamientos de Maisha al llegar a los sitios, los ecos y las ilustraciones, salvo retoques. |
+| Fallos arreglados | La charla de Mauti en Maandiko y la del abuelo de Bata no salían nunca; la caja enseñaba el nombre de los escribas que lo habían perdido. |

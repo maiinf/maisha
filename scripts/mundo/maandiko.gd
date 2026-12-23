@@ -30,7 +30,7 @@ const FAROL := preload("res://scripts/mundo/sigilia/farol_runico.gd")
 ## vecino: [id del dibujo, conversación, casilla, marca que hace falta]
 const VECINOS := [
 	["kalamu", "", Vector2i(21, 21), ""],
-	["mauti", "", Vector2i(39, 29), "mauti_libre"],
+	["mauti", "mauti_maandiko", Vector2i(39, 29), "mauti_libre"],
 	["wino", "", Vector2i(55, 22), ""],
 	["taa", "taa_ciudad", Vector2i(41, 47), "taa_nombre"],
 	["daftari", "", Vector2i(30, 30), ""],

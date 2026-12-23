@@ -46,9 +46,9 @@
 			},
 			{
 				"lineas": [
-					"Es un armiño... pero está blanco, blanco del todo, como una hoja sin escribir. Ni siquiera tiene color en los ojos.",
-					"Mueve la boca y no le sale la voz. Me mira como si buscara algo que se le ha olvidado.",
-					"Lleva una pértiga de farolero, y del cuello le cuelga un cordón vacío, como si ahí hubiera ido una tarjeta.",
+					"Es un armiño... pero está blanco del todo, como una hoja sin escribir. Ni siquiera tiene color en los ojos.",
+					"Mueve la boca y no le sale la voz.",
+					"Lleva una pértiga de farolero, y del cuello le cuelga un cordón vacío. Ahí iba algo. Una tarjeta, a lo mejor.",
 					"Con este viento, un papel vuela lejos. Siempre hacia el este."
 				],
 				"marca": [
@@ -65,14 +65,15 @@
 					"sigilo_fuego"
 				],
 				"lineas": [
-					"¡Taa! ¡Me llamo Taa! Ay... qué alivio. Llevaba aquí plantado no sé cuánto, sin saber ni para qué tenía esta pértiga.",
-					"Tú no eres de aquí, ¿verdad? Brillas como un farol recién encendido.",
-					"Soy el farolero del Paso. Subí a encender los faroles antes de la ventisca, y la ventisca trajo páginas... páginas mojadas de Tinta Quieta. Una me rozó la ficha y se me fue el nombre.",
-					"En Maandiko, la ciudad, pasa lo mismo, o peor. Allí lo escribimos todo para no olvidar nada. Y de tanto miedo a olvidar... la tinta se heló.",
-					"Pero mira, te enseño algo. Los faroleros no encendemos con cerillas: encendemos con una runa.",
-					"Coge tu bastón. Un trazo de arriba abajo, dos brazos que suben, una raya abajo... ¡y que arda!",
-					"¡Eso es! Con ese sigilo prenden los faroles, se derrite la escarcha... y la Tinta Quieta también, si no es mucha.",
-					"Enciende los faroles del camino: junto a un farol encendido el viento no empuja y la nieve se ablanda. Arriba está la puerta de la ciudad, sellada. Yo subo detrás, a mi paso."
+					"¡Taa! ¡TAA! ¡Me llamo Taa! Dilo tú también, a ver.",
+					"@Maisha: Taa.",
+					"¡Qué bien suena! Llevaba aquí no sé cuánto con la pértiga en la mano, pensando: ¿esto para qué era? ¿Para pescar?",
+					"¡Es para los faroles! Soy el farolero del Paso. Me pilló la ventisca, que venía llena de páginas mojadas de Tinta Quieta. Una me rozó la ficha del cuello, y adiós nombre.",
+					"En Maandiko, la ciudad, están peor. Lo apuntan todo para que no se les olvide nada, y de tanto miedo se les ha helado la tinta.",
+					"Trae la mano, que me has caído bien. Los faroleros no usamos cerillas. Un trazo de arriba abajo, dos bracitos que suben, una raya debajo... ¡y sopla!",
+					"@Maisha: ¡Se ha encendido!",
+					"¡Claro que se ha encendido! Eso derrite la escarcha, y la Tinta Quieta, si no es mucha. Ve encendiendo faroles: al lado de la luz el viento no empuja y la nieve se ablanda.",
+					"Arriba está la puerta de la ciudad, sellada. Tú sube, que yo voy detrás. Me oirás. Hablo mucho."
 				],
 				"marca": [
 					"sigilo_fuego"
@@ -81,8 +82,8 @@
 			},
 			{
 				"lineas": [
-					"Un farol, un trazo. Si el viento aprieta, busca la luz.",
-					"Arriba está la Puerta Sellada. Con tu fuego... igual se abre."
+					"Un farol, un trazo. Y si el viento aprieta, pégate a la luz.",
+					"Arriba está la Puerta Sellada. Dale fuego. Y si no se abre, dale más fuego. Ese es todo mi plan."
 				]
 			}
 		]
@@ -134,9 +135,9 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Maandiko... Hay casas por todas partes, con los tejados dorados llenos de nieve. Y mucho silencio.",
-					"Se ve gente por las calles, pero nadie habla. Están quietos, blancos, como hojas sin escribir.",
-					"La cúpula grande del fondo debe de ser el Archivo. Si alguien sabe dónde está el trozo de mapa que falta, será ahí... o cerca."
+					"Maandiko... Qué silencio. Hay gente por todas partes y no se oye ni una tos.",
+					"Están quietos, blancos, con el gesto a medias.",
+					"Esa cúpula grande del fondo será el Archivo. Si alguien sabe algo del trozo de mapa, estará por ahí."
 				]
 			}
 		]
@@ -149,18 +150,15 @@
 					"kalamu_conocida"
 				],
 				"lineas": [
-					"Vaya. Alguien que brilla. Hacía mucho que no entraba nadie por esa puerta... y menos con color.",
-					"Soy Kalamu. Llevo el Archivo desde antes de que tu cetro fuera una ramita. Y no, no estoy en blanco: me paso el día diciendo mi nombre en voz alta. Kalamu, Kalamu. Pareceré tonta, pero funciona.",
-					"Aquí lo apuntábamos todo, ¿sabes? Cada receta, cada canción, cada nombre. Para que nada se perdiera nunca.",
-					"Y entonces llegó ese miedo. Que todo se olvidaría igual, por mucho que escribiéramos. Copiamos y copiamos, cada vez más deprisa... hasta que la tinta se heló en los tinteros.",
-					"La Tinta Quieta. Lo que toca, se queda sin nombre. Mis copistas están ahí fuera, de pie, sin acordarse de quiénes son.",
-					"Sus nombres estaban en las fichas del Índice. Cuando la tinta se heló, el viento se las llevó por los caminos: las Estanterías, el Canal, el Observatorio...",
-					"¿Que buscas un trozo de mapa? ¿El del norte? Ah... Shamba, el castor. Me escribía cartas, hace años.",
-					"Toma. Lo guardé por si alguien venía a buscarlo. Con él, tu mapa ya está entero.",
-					"Espera, no te vayas. Enséñame esa mano. ...Ya decía yo. Tú trazas runas, ¿a que sí? Eso te lo ha enseñado Taa, que no sabe estarse callado.",
-					"Trazar, trazas. Pero lo haces como quien firma con prisa. Ven aquí, que eso en el Archivo sabíamos hacerlo bien.",
-					"Así. La muñeca suelta, y la runa la piensas entera antes de empezar. ...Eso es. ¿Notas el cosquilleo?",
-					"No te he dado nada, que conste. Lo llevabas dentro, dormido. Mira tu diario: al árbol le ha salido una rama nueva."
+					"Kalamu, Kalamu, Kalam... ¡Los pies! ¡Límpiate los pies! ...Ah. Vaya. Pero si tienes color.",
+					"@Maisha: Hola. Soy Maisha.",
+					"Eso, dilo mucho. Yo me paso el día repitiendo el mío, y por eso no me he quedado en blanco. Parezco boba, pero mira a los demás.",
+					"Aquí lo apuntábamos todo. Recetas, canciones, quién le debía un huevo a quién. Hasta que nos entró miedo de olvidarlo igual, y nos pusimos a copiar tan deprisa que se heló la tinta.",
+					"Mis copistas están ahí fuera, de pie. Sus nombres estaban en las fichas del Índice, y el viento se las llevó por los caminos: las Estanterías, el Canal, el Observatorio...",
+					"@Maisha: Yo las busco. ¿Y tienes un trozo de mapa? Es para Mzee Shamba.",
+					"¡El castor! Me escribía cartas. Dibujaba zanahorias en los márgenes. Toma, lo guardé por si venía alguien a por él.",
+					"Y ahora, la mano. Te ha enseñado a trazar Taa, ¿verdad? Se nota. Haces las runas como quien firma con prisa.",
+					"Suelta la muñeca. Piénsala entera antes de empezar... Eso es. Ese cosquilleo ya lo tenías tú, yo solo te lo he despertado. Mira tu diario."
 				],
 				"marca": [
 					"kalamu_conocida",
@@ -177,10 +175,9 @@
 					"arte_runa"
 				],
 				"lineas": [
-					"Antes de que se me olvide —y mira que yo no olvido—: enséñame esa mano. Tú trazas runas, ¿a que sí?",
-					"Trazar, trazas. Pero lo haces como quien firma con prisa. Ven aquí, que eso en el Archivo sabíamos hacerlo bien.",
-					"Así. La muñeca suelta, y la runa la piensas entera antes de empezar. ...Eso es. ¿Notas el cosquilleo?",
-					"No te he dado nada, que conste. Lo llevabas dentro, dormido. Mira tu diario: al árbol le ha salido una rama nueva."
+					"¡Espera, que se me pasaba! Y mira que a mí no se me pasa nada. Dame la mano.",
+					"Lo que yo decía. Runas de farolero: rápidas y torcidas. Suelta la muñeca. Piénsala entera antes de empezar...",
+					"¡Ahí! ¿Notas el cosquilleo? Pues mira tu diario, que al árbol le ha salido una rama."
 				],
 				"marca": [
 					"arte_runa"
@@ -189,9 +186,10 @@
 			},
 			{
 				"lineas": [
-					"Las calles de salida están tapadas de Tinta Quieta. Tu fuego la derrite, ¿verdad? Entonces puedes salir a buscar las fichas.",
-					"Debajo del Archivo está la Sección Prohibida. No bajes. Todavía no.",
-					"Kalamu. Me llamo Kalamu. ...Perdona, es la costumbre."
+					"Las calles de salida están tapadas de Tinta Quieta. Derrítela y podrás ir a por las fichas.",
+					"¿Que adónde baja esa escalera? A la Sección Prohibida. No bajes.",
+					"@Maisha: ¿Por qué?",
+					"Porque lo digo yo. Kalamu, Kalamu, Kala... ¿Ves? Ya me has hecho perder el hilo."
 				]
 			}
 		]
@@ -207,8 +205,8 @@
 					"wino_abierto"
 				],
 				"lineas": [
-					"¡Lo has visto! ¡Se ha deshelado una calle entera! La tinta de mis botes ha empezado a moverse sola.",
-					"Eso se celebra: ¡el puesto de Wino abre hoy! Pasa, pasa."
+					"¡Se ha deshelado una calle! ¡Y mira este bote! ¡Se mueve! ¡El azul martes se mueve!",
+					"Abro ahora mismo. Pasa, pasa. El rojo no lo toques, que mancha para siempre."
 				],
 				"marca": [
 					"wino_abierto",
@@ -221,7 +219,7 @@
 					"calle_deshelada"
 				],
 				"lineas": [
-					"¿Otra vez por aquí? ¡Así me gusta! Mira lo que tengo."
+					"¿Ya se te ha gastado todo? ¡Así me gusta! Digo... qué pena. Mira lo que tengo."
 				],
 				"abre": "tienda_wino"
 			},
@@ -230,9 +228,9 @@
 					"wino_conocido"
 				],
 				"lineas": [
-					"¡Alguien con ganas de comprar! ¡Por fin! Te doy la bienvenida a la mejor tienda de tinta de Maandiko. La única que queda abierta, de hecho.",
-					"Soy Wino. Vendo tinta, plumas, papel... bueno, vendía. Se me ha helado casi todo el género.",
-					"Si consigues que la ciudad vuelva a moverse, te prometo precios de amigo. Ahora mismo solo te puedo ofrecer una sonrisa. Es gratis."
+					"¡Clientela! ¡Por fin! ¡Que no se mueva nadie! Ah, que ya no se movía nadie.",
+					"Soy Wino. Vendo tinta. Tengo azul noche, azul tarde, azul martes... Ahora mismo se me han helado todos y solo tengo un color: bloque.",
+					"Si la ciudad vuelve a moverse, te haré precio de amistad. De momento, toma una sonrisa. Es de muestra."
 				],
 				"marca": [
 					"wino_conocido"
@@ -240,7 +238,7 @@
 			},
 			{
 				"lineas": [
-					"Cuando se deshiele la tinta de las calles, abriré el puesto en serio. Ya verás qué colores."
+					"En cuanto se deshiele una calle, abro. Estoy pensando el cartel: «Wino. Ya se mueve». ¿Qué te parece?"
 				]
 			}
 		]
@@ -257,7 +255,7 @@
 			}
 		]
 	},
-	"mauti": {
+	"mauti_maandiko": {
 		"nombre": "Mauti",
 		"conversaciones": [
 			{
@@ -265,10 +263,11 @@
 					"mauti_maandiko"
 				],
 				"lineas": [
-					"¡Maisha! Por fin. Subí antes que tú para ver qué pasaba aquí.",
-					"Esta gente me recuerda a mí, ahí arriba, en las Ruinas. Quietos para no perder nada... y perdiéndolo todo.",
-					"Me quedo en la plaza. Les hablo, les cuento cosas, para que no se apaguen del todo mientras tú buscas sus fichas.",
-					"Ve con cuidado. Y si encuentras un nombre, tráemelo: quiero ver cómo vuelven."
+					"Has tardado.",
+					"@Maisha: ¿Cuándo has llegado tú?",
+					"Hace un rato. He dado tres vueltas a la plaza y nadie me ha preguntado qué hago aquí.",
+					"Se parecen a mí, en las Ruinas. Así que les estoy hablando. A mí me habría gustado que alguien me contara algo.",
+					"Tú busca las fichas. Yo voy por lo del Primer Árbol. Al de la izquierda creo que le está gustando."
 				],
 				"marca": [
 					"mauti_maandiko"
@@ -276,7 +275,8 @@
 			},
 			{
 				"lineas": [
-					"Les estoy contando lo del Primer Árbol. No sé si me oyen, pero a veces parece que sí."
+					"Voy por la parte de los cangrejos. ¿Había cangrejos? Bueno, ahora hay.",
+					"Uno ha movido una oreja. O ha sido el viento. Yo digo que ha sido la oreja."
 				]
 			}
 		]
@@ -292,9 +292,8 @@
 					"taa_premio"
 				],
 				"lineas": [
-					"¡Míralos! Todos los faroles de la ciudad encendidos, como antes de la tinta.",
-					"Esta noche alguien se va a asomar a la ventana y se va a acordar de su calle. Ya verás.",
-					"Toma, ve a ver a Wino: le he dicho que te debo una. Y yo pago mis deudas en cristales."
+					"¡Todos! ¡Están todos encendidos! He ido corriendo de calle en calle a mirarlo. ¡Hasta el de la cuesta, que siempre falla!",
+					"Toma, tres cristales. Se los gané a Wino a las cartas. Si pregunta, tú no sabes nada."
 				],
 				"marca": [
 					"taa_premio"
@@ -306,13 +305,13 @@
 					"taa_premio"
 				],
 				"lineas": [
-					"Un farol, un trazo. Y la ciudad entera, encendida. ¡Qué gusto!"
+					"¿Has visto el de la cuesta? Sigue encendido. He ido a mirarlo seis veces."
 				]
 			},
 			{
 				"lineas": [
-					"¡Ya estoy en casa! Mi taller está algo frío, pero mis manos aún saben hacer luz.",
-					"Los faroles de las calles están todos apagados. Si los enciendes con tu runa, la gente se acordará mejor de dónde vive."
+					"¡Mi taller! Está helado, me faltan dos lijas y alguien se ha comido el queso. ¡Qué gusto estar en casa!",
+					"Las calles siguen a oscuras. Si enciendes los faroles con tu runa, esta gente sabrá por lo menos en qué calle está. Yo iría contigo, pero empiezo a hablar y no acabamos."
 				]
 			}
 		]
@@ -489,8 +488,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Mfereji, esclusista del Canal de Tinta. Abre y cierra las compuertas». Eres tú, ¿a que sí?",
-					"Toma. Esto es tuyo. Te llamas Mfereji."
+					"«Mfereji, esclusista del Canal de Tinta. Abre y cierra las compuertas». La gorra, las botas, la llave... Eres tú.",
+					"Le meto la ficha en la mano que tiene libre y se lo digo al oído. Mfereji."
 				],
 				"entrega": {
 					"ficha_mfereji": 1
@@ -518,13 +517,13 @@
 					"mfereji_hablado"
 				],
 				"lineas": [
-					"...Mfereji. Eso. Mfereji, el de las compuertas.",
-					"Uf. ¿Cuánto llevo aquí plantado, con la llave al hombro, mirando la tinta como un pasmarote?",
-					"Esto antes era agua, ¿sabes? Agua de nieve, limpia, que bajaba tranquila hasta la Dársena.",
-					"Desde que se puso negra corre con prisa. Como si huyera de algo.",
-					"Tú traes fuego en los dedos, se te nota. Aquí hace falta lo contrario. Mira: así.",
-					"El copo, sobre la tinta. Se pone dura como una losa y aguanta un rato. Te lleva la corriente, eso sí: no te pelees con ella, úsala.",
-					"Y llévate la llave de repuesto. Las ruedas doradas suben y bajan las compuertas. Yo ya no estoy para ir saltando de témpano en témpano."
+					"...Mfereji. Sí. Presente.",
+					"¿Cuánto llevo aquí? No, no me lo digas. Se me han dormido las dos piernas. Y esta llave pesa lo suyo.",
+					"Esto antes era agua, ¿sabes? De nieve. Se podía beber. Ahora baja negra y con prisa, y yo no le pregunto adónde va.",
+					"Tú traes fuego, se te nota. Aquí no te vale. Mira: un copo, así, encima de la tinta.",
+					"@Maisha: ¡Se ha quedado dura!",
+					"Un rato. Te subes y te lleva la corriente. No te pelees con ella, que gana siempre. A mí me ganó una bota.",
+					"Ten, la llave de repuesto. Las ruedas doradas suben y bajan las compuertas. Ve tú. Yo ya no salto de témpano en témpano: la última vez me pescaron con una red."
 				],
 				"recibe": {
 					"llave_compuerta": 1
@@ -539,8 +538,8 @@
 					"mfereji_hablado"
 				],
 				"lineas": [
-					"La tinta empuja hacia el este. En la Esclusa Hundida, hacia abajo, al andén del fondo.",
-					"Compuerta cerrada, el hielo se para. Abierta, sigue. Así de sencillo, y así de traicionero."
+					"La tinta tira hacia el este. En la Esclusa Hundida, hacia abajo, hasta el andén del fondo.",
+					"Compuerta cerrada, el hielo se para. Abierta, sigue. Y si te caes, grita. Yo no voy a ir, pero me entero."
 				]
 			}
 		]
@@ -620,8 +619,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Karatasi, copista de planos. Dibujó el Canal entero, esclusa a esclusa». Esta letra tan derecha es la tuya, ¿verdad?",
-					"Toma. Te llamas Karatasi."
+					"«Karatasi, copista de planos. Dibujó el Canal entero, esclusa a esclusa». La letra es tan recta como esa escuadra.",
+					"Le engancho la ficha en el rollo de papel, bien derecha. Karatasi."
 				],
 				"entrega": {
 					"ficha_karatasi": 1
@@ -648,10 +647,10 @@
 					"karatasi_hablado"
 				],
 				"lineas": [
-					"¡Karatasi! Claro. Karatasi, la de los planos. O el de los planos, como prefieras: aquí nunca nos ha importado mucho.",
-					"Me pasé tres inviernos midiendo el Canal con una cuerda y un farol. Cada compuerta, cada escalón, cada argolla.",
-					"¿Y dices que mi ficha estaba en el fondo de la Esclusa Hundida? Ahí es donde se me cayó el rollo, la última vez que bajé.",
-					"Gracias. Si vuelves por allí, no te fíes de las ondas. Lo que parece tinta quieta casi nunca lo está."
+					"Karatasi. Karatasi, de los planos. ¿Esto está torcido? Perdona, es que llevo meses viendo esa teja torcida y sin poder decirlo.",
+					"@Maisha: Tu ficha estaba en el fondo de la Esclusa Hundida.",
+					"¡Con el rollo bueno! Se me cayó midiendo. Tres inviernos con una cuerda y un farol, y lo pierdo el último día.",
+					"Si vuelves por allí, no te fíes de donde la tinta parece parada. Es donde más tira. Lo pone en el plano. En el que se me cayó."
 				],
 				"marca": [
 					"karatasi_hablado"
@@ -662,7 +661,7 @@
 					"karatasi_hablado"
 				],
 				"lineas": [
-					"Un plano bien hecho no te dice por dónde ir. Te dice por dónde no caerte."
+					"Estoy dibujando la ciudad otra vez, ahora con la gente. Es un lío. No paran."
 				]
 			}
 		]
@@ -703,8 +702,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Chapa, impresora del Archivo. Tipos de plomo y prensa de mano». La ficha estaba dentro del tintero de Pweza.",
-					"Toma. Esto es tuyo. Te llamas Chapa."
+					"«Chapa, impresora del Archivo. Tipos de plomo y prensa de mano». La ficha estaba dentro del tintero de Pweza, y se nota.",
+					"Se la meto en el bolsillo del delantal, que los dedos los tiene pegajosos. Chapa."
 				],
 				"entrega": {
 					"ficha_chapa": 1
@@ -731,10 +730,10 @@
 					"chapa_hablado"
 				],
 				"lineas": [
-					"Chapa... Chapa. Sí. La prensa del sótano del Archivo es mía. O lo era, hasta que se secó todo.",
-					"Toda la tinta buena bajaba por el Canal hasta el tintero grande de la Dársena. De ahí sacábamos la de imprimir.",
-					"¿Que dentro había un calamar? ¿Con plumillas de oro? Ay, madre. Eso explica las manchas de las tiradas del último invierno.",
-					"Gracias por traerme el nombre. Prometo imprimirlo bien grande en algún sitio, para que no se me vuelva a perder."
+					"¿Chapa? Chapa. Con che. Vale.",
+					"@Maisha: Tu ficha estaba en el tintero grande de la Dársena. Dentro vivía un calamar.",
+					"¿Un calamar? ¿En MI tinta? ...Eso explica las manchas del calendario de este invierno. Le eché la bronca al aprendiz.",
+					"Voy a imprimir mi nombre bien grande y a pegarlo en la prensa. Y otro cartel para el aprendiz, que ponga «perdón»."
 				],
 				"marca": [
 					"chapa_hablado"
@@ -745,7 +744,7 @@
 					"chapa_hablado"
 				],
 				"lineas": [
-					"Lo escrito a mano se olvida. Lo impreso, por lo menos, se olvida cien veces a la vez."
+					"Estoy imprimiendo carteles con los nombres de todos. En el tuyo le he puesto un brote a la M. ¿Te gusta? Da igual, ya he hecho cien."
 				]
 			}
 		]
@@ -761,8 +760,8 @@
 					"ficha_daftari": 1
 				},
 				"lineas": [
-					"«Daftari, copista del Barrio, encuadernador de libros raros». Esta ficha es tuya, ¿verdad?",
-					"Toma. Te llamas Daftari."
+					"«Daftari, copista del Barrio, encuadernador de libros raros». Y esos callos son de coser tapas, seguro.",
+					"Le dejo la ficha encima del libro abierto. Por lo menos ya tiene algo escrito. Daftari."
 				],
 				"entrega": {
 					"ficha_daftari": 1
@@ -790,9 +789,9 @@
 					"daftari_hablado"
 				],
 				"lineas": [
-					"...¿Daftari? ¡Daftari! Sí, sí, ese soy yo. Ay, qué cosa más rara: me acuerdo de todo de golpe, como cuando abres un libro por la página buena.",
-					"Yo cosía los libros que nadie quería coser: los que se deshacían, los de tapas mordidas... Los que tenían miedo de perderse, casi.",
-					"Gracias. De verdad. Ahora voy a mirar qué tengo en este libro abierto... Vaya, está en blanco. Pues lo empezaré otra vez."
+					"¿Daftari? ¡Daftari! Uy, me ha venido todo de golpe. Hasta un par de cosas de las que no quería acordarme.",
+					"Yo coso los libros que no quiere coser nadie. Uno me mordió. Tenía dientes, palabra. Lo encuaderné en rojo, para avisar.",
+					"¿Y este qué es? Está en blanco. ...Bueno, le pongo tapas igual. Ya se le ocurrirá algo."
 				],
 				"marca": [
 					"daftari_hablado"
@@ -800,7 +799,7 @@
 			},
 			{
 				"lineas": [
-					"Hilo, cola y paciencia: así se arregla casi todo. Lo que no se arregla, por lo menos se encuaderna bonito."
+					"¿Traes algún libro roto? ¿No? ¿Y alguno que puedas romper un poquito?"
 				]
 			}
 		]
@@ -929,8 +928,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Nyota, astrónoma del Observatorio de la Aurora. Cuenta las estrellas y les pone nombre». Con estos numeritos al margen... tienes que ser tú.",
-					"Toma. Es tuya. Te llamas Nyota."
+					"«Nyota, astrónoma del Observatorio de la Aurora. Cuenta las estrellas y les pone nombre». El margen está lleno de numeritos.",
+					"Le pongo la ficha delante del catalejo. Nyota. Tarda un poco, y luego enfoca."
 				],
 				"entrega": {
 					"ficha_nyota": 1
@@ -958,13 +957,14 @@
 					"nyota_hablado"
 				],
 				"lineas": [
-					"Nyota... ¡Nyota! Ay, madre. ¿Qué hora es? No, espera, no me lo digas. ¿Qué AÑO es?",
-					"Estaba contando. Iba por la cuatro mil doscientas y pico, y de pronto no sabía ni qué estaba contando. Ni quién contaba.",
-					"¿Has oído la campana al subir? ¿No? Claro que no. Kengele lleva muda desde que se le heló el badajo.",
-					"Daba las horas a toda Maandiko. Ahora da... otra cosa. Te lo noto en la cara, ya la has sentido. Ese golpe sin ruido que te deja las runas tontas.",
-					"Mira, tú traes fuego y traes frío. Te falta el susto. Así: un zigzag, de arriba abajo, sin pensarlo mucho. Si lo piensas, no sale.",
-					"¡Eso es! Con eso despiertas las bobinas, y las bobinas encienden los puentes. Algunos piden dos a la vez, y se apagan enseguida: corre.",
-					"Y a los Saa, los de la cuerda, les sienta fatal. Se quedan un rato viendo estrellas. Aprovecha, que luego se les pasa."
+					"¡Nyota! ¿Qué hora es? No. ¿Qué día es? No. ¿Qué AÑO es?",
+					"@Maisha: No lo sé.",
+					"¡Yo tampoco! Iba por la cuatro mil doscientas y pico, me despisté y ya no sabía ni qué estaba contando. Ahora, a empezar otra vez. Una.",
+					"¿Has notado un golpe sin ruido, al subir? Es Kengele, la campana de la cúpula. Daba las horas a toda la ciudad, pero se le heló el badajo. Ahora solo da eso, y te deja las runas tontas.",
+					"Tú traes fuego y traes frío. Te falta el susto: un zigzag, de arriba abajo, sin pensarlo. ¿Lo estás pensando?",
+					"@Maisha: Un poco.",
+					"¡Pues no! ...¡Eso es! Con el rayo despiertas las bobinas, y las bobinas encienden los puentes. Algunos piden dos a la vez y se apagan enseguida: corre.",
+					"Y a los Saa, los de la cuerda, los deja un rato viendo estrellas. Qué envidia. Dos."
 				],
 				"marca": [
 					"nyota_hablado",
@@ -979,9 +979,9 @@
 					"kengele_vencida"
 				],
 				"lineas": [
-					"Las dos bobinas mayores están en las galerías, una a cada lado del Claustro. Sin ellas no hay puente a la Gran Cúpula.",
-					"La del Solsticio está en mitad del estanque. La de las Campanas, tapada de tinta. Fuego, frío y susto: te va a hacer falta todo.",
-					"Y arriba, con Kengele... no le pegues a lo loco, que es bronce. Los diapasones. Para eso están."
+					"Faltan las dos bobinas mayores, una a cada lado del Claustro. Sin ellas no hay puente a la Gran Cúpula. Doscientas seis.",
+					"La del Solsticio está en medio del estanque. La de las Campanas, tapada de tinta. Te van a hacer falta las tres runas.",
+					"Y a Kengele no le pegues, que es de bronce y te va a doler a ti. Usa los diapasones. Doscientas... ay."
 				]
 			},
 			{
@@ -990,8 +990,8 @@
 					"kengele_vencida"
 				],
 				"lineas": [
-					"¿La has oído? Ha dado una. Una sola, y un poco ronca, pero ha sonado.",
-					"Mañana le quito el hielo que le queda al badajo. Hoy me conformo con saber qué hora es."
+					"¿La has oído? ¡Ha dado una! Del susto he perdido la cuenta, y me da igual.",
+					"¡Es la una! ¡Sé qué hora es! ...Era la una. Ya habrá pasado un rato."
 				]
 			}
 		]
@@ -1008,8 +1008,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Darubini, tallista de lentes. Pule el cristal de los telescopios». Y tú no paras de frotar el aire con ese trapo...",
-					"Toma. Te llamas Darubini."
+					"«Darubini, tallista de lentes. Pule el cristal de los telescopios». Y ese trapo no para quieto.",
+					"Le pongo la ficha debajo del trapo. La frota un par de veces, se la acerca a la lupa y se queda leyendo. Darubini."
 				],
 				"entrega": {
 					"ficha_darubini": 1
@@ -1036,10 +1036,10 @@
 					"darubini_hablado"
 				],
 				"lineas": [
-					"Darubini. Sí. Darubini, que no se me olvide otra vez. ¿Me lo apuntas en la mano?",
-					"Yo hago las lentes de allá arriba. Meses, cada una. Las pules y las pules hasta que dejas de ver el cristal y solo ves lo que hay detrás.",
-					"¿En la Galería del Solsticio, dices? Allí subí la última, la grande. Me acuerdo del frío y de un autómata que no me dejaba pasar.",
-					"Qué raro es que te devuelvan el nombre. Es como limpiar unas gafas que no sabías que estaban sucias."
+					"Darubini. ¿Me lo apuntas en la mano? Con letra grande, que de cerca no veo. Sí, ya. Un tallista de lentes. Ríete.",
+					"@Maisha: La ficha estaba en la Galería del Solsticio.",
+					"¡Donde la lente grande! Siete meses puliéndola. La subí a cuestas, y un autómata no me dejaba pasar porque no tenía cita.",
+					"Oye, te veo un borde verde. ¿Es cosa mía? No, espera. Que son hojas. Tienes hojas. Vale."
 				],
 				"marca": [
 					"darubini_hablado"
@@ -1050,7 +1050,7 @@
 					"darubini_hablado"
 				],
 				"lineas": [
-					"Si subes al Observatorio y ves un telescopio con la lente empañada, échale el aliento y frota en círculos. De nada."
+					"Si ves un telescopio empañado, échale el aliento y frota en círculos. En círculos, ¿eh? Hubo uno que frotó de lado, y no hablamos de él."
 				]
 			}
 		]
@@ -1067,8 +1067,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Mlinzi, campanero del Observatorio. Da las horas a toda Maandiko». Estaba colgada del badajo de Kengele. Como si la campana te la guardara.",
-					"Toma. Te llamas Mlinzi."
+					"«Mlinzi, campanero del Observatorio. Da las horas a toda Maandiko». Estaba colgada del badajo de Kengele.",
+					"Se la pongo entre las manos levantadas, justo donde iría la cuerda. Mlinzi. Las cierra."
 				],
 				"entrega": {
 					"ficha_mlinzi": 1
@@ -1095,10 +1095,12 @@
 					"mlinzi_hablado"
 				],
 				"lineas": [
-					"...Mlinzi. Mlinzi, el de la campana. Y son... ¿qué hora son? Llevo sin darlas no sé cuánto. Qué vergüenza.",
-					"Kengele no es mala, ¿eh? Es una campana. Quiere sonar. Imagínate que abres la boca para cantar y no te sale nada, un día y otro.",
-					"Cuando se le heló el badajo me subí a calentárselo con las manos. Es lo último que recuerdo. Eso, y que no oía ni mis pasos.",
-					"¿Ha sonado? ¿De verdad? Entonces subo esta misma noche. Una campana que ha estado muda necesita que alguien le diga que lo ha hecho bien."
+					"...Mlinzi. ¿Y la campana? ¿Qué hora es? ¿Cuántas he dejado sin dar?",
+					"@Maisha: Ha sonado. Una vez.",
+					"¿Ha sonado? ¿Ella sola? ¿Y qué tal?",
+					"@Maisha: Un poco ronca.",
+					"Normal. Me subí a calentarle el badajo con las manos, y ya no recuerdo más. Que ni me oía los pies.",
+					"Esta noche subo a decirle que lo ha hecho muy bien. Es una campana, ya lo sé. Pero se lo voy a decir."
 				],
 				"marca": [
 					"mlinzi_hablado"
@@ -1109,7 +1111,7 @@
 					"mlinzi_hablado"
 				],
 				"lineas": [
-					"Escucha. ¿Lo oyes? Yo tampoco, todavía. Pero ya no es el mismo silencio de antes."
+					"Hoy a las ocho suena. A las ocho y un poco. Estamos cogiendo el ritmo."
 				]
 			}
 		]
@@ -1126,8 +1128,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Kurasa, pasadora de páginas. Lee en voz alta en la Plaza del Índice». Y tú mueves los labios como si leyeras...",
-					"Toma. Te llamas Kurasa."
+					"«Kurasa, pasadora de páginas. Lee en voz alta en la Plaza del Índice». Y mueve los labios. Está leyendo.",
+					"Le dejo la ficha entre dos páginas, de marcapáginas. Kurasa. Llega a ella y se para."
 				],
 				"entrega": {
 					"ficha_kurasa": 1
@@ -1154,10 +1156,10 @@
 					"kurasa_hablado"
 				],
 				"lineas": [
-					"Kurasa. ¡Kurasa! Mira, hasta suena bien dicho en alto. Kurasa.",
-					"Yo leía en la plaza, por las tardes. Venía quien quería. Los pequeños se sentaban en el borde de la fuente, aunque les tenía dicho que no.",
-					"¿Sabes lo peor? No es que se me olvidara mi nombre. Es que seguía pasando páginas sin darme cuenta de que no ponía nada.",
-					"Esta tarde leo. Aunque no venga nadie. Sobre todo si no viene nadie."
+					"«Kurasa.» ¡Kurasa! Suena a que va a pasar algo. «Kurasa abrió la puerta y entonces...» Perdona. Me sale solo.",
+					"Leo en la plaza, por las tardes. Los pequeños se me sentaban en el borde de la fuente, y mira que les tenía dicho que no.",
+					"¿Y sabes qué? Llevaba meses pasando páginas en blanco. Y poniendo voces.",
+					"Esta tarde leo. Voy a empezar por uno de miedo, que así se arriman."
 				],
 				"marca": [
 					"kurasa_hablado"
@@ -1168,7 +1170,7 @@
 					"kurasa_hablado"
 				],
 				"lineas": [
-					"Si pasas por la plaza al caer la tarde, siéntate un rato. En el borde de la fuente no."
+					"Hoy toca el capítulo de la gallina. No te lo cuento. Ven a la plaza al caer la tarde. Y en la fuente no te sientes."
 				]
 			}
 		]
@@ -1185,8 +1187,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Muhuri, selladora del Archivo. Lo que ella cierra, no lo abre el viento». Hueles a lacre. Tienes que ser tú.",
-					"Toma. Te llamas Muhuri."
+					"«Muhuri, selladora del Archivo. Lo que ella cierra, no lo abre el viento». Huele a lacre desde aquí.",
+					"Le pongo la ficha justo debajo del sello. Esta vez, cuando aprieta, hay algo que sellar. Muhuri."
 				],
 				"entrega": {
 					"ficha_muhuri": 1
@@ -1213,10 +1215,11 @@
 					"muhuri_hablado"
 				],
 				"lineas": [
-					"Muhuri. Eso. Muhuri, la del lacre. Qué descanso, oye.",
-					"Yo cerraba las cartas, las cajas, los armarios. Y la Sección de abajo. Esa también la cerré yo, con tres sellos, cuando Kalamu me lo pidió.",
-					"Pensamos que si lo guardábamos todo bajo llave, no se perdería nada. Y mira. Lo que encierras por miedo se te pudre dentro.",
-					"Si algún día bajas, los sellos se abren con lo mismo que los cerró: fuego, frío y un buen susto. No les tengas respeto. Yo ya no se lo tengo."
+					"Muhuri, la del lacre. Qué descanso. Me duele el brazo de sellar aire.",
+					"¿Lo de abajo? Sí, lo cerré yo. Tres sellos. Me lo pidió Kalamu, y a Kalamu no se le pregunta para qué.",
+					"@Maisha: ¿Y para qué era?",
+					"Para que no se perdiera nada. Y ahora no hay quien lo encuentre. Muy bien cerrado, eso sí.",
+					"Si algún día bajas, se abren igual que se cerraron: fuego, frío y un buen susto. Rómpelos sin pena, que ya haré otros para las cartas."
 				],
 				"marca": [
 					"muhuri_hablado"
@@ -1227,7 +1230,7 @@
 					"muhuri_hablado"
 				],
 				"lineas": [
-					"Un sello no guarda nada. Solo dice quién tuvo miedo de que se abriera."
+					"Estoy abriendo el buzón. Ciento cuatro cartas. Una es para mí, de mi madre. Dice que no me coma el lacre."
 				]
 			}
 		]
@@ -1244,8 +1247,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"«Wimbo, cantor del Archivo. Se sabe de memoria lo que aún no está escrito». Estás tarareando. Bajito, pero estás tarareando.",
-					"Toma. Te llamas Wimbo."
+					"«Wimbo, cantor del Archivo. Se sabe de memoria lo que aún no está escrito». Está tarareando. Bajito, pero está tarareando.",
+					"Me espero al final del compás y se lo canto, más o menos. Wimbo. Se le abren mucho los ojos."
 				],
 				"entrega": {
 					"ficha_wimbo": 1
@@ -1272,10 +1275,12 @@
 					"wimbo_hablado"
 				],
 				"lineas": [
-					"...Wimbo. ¡Claro! Wimbo. Y la canción seguía así: la, la-rá, la...",
-					"Uf. Llevaba no sé cuánto atascado en el cuarto compás. ¿Tú sabes lo que es tener una canción en la punta de la lengua durante meses?",
-					"Yo me sé las cosas antes de que las apunten. Las nanas, los pregones del mercado, lo que cantan los canteros de allá abajo. Luego Kalamu las escribe, por si acaso.",
-					"Qué manía con el por si acaso. Una canción no se pierde mientras haya alguien que la tararee mal."
+					"...la, la-rá, ¡LA! ¡Así seguía! ¡Así! ¡Wimbo! ¡Soy Wimbo!",
+					"Meses atascado en el cuarto compás. ¿Tú sabes lo que es eso? Es como un estornudo que no sale.",
+					"Yo me aprendo las cosas antes de que las apunten. Las nanas, los pregones, lo que cantan los canteros de allá abajo. Luego Kalamu lo escribe y me corrige la letra.",
+					"¿Y tú? ¿Cantas?",
+					"@Maisha: No lo sé. No me acuerdo.",
+					"Pues ya te aviso yo si se te escapa algo."
 				],
 				"marca": [
 					"wimbo_hablado"
@@ -1286,7 +1291,7 @@
 					"wimbo_hablado"
 				],
 				"lineas": [
-					"La, la-rá, la... Te la enseñaría, pero entonces se te pega. Luego no digas que no avisé."
+					"La, la-rá, la... ¿Ya se te ha pegado? ¿No? Ven mañana."
 				]
 			}
 		]
@@ -1324,8 +1329,8 @@
 					"sigilia_libre"
 				],
 				"lineas": [
-					"Voy a quitar las cadenas de los estantes. Una a una, con mis manos. Me va a llevar lo que me queda de vida, y me parece bien.",
-					"Kalamu. Me llamo Kalamu. ...Ya no hace falta, ¿verdad? Pero me gusta cómo suena."
+					"Estoy quitando cadenas. Llevo cuatro estantes y se me ha roto una uña. No voy a contar los que me quedan.",
+					"Oye. Hoy no he dicho mi nombre en toda la mañana. Me acabo de dar cuenta."
 				]
 			},
 			{
@@ -1333,11 +1338,12 @@
 					"kalamu_bajada"
 				],
 				"lineas": [
-					"Treinta años sin bajar esta escalera. Me temblaban las rodillas, y no es por la edad.",
-					"Esto lo mandé cerrar yo, Maisha. Que quede dicho. Tuve miedo de que el Índice se nos olvidara... y lo encerré para que no pudiera.",
-					"El Índice no es un libro cualquiera. Está vivo. Y lleva aquí abajo solo, a oscuras, creyendo que si suelta un solo nombre lo perderá para siempre.",
-					"Escucha, que esto sí me lo sé: lo que escriba con fuego, bórralo con hielo. Lo que escriba con hielo, pártelo con el rayo. Y el rayo... al rayo solo lo despista el fuego, que brilla más.",
-					"Los pedestales, criatura. No le pegues al libro. Rásgale el capítulo."
+					"No me mires las rodillas. Hacía treinta años que no bajaba esta escalera.",
+					"Esto lo mandé cerrar yo, Maisha. El Índice está vivo. Me dio miedo perderlo y lo metí aquí, a oscuras. ¿Quién le hace eso a alguien a quien quiere?",
+					"@Maisha: Tenías miedo.",
+					"Y ahora lo tiene él. Cree que si suelta un nombre, lo pierde. Va a escribir como loco para que no te acerques.",
+					"Apréndetelo: lo que escriba con fuego, bórralo con hielo. El hielo, con rayo. Y el rayo, con fuego.",
+					"Y dales a los pedestales, criatura. Al libro no. Tú rásgale el capítulo."
 				],
 				"marca": [
 					"kalamu_bajada"
@@ -1345,8 +1351,8 @@
 			},
 			{
 				"lineas": [
-					"Fuego con hielo. Hielo con rayo. Rayo con fuego. El pedestal que late es el bueno.",
-					"Aquí te esperamos. Si subo yo, me pongo a pedirle perdón y no acabamos nunca."
+					"Fuego con hielo. Hielo con rayo. Rayo con fuego. Y el pedestal que late es el bueno. Repítemelo.",
+					"Yo espero aquí. Si subo, me pongo a pedirle perdón y no hacemos nada."
 				]
 			}
 		]
@@ -1359,8 +1365,8 @@
 					"sigilia_libre"
 				],
 				"lineas": [
-					"¿Has visto la tinta de los canales? Corre. Y es dorada. Esta gente no se lo cree todavía.",
-					"Al este hay una ciudad dentro de un cráter. Dicen que allí han dejado de sonar los martillos. Voy tirando: no tardes."
+					"Kalamu se ha puesto a llorar y luego se ha puesto a barrer. Creo que está bien.",
+					"Al este hay una ciudad metida en un cráter. Dicen que allí ya no suenan los martillos. Voy tirando. A ver si esta vez llegas antes tú."
 				]
 			},
 			{
@@ -1368,10 +1374,11 @@
 					"mauti_bajada"
 				],
 				"lineas": [
-					"He bajado contando los escalones. Doce tramos. Uno por nombre, supongo.",
-					"Yo también dejé de moverme para no perder nada, ¿te acuerdas? En las Ruinas. Sé cómo piensa eso que hay arriba.",
-					"No está enfadado. Está agarrado. Es distinto, y es peor.",
-					"No lo rompas, Maisha. Suéltale los dedos."
+					"Doce tramos de escalera. Los he contado al bajar. ¿Tú los has contado?",
+					"@Maisha: No.",
+					"Pues son doce.",
+					"Lo de ahí dentro no está enfadado, Maisha. Está agarrado. Yo estuve igual, y si alguien me hubiera dado un golpe me habría agarrado más.",
+					"No lo rompas. Ve soltándole los dedos."
 				],
 				"marca": [
 					"mauti_bajada"
@@ -1379,8 +1386,8 @@
 			},
 			{
 				"lineas": [
-					"Las sombras esas salen de los libros con cadenas. Son frases que alguien tachó. No saben estarse quietas.",
-					"Ve. Yo le hago compañía a Kalamu, que anda repitiendo su nombre más deprisa que nunca."
+					"Esas sombras son frases tachadas, de los libros con cadenas. Tienen muy mal genio. A mí también me molestaría que me tacharan.",
+					"Yo me quedo con Kalamu. Habla sin parar, y así por lo menos habla con alguien."
 				]
 			}
 		]
@@ -1451,9 +1458,9 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Ya está. Ya está, viejo amigo. Suelta.",
-					"Mírame. Soy Kalamu. La que te cerró la puerta. Y he venido a abrírtela, que ya era hora.",
-					"No se nos va a olvidar nada por dejarlo al aire. Se nos olvidaba aquí abajo, a oscuras, sin nadie que lo leyera."
+					"Suelta, viejo amigo. Suelta, que ya está.",
+					"Soy Kalamu. La que te cerró la puerta. He tardado treinta años en venir a abrírtela, y lo siento.",
+					"Arriba hay una ciudad entera que no sabe qué leer por las tardes. Anda, vente."
 				]
 			}
 		]
@@ -1480,10 +1487,11 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"¿Lo oyes? Arriba. Es agua. No... es tinta, corriendo por los canales. Se ha deshelado toda de golpe.",
-					"Yo creía que recordar era guardar. Y resulta que es esto: dejar la puerta abierta y fiarte de que alguien entre a leer.",
-					"Maisha. Tu cetro... no es el de antes, ¿verdad? Está como dormido. Me parece que le falta algo. No aquí. Más adelante.",
-					"Vamos arriba. Quiero ver Maandiko con color."
+					"¿Lo oyes? Arriba. Es la tinta. Está corriendo por los canales.",
+					"Yo creía que cuidar algo era que no lo tocara nadie. ...No me mires así, que ya sé cómo me fue.",
+					"@Maisha: Mira el cetro. Ha cambiado.",
+					"Parece dormido. Pues déjalo dormir. A mí, cuando me despiertan antes de tiempo, me dura todo el día.",
+					"Vamos arriba. Quiero ver Maandiko con color. Y contar los tejados."
 				]
 			}
 		]

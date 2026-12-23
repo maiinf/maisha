@@ -87,11 +87,12 @@
 					"cena_shamba"
 				],
 				"lineas": [
-					"[sonrisa] Siéntate junto al fuego. Hoy hay sopa de zanahoria.",
-					"Soy Mzee Shamba. Cultivo este huerto desde... bueno, desde antes de que todo se volviera gris.",
-					"¿Que no sabes dónde estás? Esto es el Kitovu, el centro del mundo. Aquí se cruzan las raíces de todas las tierras.",
-					"[triste] O se cruzaban. Ahora casi nada crece, salvo lo que cuido yo con estas patas.",
-					"[sonrisa] Pero eso son historias para otro día. Ahora come, que se enfría."
+					"[sonrisa] Siéntate, siéntate. En esa silla no, que cojea. En esa. Hoy hay sopa de zanahoria. Ayer también. Mañana, adivina.",
+					"Soy Mzee Shamba. Llevo este huerto desde antes de que todo se pusiera gris.",
+					"@Maisha: ¿Dónde estoy?",
+					"En el Kitovu, justo en medio del mundo. Aquí se cruzan las raíces de todas las tierras.",
+					"[triste] Se cruzaban. Ahora solo crece lo que riego yo, y porque le riño.",
+					"[sonrisa] Pero come, que se enfría. Las penas, con la barriga llena."
 				]
 			},
 			{
@@ -103,9 +104,9 @@
 				],
 				"marca": "tarea_cosecha",
 				"lineas": [
-					"[sonrisa] ¡Buenos días! Has dormido como un tronco. Kuku no se ha separado de la puerta en toda la noche.",
-					"Oye, estoy viejo y el huerto no se cuida solo. ¿Me echas una pata?",
-					"¿Me arrancas cinco zanahorias del huerto? Ponte al lado de cada una, pulsa Acción y tira con ganas."
+					"[sonrisa] ¡Buenos días! Kuku ha dormido delante de tu puerta. A mí eso no me lo ha hecho nunca.",
+					"Oye, ¿me echas una pata? Son cinco zanahorias. Yo me agacho muy bien; lo que ya no me sale es volver.",
+					"Ponte al lado de cada una, pulsa Acción y tira con ganas."
 				],
 				"aviso": "Tarea: arranca 5 zanahorias · {Tab} abre la mochila"
 			},
@@ -117,7 +118,7 @@
 					"amanecer_granja"
 				],
 				"lineas": [
-					"Descansa. Mañana será otro día."
+					"Descansa. Y si oyes ronquidos, es Kuku. Siempre es Kuku."
 				]
 			},
 			{
@@ -138,9 +139,9 @@
 					"tarea_pesca"
 				],
 				"lineas": [
-					"[sonrisa] ¡Cinco zanahorias, y ninguna rota! Tienes buenas manos.",
-					"Ahora, la cena. En el estanque aún quedan peces. Ponte en la orilla, echa el sedal con Acción y ten paciencia: los peces de aquí son muy desconfiados.",
-					"Cuando el pez esté en lo verde, ¡tira! Acción, ni antes ni después. Es como sembrar: todo es cuestión de momento."
+					"[sonrisa] ¡Cinco, y ninguna rota! La primera vez que lo hice yo rompí once. Y solo había plantadas nueve.",
+					"Ahora, la cena. En el estanque aún quedan peces. Ponte en la orilla, echa el sedal con Acción y espera.",
+					"Cuando el pez esté en lo verde, ¡tira! Acción, ni antes ni después. Son muy suyos, los peces de aquí."
 				],
 				"aviso": "Tarea: pesca un pez en el estanque"
 			},
@@ -152,7 +153,7 @@
 					"hecha_cosecha"
 				],
 				"lineas": [
-					"[sonrisa] Llevas {zanahoria} de cinco. Las demás siguen en el huerto, esperando a que alguien tire de ellas."
+					"[sonrisa] Llevas {zanahoria} de cinco. Tira sin miedo, que no se quejan."
 				]
 			},
 			{
@@ -173,9 +174,9 @@
 					"tarea_cerca"
 				],
 				"lineas": [
-					"[sonrisa] ¡Menudo pez! Esta noche cenamos bien.",
-					"[pensativo] Una última cosa: la cerca del huerto está rota y los bichos se meten a comerse las raíces.",
-					"Al oeste de la casa hay un tronco caído con tablas. Cógelas y tapa el hueco de la cerca."
+					"[sonrisa] ¡Menudo pez! Voy a tener que buscar la sartén grande.",
+					"[pensativo] Una última cosa. La cerca del huerto tiene un hueco, y por la noche se me cuelan los bichos a comerse las raíces.",
+					"Al oeste de la casa hay un tronco caído con tablas. Coge unas y tápalo. Yo lo intenté el martes y me clavé la manga."
 				],
 				"aviso": "Tarea: arregla la cerca del huerto"
 			},
@@ -187,7 +188,7 @@
 					"hecha_pesca"
 				],
 				"lineas": [
-					"Los peces del estanque son listos. Espera a que piquen y tira cuando estén en lo verde."
+					"Espera a que pique, y tira cuando esté en lo verde. Yo tardé un verano entero en aprender. No lo digo para animarte, es que fue así."
 				]
 			},
 			{
@@ -204,17 +205,16 @@
 					"mapa_partido"
 				],
 				"lineas": [
-					"[sonrisa] La cerca ha quedado mejor que nueva. Gracias.",
-					"[pensativo] ...Hay algo que no te he dicho. Cuando entraste por esa puerta, el brote de tu cabeza brilló.",
-					"Siéntate un momento. Deja que te cuente una historia."
+					"[sonrisa] A ver... Ni se mueve. Está mejor que cuando la puse yo.",
+					"[pensativo] Siéntate un momento. Hay una cosa que no te he dicho, y llevo todo el día dándole vueltas.",
+					"Cuando entraste por esa puerta te brilló el brote de la cabeza. Y eso yo ya lo había oído contar."
 				],
 				"despues": [
-					"Mira cómo brilla en tus manos. Mi abuela se habría echado a llorar.",
-					"Toma también esto: un mapa de todas las tierras. Está roto: el trozo del norte se perdió hace mucho.",
-					"Dicen que acabó en Sigilia. Si algún día llegas allí, búscalo.",
-					"Y escucha bien: Giza ha dejado manchas de piedra por todo el valle. Desde ellas se agarra a la raíz del Arco, al norte.",
-					"Limpia esas manchas y Giza tendrá que soltar la raíz... aunque no creo que lo haga sin pelear.",
-					"Ten cuidado. Y vuelve de vez en cuando, que el huerto te echará de menos."
+					"[sonrisa] Mira cómo brilla. Ay, si lo viera mi abuela.",
+					"Llévate también este mapa. Está roto: el trozo del norte se perdió, y dicen que acabó en Sigilia. Si pasas por allí, pregunta.",
+					"[pensativo] Y ahora, lo serio. Giza ha dejado manchas de piedra por el valle, y con ellas se agarra a la raíz del Arco, al norte.",
+					"Límpialas y tendrá que soltarse. Por las buenas no creo que quiera.",
+					"[sonrisa] Ten cuidado, ¿eh? Y vuelve. Te guardo sopa. De zanahoria."
 				],
 				"aviso": "¡Cetro de Raíz y mapa partido! Míralos en la mochila ({Tab})",
 				"historia": [
@@ -262,9 +262,10 @@
 					}
 				],
 				"tras_historia": [
-					"[sorpresa] El brote de luz de la leyenda... eres tú. Lo supe en cuanto te vi.",
-					"Y por cómo has cuidado mi huerto, el cetro también lo sabe.",
-					"[sonrisa] Tómalo. Ahora es tuyo."
+					"[sorpresa] Y aquí estás. Con un brote de luz, y con tierra hasta en las hojas.",
+					"@Maisha: ¿Y si no soy yo?",
+					"Pues me habrás arrancado cinco zanahorias, que ya es algo.",
+					"[sonrisa] Pero el cetro cree que sí. Anda, cógelo. Es tuyo."
 				]
 			},
 			{
@@ -275,7 +276,7 @@
 					"cerca_arreglada"
 				],
 				"lineas": [
-					"Las tablas están en el tronco caído, al oeste de la casa. Luego tapa el hueco de la cerca."
+					"Las tablas están en el tronco caído, al oeste de la casa. Y el hueco de la cerca... es el sitio por donde pasa Kuku."
 				]
 			},
 			{
@@ -286,7 +287,7 @@
 					"portal_raiz"
 				],
 				"lineas": [
-					"El Arco de Raíz está al norte. Usa el cetro contra esas criaturas... y que la vida te acompañe."
+					"El Arco de Raíz está al norte. A esos bichos de piedra dales con el cetro sin pena, que ellos a mis coles no les tuvieron ninguna."
 				]
 			},
 			{
@@ -299,13 +300,28 @@
 				],
 				"marca": "shamba_historia_otra",
 				"lineas": [
-					"[sorpresa] ¿Ya has abierto el arco? ¡Lo sabía!",
-					"[sonrisa] Cuando vuelvas, aquí tendrás una sopa caliente... y un castor viejo muy orgulloso."
+					"[sorpresa] ¿Abierto? ¿El Arco? ¿De verdad? Espera, que me siento. En la que cojea no.",
+					"[sonrisa] Yo era así de pequeño cuando se cerró. Anda, ve. Voy a contárselo a Kuku."
+				]
+			},
+			{
+				"si": [
+					"mapa_norte"
+				],
+				"no": [
+					"shamba_kalamu"
+				],
+				"marca": "shamba_kalamu",
+				"lineas": [
+					"[sorpresa] ¿Eso es el trozo del norte? ¿Lo tenía Kalamu? ¿Y se acuerda de mí?",
+					"@Maisha: Dice que le escribías cartas.",
+					"[pensativo] A la última no me contestó. Le preguntaba si le gustaba la sopa de zanahoria. Pensé que a lo mejor me había pasado de atrevido.",
+					"[sonrisa] Voy a escribirle otra. ¿Dónde habré puesto yo la pluma?"
 				]
 			},
 			{
 				"lineas": [
-					"[sonrisa] ¿Has vuelto? El huerto está precioso. ¡Ve con cuidado por esas tierras!"
+					"[sonrisa] ¡Has vuelto! ¿Has comido? No me mientas, que tienes cara de no haber comido."
 				]
 			}
 		]

@@ -59,13 +59,14 @@
 					"mwamba_hablado"
 				],
 				"lineas": [
-					"...Ejem. Ejem. Cuánto polvo. Perdona, criatura, llevo aquí de pie desde... ¿qué día es? Da igual. Mucho.",
-					"Mwamba. Cantero. Cincuenta años sacándole ámbar a esta pared, y un mal día me paro y pienso: ¿y si un golpe de más lo tira todo abajo?",
-					"Y ya no di ni uno. Ni yo, ni nadie. Miedo al derrumbe, en un pueblo de canteros. Tendría gracia, si la tuviera.",
-					"A ver ese cetro. Mmm. Piedra buena. Y tú tienes hombros. Pequeños, pero hombros.",
-					"Escucha: la roca no se rompe a golpecitos. Se rompe con todo el cuerpo, de una vez y sin dudar. Baja la cabeza, aprieta los dientes... y ve.",
-					"¡Eso! ¿Lo has notado en los pies? Eso es una Carga. Lo que está agrietado se viene abajo, y lo que tiene ruedas, sale rodando.",
-					"Y a los Kaa-Jiwe, los cangrejos de geoda, los pones panza arriba. Por fuera son piedra. Por dentro, no tanto."
+					"...Ejem. ¡Ejem! ¡Cuánto polvo! ¿Qué día es?",
+					"@Maisha: No lo sé. Llevabas mucho rato.",
+					"Ya lo veo. Tengo una telaraña en el codo. Soy Mwamba, cantero. Cincuenta años picando esta pared.",
+					"Y un mal día me paro delante y pienso: ¿y si con este golpe se cae todo? Y no lo di. Y los demás, igual. Canteros con miedo a los derrumbes. Mi madre se estaría riendo una semana.",
+					"Trae ese cetro. Buena piedra. Y tú tienes hombros. Pequeños, pero hombros. Baja la cabeza, aprieta los dientes y ve. Sin frenar.",
+					"@Maisha: ¡Au!",
+					"¡ESO es una Carga! Lo agrietado se cae, y lo que tiene ruedas, rueda. Lo de la cabeza se pasa.",
+					"A los cangrejos de geoda, los Kaa-Jiwe, dales una y quedan panza arriba. Por debajo son blanditos."
 				],
 				"marca": [
 					"mwamba_hablado",
@@ -77,8 +78,8 @@
 					"puerta_crater_abierta"
 				],
 				"lineas": [
-					"¿Los oyes? Los tres. Hacía años que no sonaban.",
-					"Anda, ve. Yo recojo esto y bajo detrás. Despacio, que mis rodillas no son de ámbar."
+					"¿Los oyes? ¡Los tres! Se me ha puesto el pelo de punta, y mira que me queda poco.",
+					"Ve bajando tú. Yo recojo esto y voy detrás. Con estas rodillas, calcula mañana."
 				]
 			},
 			{
@@ -89,8 +90,9 @@
 					"desfiladero/derrumbe_mauti"
 				],
 				"lineas": [
-					"Ahí arriba, al final del ramal, ha habido un desprendimiento hace un rato. Y juraría que he oído a alguien detrás.",
-					"Eso no lo mueves tú ni con diez hombros. Pero una vagoneta cargada, bien lanzada... Las vías llegan hasta allí. Tú verás desde dónde la empujas."
+					"Allí arriba, al final del ramal, se ha caído un trozo de monte. Y juraría que el monte se ha quejado.",
+					"@Maisha: ¿Hay alguien detrás?",
+					"Pues eso con los hombros no lo mueves. Pero una vagoneta cargada, bien lanzada... Las vías llegan hasta allí. Tú verás desde dónde la empujas."
 				]
 			},
 			{
@@ -98,9 +100,9 @@
 					"mwamba_hablado"
 				],
 				"lineas": [
-					"La Puerta del Cráter está al noreste, detrás de una pared que lleva años pidiendo un empujón.",
-					"Tiene tres pilares. Antes sonaban solos, con el pulso de la estrella. Ahora hay que despertarlos a las bravas. Uno, dos y tres.",
-					"Detrás está Mji-Jiwe. Mi ciudad. Diles que... No, déjalo. Ya se lo digo yo, cuando se me quite el polvo de la garganta."
+					"La Puerta del Cráter está al noreste, detrás de una pared agrietada. Ya sabes lo que hay que hacer con las paredes agrietadas.",
+					"Tiene tres pilares. Antes sonaban ellos solos. Ahora dales un buen golpe a cada uno, a ver si se acuerdan.",
+					"Detrás está Mji-Jiwe, mi ciudad. Diles que... No, déjalo. Ya se lo digo yo, cuando se me ocurra qué."
 				]
 			}
 		]
@@ -124,8 +126,8 @@
 			{
 				"lineas": [
 					"¿Maisha? ¿Eres tú? ¡Aquí! ¡Detrás de las piedras!",
-					"Estoy bien. De verdad. Es que quise apartar una roca sin ayuda de nadie, para variar... y la montaña opinaba otra cosa.",
-					"No tires desde ahí, que pesan una barbaridad. Busca algo más grande que tú. Yo de aquí no me muevo. Je. Qué remedio."
+					"Estoy bien. Quise apartar una roca sin esperar a nadie, y la montaña opinaba otra cosa.",
+					"No tires desde ahí, que pesan una barbaridad. Busca algo más grande que tú. Yo te espero aquí. Qué remedio."
 				]
 			}
 		]
@@ -138,11 +140,13 @@
 					"mauti_desfiladero_libre"
 				],
 				"lineas": [
-					"Uf. Aire. Gracias. Y gracias también por no decir «te lo dije».",
-					"Llegué antes que tú, ¿sabes? Seguí el temblor. Cuando tu cetro cambió, algo aquí abajo contestó. Lo noté en las hojas.",
-					"Vi las piedras y pensé: esto lo aparto yo. Sin pedirle nada a nadie. Ya has visto cómo me fue.",
-					"Pero ahí dentro, a oscuras, lo oí. Un latido. Muy hondo, muy lento. No es de la montaña. Es de algo que cayó dentro.",
-					"Voy contigo hasta la puerta. Detrás, esta vez. Que conste."
+					"Uf. Aire. Gracias.",
+					"...Venga, dilo.",
+					"@Maisha: No iba a decir nada.",
+					"Lo estás pensando muy fuerte.",
+					"Vale, sí, era una piedra y se cayeron catorce. He tenido tiempo de contarlas.",
+					"Pero a oscuras oí una cosa. Un latido, muy hondo. No era el monte. Era algo que hay dentro.",
+					"Voy contigo hasta la puerta. Detrás. Muy detrás."
 				],
 				"marca": [
 					"mauti_desfiladero_libre"
@@ -150,8 +154,8 @@
 			},
 			{
 				"lineas": [
-					"Ese latido viene del cráter. De muy abajo.",
-					"Tú abre camino, que se te da mejor. Yo escucho."
+					"El latido viene del cráter, de muy abajo.",
+					"Tú abre camino, que yo voy escuchando. Y mirando el techo. Que ya no me fío."
 				]
 			}
 		]
@@ -223,15 +227,16 @@
 					"mhunzi_conocida"
 				],
 				"lineas": [
-					"Alto ahí. No pises esa losa, que la acabo de barrer. ...Bah, pisa. Total, hace años que no viene nadie a mancharla.",
-					"Mhunzi. Maestra fundidora. La única que queda con la garganta limpia, porque me paso el día soplándole a este rescoldo. Si se apaga, me quedo gris como los demás.",
-					"Esta ciudad vivía del calor de la estrella. Cayó aquí hace siglos y sigue tibia, ahí abajo, bajo la losa. Con ella fundíamos, afinábamos, tallábamos. Sonaba todo el cráter.",
-					"Hasta que nos entró el miedo. Que si un día late más fuerte de la cuenta. Que si se nos viene la ciudad encima. Y le echamos tres cadenas. Tres. Yo forjé una.",
-					"Sin pulso, las forjas se enfriaron. Y la gente, con ellas. El polvo gris no es polvo, criatura: es lo que queda cuando alguien deja de dar golpes por si acaso.",
-					"A ver esas manos. ...Mwamba te ha enseñado a embestir, se te nota en los hombros. Pues eso no es un truco suelto. Es la primera palabra de un oficio entero.",
-					"Arrímate al rescoldo. Sin miedo. La tierra no se manda: se le pide con el peso. Siéntelo en las plantas de los pies... Así. Ya está despierto. Lo demás te lo irá enseñando ella.",
-					"Y toma, el mapa del cráter. Las Galerías al oeste, la Fundición al este, la Aguja arriba. En cada sitio hay una cadena, y cada cadena tiene quien la guarde.",
-					"La verja del oeste te la dejo abierta. Empieza por las Galerías: allí abajo está Kito, que es la que mejor oído tiene para el ámbar. Si es que todavía oye."
+					"¡Ahí no pises, que acabo de barrer! ...Bah, pisa. Es la primera huella que veo en años.",
+					"@Maisha: ¿Por qué están todos grises?",
+					"Porque se nos enfriaron las forjas. Yo soy Mhunzi, la maestra fundidora, y no me he quedado igual porque le soplo a este rescoldo día y noche. Me mareo bastante.",
+					"Debajo de esa losa hay una estrella. Cayó hace siglos y sigue tibia. Con ella fundíamos, y sonaba el cráter entero. No te haces una idea del escándalo.",
+					"Luego nos dio por pensar. ¿Y si un día late de más? Y le pusimos tres cadenas. Una la forjé yo. Me quedó buenísima, para mi desgracia.",
+					"A ver esos hombros. Te ha enseñado Mwamba, ¿eh? Embistes igual de mal que él. Arrímate al rescoldo y planta los pies. No empujes. Pesa.",
+					"@Maisha: Me hacen cosquillas los pies.",
+					"Eso es la Tierra, que te saluda. Lo demás te lo enseña ella, que explica mejor que yo.",
+					"Toma un mapa del cráter. Las Galerías al oeste, la Fundición al este, la Aguja arriba. En cada sitio hay una cadena, y algo que la guarda.",
+					"Te dejo abierta la verja del oeste. Pregunta por Kito. Tiene el mejor oído de la mina, si es que todavía oye."
 				],
 				"marca": [
 					"mhunzi_conocida",
@@ -245,9 +250,9 @@
 					"asterhaul_libre"
 				],
 				"lineas": [
-					"Late. ¿Lo notas en los pies? Toda la ciudad late con ella. Despacio, sin prisa, como un corazón que duerme a gusto.",
-					"Mañana encendemos todas las forjas a la vez. A ver qué pasa. Si se nos viene algo encima, lo levantamos entre todos.",
-					"Y tú... ese cetro ya no es el que bajó. Cuídalo. Y cuídate. Aquí tienes una ciudad entera que te debe una."
+					"La ciudad entera late. Se me caen las tazas del estante. No pienso quitarlas de ahí.",
+					"Mañana encendemos todas las forjas a la vez. ¿Que se nos cae algo encima? Pues lo recogemos.",
+					"Y tú, come. Y vuelve. Y límpiate los... No, los pies da igual."
 				]
 			},
 			{
@@ -258,9 +263,10 @@
 					"asterhaul_libre"
 				],
 				"lineas": [
-					"Se ha abierto. La losa. Treinta años barriéndola y hoy se ha apartado como quien deja pasar a alguien.",
-					"Abajo hay una escalera que nadie de esta ciudad ha bajado. La tallaron los primeros, cuando la estrella aún humeaba.",
-					"Tres pruebas, dicen las canciones: la de la tierra que empuja, la del hierro que llama y la de la piedra que canta. Lo que tú has aprendido. Por algo será."
+					"¡Se ha apartado! ¡La losa! Treinta años barriéndola, y hoy va y se abre sola. Con todo el polvo para dentro.",
+					"Hay una escalera. No la ha bajado nadie que yo conozca. Según la canción, abajo te piden tres cosas: empujar, llamar y cantar.",
+					"@Maisha: Todo eso lo he aprendido aquí.",
+					"Mira tú. Y yo pensando que era una canción para fregar."
 				]
 			},
 			{
@@ -268,9 +274,9 @@
 					"cadena_norte_rota"
 				],
 				"lineas": [
-					"Tres. Lo he oído desde la forja: un acorde. El Diapasón no daba un acorde desde antes de que yo tuviera canas.",
-					"Ya no hay nada que sujete la losa. Pero no se abre. Sabe que falta gente: los yunques. Mientras haya uno callado, no se fía.",
-					"Esquirlas, criatura. Las que queden. Y a cada artesano en gris, la suya. Doce yunques, y la losa se abre sola."
+					"¿Has oído? ¡Un acorde! ¡He tirado la escoba!",
+					"Ya no quedan cadenas, pero la losa no se abre. Le faltan yunques. Hasta que no canten los doce, no se fía. Yo tampoco me fiaría.",
+					"Busca Esquirlas y dale una a cada artesano que siga gris. Cuando suenen todos, se abre."
 				],
 				"no": [
 					"nucleo_abierto"
@@ -282,9 +288,9 @@
 					"cadena_este_rota"
 				],
 				"lineas": [
-					"Dos. Dos cadenas. La losa ya no está quieta del todo: pon la mano y verás.",
-					"Queda la de arriba, la de la Aguja. Esa no la guardan ni piedra ni hierro. Esa la guarda el aire.",
-					"La verja del norte ya cede: el ascensor de cadena vuelve a tirar. Sube con cuidado, que allí el suelo se acaba donde se acaba el sonido. Y pregunta por Pigo. Bajito, que no le gusta que le griten."
+					"Dos cadenas menos. Pon la mano en la losa. ¿Ves? Antes no hacía eso.",
+					"La que falta está arriba, en la Aguja. El ascensor de la verja del norte vuelve a tirar. Chirría, pero tira.",
+					"Allí se anda por encima del sonido. No me preguntes cómo. Pregúntale a Pigo. Bajito, que se enfada."
 				],
 				"no": [
 					"cadena_norte_rota"
@@ -298,9 +304,9 @@
 					"cadena_este_rota"
 				],
 				"lineas": [
-					"La he oído caer. La del oeste. Treinta años tensa, y hoy se ha soltado como un cordón de bota.",
-					"El Diapasón ha dado una nota él solo. Una. Me he tenido que sentar.",
-					"La verja del este ya está abierta: la Fundición. Allí mandaba Moto, el gruista. No pises nada que brille naranja, y lo que sea de hierro, que te lo explique él."
+					"La he oído caer. Treinta años tirante, y ha sonado como un cordón de bota. Qué poca cosa.",
+					"Pero luego el Diapasón ha dado una nota. Él solo. Me he tenido que sentar en el cubo.",
+					"La verja del este está abierta. Es la Fundición, donde Moto, el gruista. Si algo brilla naranja, no lo pises. Con eso ya sabes la mitad."
 				]
 			},
 			{
@@ -308,15 +314,15 @@
 					"hornos_mji_jiwe"
 				],
 				"lineas": [
-					"¿Hueles? Carbón. Carbón de verdad, en los seis hornos. Se me había olvidado que la ciudad olía así.",
-					"Las verjas siguen echadas, eso sí. Las llaves las tiene quien tiene las cadenas. Paciencia, que el hierro no se dobla frío."
+					"¿Hueles? ¡Carbón! Me pican los ojos. ¡Qué maravilla!",
+					"Las otras verjas siguen echadas, eso sí. Se irán abriendo según caigan las cadenas. Empieza por el oeste."
 				]
 			},
 			{
 				"lineas": [
-					"Los hornos de calle se apagaron los primeros. Tienen su diapasón arriba: con un buen golpe de los tuyos, vuelven a prender.",
-					"Y a mis artesanos... a esos no se les enciende a golpes. Les falta su trocito de estrella. Las esquirlas andan desperdigadas por todo el cráter.",
-					"Por cada uno que despierta, canta un yunque ahí abajo. Son doce. Yo los cuento todas las noches, por si acaso."
+					"Los hornos de calle tienen un diapasón arriba. Dales un cabezazo de los tuyos y prenden.",
+					"A mis artesanos no, ¿eh? A esos, una Esquirla de Estrella en la zarpa. Las hay desperdigadas por todo el cráter.",
+					"Por cada uno que despierta, suena un yunque ahí abajo. Son doce. Los cuento todas las noches. De momento acabo pronto."
 				]
 			}
 		]
@@ -332,9 +338,9 @@
 					"chuma_abierto"
 				],
 				"lineas": [
-					"¡Arden! ¡Los cuatro! Mira el toldo, mira qué colores. Ya ni me acordaba de que era a rayas.",
-					"El Mercado de la Escoria vuelve a abrir. ¡Hoy mismo! Le he quitado el polvo al género mientras encendías el último. Más o menos.",
-					"Pasa, pasa. A quien enciende hornos se le hace precio. Palabra de Chuma."
+					"¡Arden! ¡Los cuatro! ¡Y el toldo es a rayas! ¡No me acordaba de que era a rayas!",
+					"Abro ahora mismo. Le he pasado un trapo al género. Al de delante, por lo menos.",
+					"Pasa, pasa. Te voy a hacer un descuento del... ya lo iremos viendo."
 				],
 				"marca": [
 					"chuma_abierto"
@@ -346,15 +352,16 @@
 					"chuma_abierto"
 				],
 				"lineas": [
-					"¡Mi cliente favorito! Bueno, el único que tengo. Mira, mira, que hoy tengo de todo."
+					"¡Mi clientela favorita! O sea, tú. No se lo digas a los otros. Cuando haya otros."
 				],
 				"abre": "tienda_chuma"
 			},
 			{
 				"lineas": [
-					"¿Comprar? Ojalá. Soy Chuma, y esto era el Mercado de la Escoria. Era.",
-					"Sin fuego en la terraza no viene nadie, y sin nadie no hay mercado. Yo no estoy gris porque hablo mucho. El género, en cambio...",
-					"Hay cuatro hornos de calle en esta terraza, la de en medio. Si alguien los volviera a encender, yo quitaba la lona ahora mismo. Lo digo por decir."
+					"¿Comprar? Ay, ojalá. Soy Chuma, y esto es el Mercado de la Escoria. Hoy no ha pasado ni una mosca. Ayer pasó una.",
+					"@Maisha: ¿Tú por qué no estás gris?",
+					"Porque no me callo. Se ve que el polvo se aburre y se va.",
+					"Hay cuatro hornos de calle en esta terraza, la de en medio. Si alguien los encendiera, yo quitaba la lona. No te estoy pidiendo nada, ¿eh? Te lo estoy contando muy fuerte."
 				]
 			}
 		]
@@ -370,9 +377,9 @@
 					"mwamba_cristales"
 				],
 				"lineas": [
-					"Los seis. Los he contado dos veces, que a mi edad uno ya no se fía.",
-					"Toma. Tres cristales. Los guardaba para cuando volviera a ver humo en mi calle, y mira tú por dónde.",
-					"No me des las gracias. Dale otro golpe a algo, que se te da mejor."
+					"Seis. Los he contado yendo y los he contado volviendo.",
+					"Toma, tres cristales. Los guardaba para el día que viera humo en mi calle. Me ha costado acordarme de dónde.",
+					"Y no me digas nada, que me emociono y con el polvo se me hace barro."
 				],
 				"marca": [
 					"mwamba_cristales"
@@ -384,14 +391,14 @@
 					"mwamba_cristales"
 				],
 				"lineas": [
-					"Mañana abro el taller. Pasado, como muy tarde. No me metas prisa."
+					"Mañana abro el taller. O pasado. Lleva treinta años cerrado, tampoco va a venir de un martes."
 				]
 			},
 			{
 				"lineas": [
-					"Ya he bajado. Despacio, pero he bajado. Este es mi taller de verdad; lo de arriba era para estar solo.",
-					"Seis hornos de calle tiene esta ciudad. Cuatro en esta terraza y dos en la de arriba. Antes los encendía yo cada mañana, de un cabezazo.",
-					"Ahora te toca a ti. Enciéndemelos todos y te doy algo que tengo guardado."
+					"Ya estoy abajo. Cuatrocientos escalones, y me he acordado de todos.",
+					"Esta ciudad tiene seis hornos de calle: cuatro en esta terraza y dos en la de arriba. Los encendía yo cada mañana, a cabezazos. De ahí esta forma de la frente.",
+					"Enciéndemelos tú, anda. Tengo una cosa guardada para quien lo haga."
 				]
 			}
 		]
@@ -404,14 +411,16 @@
 					"mhunzi_conocida"
 				],
 				"lineas": [
-					"Tres cadenas para que algo no lata. ¿Te suena? A mí sí. Yo también dejé de moverme una vez, por si acaso.",
-					"Desde aquí se oye mejor. Está debajo de esa losa. No está enfadado, Maisha. Está esperando."
+					"Está debajo de esa losa. Le he dado unos golpecitos y me ha contestado.",
+					"@Maisha: ¿Qué te ha dicho?",
+					"Pum. ...Pum. Creo que era un saludo.",
+					"Le han puesto tres cadenas por si acaso, Maisha. Por si acaso. Yo hice lo mismo conmigo, y no te lo recomiendo."
 				]
 			},
 			{
 				"lineas": [
-					"He bajado detrás de ti, como dije. Bueno, un poco delante al final. La costumbre.",
-					"Esa señora de las tenazas es la única que habla. Ve tú. A mí me mira como si le fuera a pisar algo."
+					"He bajado detrás de ti, como prometí. Casi todo el rato.",
+					"La señora de las tenazas no me quita ojo. Ve tú. A mí me ha hecho limpiarme los pies dos veces."
 				]
 			}
 		]
@@ -477,8 +486,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"Esta esquirla late al mismo compás que su respiración. Casi.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"La esquirla late casi al mismo compás que su respiración.",
+					"Se la pongo en la zarpa libre y me aparto. El brazo de la maceta empieza a temblar."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -495,7 +504,7 @@
 				"lineas": [
 					"Un cantero con un gorro de fieltro, gris de arriba abajo. Tiene la maceta levantada a medio golpe.",
 					"Lleva así tanto tiempo que le ha crecido una telaraña entre la maceta y el gorro.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"Necesito una Esquirla de Estrella. Y no ponerme delante cuando se la dé."
 				]
 			},
 			{
@@ -506,9 +515,9 @@
 					"jabali_hablado"
 				],
 				"lineas": [
-					"¡...y pum! ¿Eh? ¿Dónde está la piedra? Yo estaba dando un golpe. Tenía una piedra aquí delante.",
-					"Jabali. Cantero de bloque grande. No me mires así, que el golpe lo tenía pensadísimo.",
-					"Lo pensé tanto que no lo di. Eso nos pasó a todos, me parece. Mucho pensar el golpe."
+					"¡...y PUM! ¿Eh? ¿Y la piedra? ¡Tenía una piedra aquí delante!",
+					"@Maisha: Llevabas mucho tiempo con el brazo levantado.",
+					"Ya decía yo que pesaba. Soy Jabali. Estaba pensando el golpe. Se ve que me he pasado."
 				],
 				"marca": [
 					"jabali_hablado"
@@ -516,7 +525,7 @@
 			},
 			{
 				"lineas": [
-					"Hoy he partido tres bloques. Sin pensarlo. Bueno, pensándolo un poco. Lo justo."
+					"Hoy he partido tres bloques. Uno era de Tofali. No se lo digas."
 				]
 			}
 		]
@@ -533,8 +542,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"A este se le ha parado el pulso contando. Con la esquirla, a lo mejor sigue.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"Se le ha parado el pulso contando. Con la esquirla, a lo mejor sigue.",
+					"Se la dejo al final de la última fila, como si fuera la siguiente piedrecita."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -550,8 +559,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Un cantero pequeño, sentado en el escalón de su casa, gris como la grava. Tiene un montón de piedrecitas ordenadas por tamaño.",
-					"La última fila está a medias.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"La última fila está a medias. Le falta su Esquirla de Estrella para acabarla."
 				]
 			},
 			{
@@ -562,9 +570,10 @@
 					"kokoto_hablado"
 				],
 				"lineas": [
-					"Cuatrocientas doce. Cuatrocientas trece. ...¿Tú quién eres? Me has hecho perder la cuenta.",
-					"Kokoto. Hago grava. Alguien tiene que hacerla, y nadie dice gracias por la grava.",
-					"Me senté a contar lo que tenía hecho, por si no hacía falta picar más. No acabé nunca. Qué tontería. Siempre hace falta grava."
+					"Cuatrocientas doce. Cuatrocientas trece. ¿Qué quieres? Me has hecho perder la cuenta.",
+					"@Maisha: Ibas por cuatrocientas trece.",
+					"...Vaya. Gracias. Kokoto. Hago grava.",
+					"Me senté a contar la que tenía hecha, por si ya no hacía falta más. ¿Tú sabes cuántas veces me han dado las gracias por la grava? Esa cuenta es más corta."
 				],
 				"marca": [
 					"kokoto_hablado"
@@ -572,7 +581,7 @@
 			},
 			{
 				"lineas": [
-					"Cuatrocientas catorce. Hoy sí acabo la fila. Y mañana, a picar."
+					"Cuatrocientas catorce. Y Jabali acaba de partir tres bloques. Mañana no doy abasto. Bien."
 				]
 			}
 		]
@@ -589,8 +598,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"Quizá con la esquirla en la mano se atreva a darlo por terminado.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"No sé si va a querer que toque el bloque, así que voy con cuidado.",
+					"Le dejo la esquirla encima, justo en el centro. Un poco más a la izquierda. Ahí."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -606,8 +615,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Una cantera con un bloque perfecto delante, liso por las seis caras. Está gris, con la zarpa a un dedo de la piedra.",
-					"No le falta nada a ese bloque. Y aun así no lo suelta.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"Yo al bloque no le veo ningún fallo. A quien le falta algo es a ella: una Esquirla de Estrella."
 				]
 			},
 			{
@@ -618,9 +626,10 @@
 					"tofali_hablado"
 				],
 				"lineas": [
-					"...No. Aún no está. Le falta... ¿Eh? Uy. Hola.",
-					"Tofali. Sillares. Los míos encajan sin argamasa, pregunta a quien quieras.",
-					"Este lleva terminado no sé cuántos años. Lo sabía. Pero si lo entregaba y luego se agrietaba... Mejor repasarlo otra vez. Y otra."
+					"No, aún no está. Le falta un... ¿Eh? Hola. No lo toques.",
+					"@Maisha: Parece perfecto.",
+					"¿Lo parece? ¿Por dónde? ¿Y por dónde no?",
+					"Soy Tofali. Lo acabé hace años. Pero si lo entrego y se raja, es que no estaba acabado. Así que no lo entrego y ya está. ...Dicho en voz alta suena fatal, ¿verdad?"
 				],
 				"marca": [
 					"tofali_hablado"
@@ -628,7 +637,7 @@
 			},
 			{
 				"lineas": [
-					"Lo he entregado. El bloque. Me han dicho que estaba bien. Solo bien. Casi me da algo."
+					"¡Lo he entregado! Me han dicho: «Está bien». ¿Bien cómo? ¿Bien bien? Llevo todo el día dándole vueltas. Estoy contentísima."
 				]
 			}
 		]
@@ -646,7 +655,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"La esquirla está tibia. A una herrera eso le tiene que decir algo.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"Se la suelto entre las tenazas. Clic. Encaja."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -662,8 +671,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Una herrera con un pañuelo a la cabeza, gris, con las tenazas agarrando el aire.",
-					"Delante tiene un yunque pequeño y, encima, una herradura a medio doblar. Fría del todo.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"En el yunque hay una herradura a medio doblar, fría del todo. Necesitan fuego las dos. O una Esquirla de Estrella, que ahora no llevo."
 				]
 			},
 			{
@@ -674,9 +682,10 @@
 					"cheche_hablado"
 				],
 				"lineas": [
-					"¡Quema, quema, quema! ...Ah, no. No quema. ¿Por qué no quema?",
-					"Cheche. Hago lo pequeño: clavos, hebillas, herraduras. Lo que no luce pero aguanta lo demás.",
-					"Dejé enfriar una pieza para mirarla bien antes de seguir. Y se me enfrió todo. La pieza, la fragua y yo."
+					"¡Quema, quema, quem...! No. No quema. ¿Por qué no quema?",
+					"@Maisha: Está fría. Llevas ahí mucho rato.",
+					"¿Y yo aquí, soplándole a una herradura fría? Que no se entere Makaa.",
+					"Cheche. Clavos, hebillas y herraduras. Fíjate en cualquier cosa que no se haya caído: eso es un clavo mío."
 				],
 				"marca": [
 					"cheche_hablado"
@@ -684,7 +693,7 @@
 			},
 			{
 				"lineas": [
-					"Clavos, clavos y más clavos. No sabes las ganas que tenía de quemarme un dedo."
+					"¡Ya me he quemado! ¡Mira! ¡Dos dedos! ¡Qué ganas tenía!"
 				]
 			}
 		]
@@ -701,8 +710,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"Si alguien sabe lo que vale algo tibio, es ella.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"Tiene el saco tan bien cerrado que no sé dónde meterla.",
+					"Se la ato a la cuerda con un cuarto nudo. Le va a molestar. Mejor."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -718,8 +727,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Una herrera grandota, gris, con un saco de carbón a los pies. El saco está cerrado con tres nudos.",
-					"Mira hacia los hornos de calle como quien mira un plato vacío.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"Mira hacia los hornos de calle como quien mira un plato vacío. Sin una Esquirla de Estrella no puedo ayudarla."
 				]
 			},
 			{
@@ -730,9 +738,10 @@
 					"makaa_hablado"
 				],
 				"lineas": [
-					"¿Eso que huelo es...? No. Todavía no. Pero casi.",
-					"Makaa. Carbonera. Sin mí aquí no se enciende ni una vela, y bien que se les olvida.",
-					"Guardé el carbón por si venía un invierno malo. Tres nudos le hice al saco. Y vino el invierno malo, claro: el que montamos nosotros solitos por no gastarlo."
+					"¿Quién me ha hecho otro nudo en el saco?",
+					"@Maisha: Yo. Era para despertarte.",
+					"Pues está mal hecho. Los míos no se sueltan. Makaa, la carbonera.",
+					"Lo cerré por si venía un invierno malo. Y ha venido, claro. Toda la calle a oscuras y yo sentada encima del carbón. Anda que... Ayúdame a abrirlo, que ahora no puedo."
 				],
 				"marca": [
 					"makaa_hablado"
@@ -740,7 +749,7 @@
 			},
 			{
 				"lineas": [
-					"He abierto el saco. Los tres nudos. Me ha costado más que cargarlo."
+					"Ya he repartido medio saco. Cheche se ha llevado una paletada, se ha quemado y se ha ido dando saltos de alegría."
 				]
 			}
 		]
@@ -758,7 +767,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Con una esquirla de las de verdad, igual se anima a acabar la suya.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"La apoyo en la chapa, donde irían las dos puntas que faltan."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -774,8 +783,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Un herrero flaco, gris, con unas tenazas largas y una chapa de hojalata a medio cortar.",
-					"La chapa tiene dibujada con tiza la forma de una estrella de doce puntas. Le faltan dos.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"La chapa tiene dibujada con tiza una estrella de doce puntas. Le faltan dos. Y a él, una Esquirla de Estrella."
 				]
 			},
 			{
@@ -786,9 +794,10 @@
 					"bati_hablado"
 				],
 				"lineas": [
-					"Diez puntas. Me faltan dos. No me hables, que si me hablas me tuerzo.",
-					"...Vale, ya me he torcido. Bati, hojalatero. Hago las veletas, los faroles y, cuando me dejan, cosas bonitas.",
-					"Esta estrella era para la plaza. Dejé de cortarla cuando echaron las cadenas. ¿Para qué ponerle una estrella a una ciudad que le tiene miedo a la suya?"
+					"Diez puntas. Me faltan dos. No me hables, que me tuerzo.",
+					"@Maisha: Vale.",
+					"...Me he torcido. Bati, hojalatero. Faroles, veletas y, cuando me dejan, cosas bonitas.",
+					"Esta era para la plaza. La dejé a medias el día que pusieron las cadenas. Me pareció feo colgar una estrella justo encima de la que acabábamos de atar."
 				],
 				"marca": [
 					"bati_hablado"
@@ -796,7 +805,7 @@
 			},
 			{
 				"lineas": [
-					"Doce puntas. La he acabado. Ahora solo falta que me dejen colgarla."
+					"¡Doce puntas! Una está un poco torcida. Esa es la tuya."
 				]
 			}
 		]
@@ -813,8 +822,8 @@
 				},
 				"estilo": "pensamiento",
 				"lineas": [
-					"Esta esquirla sí que suena, bajito. A ver si la oye.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"Esta esquirla suena, muy bajito. A ver si la oye.",
+					"Le doy un toque contra el diapasón. Tin."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -830,8 +839,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Un afinador con una bufanda de color ámbar, gris, con un diapasón pequeño pegado a la oreja.",
-					"El diapasón no vibra. Pero él sigue escuchando.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"El diapasón no vibra, pero él sigue escuchando. Si le trajera una Esquirla de Estrella, tendría algo que oír."
 				]
 			},
 			{
@@ -842,9 +850,10 @@
 					"mlio_hablado"
 				],
 				"lineas": [
-					"Chsss. ...Ahí. ¿Lo oyes? Un la. Un poco bajo, pero un la.",
-					"Mlio. Afinador. Yo decía cuándo un yunque sonaba como tenía que sonar.",
-					"Un día no supe decir si el Gran Diapasón estaba afinado o no. Y me quedé escuchando, para estar seguro. Hasta hoy."
+					"Chsss. ¿Lo oyes? Un la. Está un pelín bajo.",
+					"@Maisha: No oigo nada.",
+					"¿Nada? Qué suerte. Soy Mlio, afino yunques, y yo lo oigo todo. Tus hojas. La gotera de la terraza alta. A Kokoto, contando.",
+					"Un día no supe decir si el Gran Diapasón estaba afinado. Me quedé a escucharlo un momentito más. Y ya ves tú, el momentito."
 				],
 				"marca": [
 					"mlio_hablado"
@@ -852,7 +861,7 @@
 			},
 			{
 				"lineas": [
-					"Está bajo. El grande. Medio tono. Pero no lo voy a decir muy alto, que bastante tiene."
+					"El grande está medio tono bajo. No se lo digas, que lleva mucho sin sonar y está sensible."
 				]
 			}
 		]
@@ -870,7 +879,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"La esquirla le late justo donde tiene la zarpa.",
-					"Le pongo la esquirla en la zarpa y se la cierro con cuidado."
+					"Se la pongo en la palma y me tapo los oídos. Por si acaso."
 				],
 				"entrega": {
 					"esquirla_estrella": 1
@@ -886,8 +895,7 @@
 				"estilo": "pensamiento",
 				"lineas": [
 					"Una afinadora con la boca entreabierta, gris, con un diapasón en una zarpa y la otra en el pecho.",
-					"Parece que iba a cantar y se quedó en la primera nota.",
-					"No tengo ninguna Esquirla de Estrella. Habrá que buscar."
+					"Parece que iba a cantar y se quedó en la primera nota. Otra que espera su Esquirla de Estrella. Tengo que encontrar más."
 				]
 			},
 			{
@@ -898,9 +906,10 @@
 					"sauti_hablado"
 				],
 				"lineas": [
-					"Laaaa... ¡Ay! Perdón. Perdón. ¿He gritado? Llevaba la nota dentro desde no sé cuándo.",
-					"Sauti. Yo cantaba la hora en la terraza alta, con los hornos. Una nota por horno.",
-					"Cuando se apagaron no supe con qué nota seguir. Y me la guardé. Las notas guardadas pesan una barbaridad, que lo sepas."
+					"¡LAAAAAA! ...Uy. ¿He gritado? Perdón. La tenía guardada desde no sé cuándo.",
+					"Soy Sauti. Canto la hora desde la terraza alta, una nota por horno. Se apagaron los hornos y no supe cuál tocaba.",
+					"@Maisha: ¿Y esa cuál era?",
+					"La de desayunar. Me muero de hambre."
 				],
 				"marca": [
 					"sauti_hablado"
@@ -908,7 +917,7 @@
 			},
 			{
 				"lineas": [
-					"Seis hornos, seis notas. Cuando ardan todos, las canto seguidas. Tápate los oídos."
+					"Cuando ardan los seis hornos, canto las seis notas seguidas. Avisa a Mlio. Que se vaya lejos."
 				]
 			}
 		]
@@ -995,12 +1004,13 @@
 					"kito_hablado"
 				],
 				"lineas": [
-					"...Ahí. ¿Lo oyes? Tiene una grieta dentro. Pequeñita. Si corto por aquí, se parte. Si corto por allí... ¡Ay! ¿Cuánto llevas ahí?",
-					"Kito. Tallo ámbar. Bueno, lo escucho. Tallar es lo de menos: cada trozo te dice por dónde quiere abrirse, si te callas lo bastante.",
-					"Y este no me lo decía. Me quedé esperando a estar segura. No quería estropearlo, ¿entiendes? Era el más bonito que había sacado nunca.",
-					"Has movido las agujas tú, ¿no? Se oye desde aquí. Bien hecho. Casi nadie mira la flecha antes.",
-					"Te abro la reja del Cruce. Detrás hay un desvío de tres: al sur, la Bóveda de las Geodas, que está a oscuras... dale un golpe a las geodas y verás. Al norte, un ramal muerto, que viene muy bien para lo que rueda.",
-					"Y al oeste, la Cámara del Ancla. Ahí engancharon la cadena. Y ahí metieron al Kifaru, para que nadie fuera a soltarla. No le pegues de frente. Es basalto. Que se pegue él."
+					"Chsss, que me lo está diciendo. Si corto por aquí, se parte. Si corto por allí... ¡AY! ¿Cuánto llevas ahí?",
+					"@Maisha: Un rato.",
+					"Kito. Tallo ámbar. Le hablo bajito hasta que me dice por dónde se abre. Con este no había manera, y es el más bonito que he sacado nunca. Me dio miedo meter la pata.",
+					"¿Las agujas las has movido tú? ¿Y miraste la flecha ANTES? Me caes bien. No la mira nadie.",
+					"Te abro la reja del Cruce. Al sur está la Bóveda de las Geodas, a oscuras: dales un golpe y verás. Al norte hay una vía muerta. Va muy bien cuando te persiguen.",
+					"@Maisha: ¿Quién me va a perseguir?",
+					"Al oeste engancharon la cadena, y metieron al Kifaru para que nadie la soltara. Es de basalto. Tú no le pegues de frente: deja que se pegue él."
 				],
 				"marca": [
 					"kito_hablado"
@@ -1011,14 +1021,14 @@
 					"kifaru_vencido"
 				],
 				"lineas": [
-					"Lo he oído caer desde aquí. Y luego la cadena. Suena distinto la mina sin ella, ¿a que sí? Más ancha.",
-					"He terminado el trozo. Al final quería abrirse por donde yo pensaba el primer día. Qué tonta."
+					"¡Se ha caído la cadena! Casi se me cae a mí la lupa. ¿Y el Kifaru? ¿Está bien? ...Vale. Luego le llevo agua.",
+					"Y he terminado el trozo. Quería abrirse justo por donde yo dije el primer día. ¡El primer día! No se lo cuentes a nadie."
 				]
 			},
 			{
 				"lineas": [
-					"Al Kifaru no le hagas caso al cuerno: mírale los pies. Escarba antes de embestir, siempre.",
-					"Y si ves un pilar entre él y tú, no te muevas de detrás hasta el último momento. O lánzale una vagoneta. Las vagonetas no dudan."
+					"Al Kifaru no le mires el cuerno, mírale los pies. Escarba antes de embestir.",
+					"Ponte detrás de un pilar y quítate en el último momento. O suéltale una vagoneta. Pero mira la flecha, ¿eh?"
 				]
 			}
 		]
@@ -1119,13 +1129,15 @@
 					"moto_hablado"
 				],
 				"lineas": [
-					"...¡ARRIBA! ¡Arriba esa carga! ...¿Qué carga? ¿Dónde está mi cuadrilla?",
-					"Moto. Gruista mayor. Yo movía el hierro de un lado a otro de este lago sin que se me cayera ni un tornillo. Ni uno, en cuarenta años.",
-					"Hasta que pensé: ¿y el día que se me caiga? Y me quedé con la orden en la boca. Una grúa parada no deja caer nada, eso es verdad. Tampoco levanta.",
-					"Tú has cruzado a pulso de manivela, que es como cruzan los aprendices. Ven, que te enseño cómo se hace de verdad.",
-					"El hierro de aquí es de la estrella, y la estrella tira. Tú solo tienes que tirar con ella. Pon el cetro así, y llama. ...¡Eso! ¿Has visto cómo ha temblado la barcaza?",
-					"Lo que está quieto, viene: las barcazas, los bloques, hasta esos bichos de la cresta, que se enfrían en cuanto tocan piedra. Y si te subes al hierro y llamas, el hierro se va y te lleva.",
-					"Y una cosa más, que te va a hacer falta al fondo: a lo que ya viene hacia ti, el pulso le dice que no. Se da la vuelta. Acuérdate cuando veas las tenazas."
+					"¡ARRIBA ESA CARGA! ...¿Qué carga? ¿Y mi cuadrilla?",
+					"Moto. Gruista mayor. Cuarenta años moviendo hierro por este lago, y no se me ha caído ni un tornillo.",
+					"Hasta que pensé: ¿y el día que se me caiga? Y ahí me quedé, con el «arriba» en la boca. No se me ha caído nada más, eso es verdad.",
+					"@Maisha: Yo he cruzado con la manivela.",
+					"¿Con la manivela? ¡Como los aprendices! Ven aquí. El hierro de este lago es de la estrella, y la estrella tira. Pon el cetro así y llama.",
+					"¿Has visto? Lo que está quieto, viene: barcazas, bloques y hasta esos bichos de la cresta, que en cuanto tocan piedra se enfrían. Y si llamas con los pies en el hierro, te lleva él a ti.",
+					"Y a lo que ya viene lanzado hacia ti, el pulso le dice que no y se da la vuelta. Acuérdate de eso cuando veas las tenazas.",
+					"@Maisha: ¿Qué tenazas?",
+					"Tú acuérdate."
 				],
 				"marca": [
 					"moto_hablado",
@@ -1137,14 +1149,14 @@
 					"nyundo_vencido"
 				],
 				"lineas": [
-					"Lo he visto desde aquí. Su propia tenaza, en todo el peto. Cuarenta años engrasándole los codos y nunca pensé que le vería agachar la cabeza.",
-					"Mañana pongo a andar la grúa grande. Si se me cae algo, pues se cae. Se recoge y ya está."
+					"¡Con su propia tenaza! ¡En todo el peto! Cuarenta años engrasándole los codos y es la primera vez que lo veo descansar.",
+					"Mañana arranco la grúa grande. Si se me cae algo, gritaré «¡va!». Para eso se inventó."
 				]
 			},
 			{
 				"lineas": [
-					"En la Plataforma de los Imanes hay dos bloques y dos placas. Bloque en placa, compuerta arriba. No tiene más ciencia, pero hay que ponerse en el sitio antes de llamar.",
-					"Y en la Gran Fragua está Nyundo. Lo hicimos nosotros, para forjar las cadenas. Luego le mandamos guardar una. Es obediente. Ese es el problema."
+					"En la Plataforma de los Imanes hay dos bloques y dos placas. Bloque en placa, compuerta arriba. Colócate bien antes de llamar, que el hierro viene derecho y no pide permiso.",
+					"En la Gran Fragua está Nyundo. Lo construimos para forjar las cadenas, y luego le dijimos que guardara una. Y ahí sigue. Nadie le ha dicho que pare."
 				]
 			}
 		]
@@ -1258,13 +1270,15 @@
 					"pigo_hablado"
 				],
 				"lineas": [
-					"...medio tono. Está medio tono baja. No, espera. ¿Quién ha...? Ah. Tú. No grites, por favor. Aquí arriba se oye todo.",
-					"Pigo. Afino las campanas de la Aguja. Y los monolitos, que son campanas que no saben que lo son.",
-					"Hace mucho di una nota mal. Una sola. Se rajó un puente entero, con gente a punto de cruzar. No pasó nada. Pero pudo. Y desde entonces prefiero no tocar.",
-					"Tú les has dado un campanazo a los de la Base, ¿a que sí? A lo bruto. Se oía desde aquí. Sirve, pero dura lo que dura un susto.",
-					"Así no se hace. Al monolito no se le pega: se le da la nota, y él la sigue cantando solo. Sujeta el cetro flojo, como si fuera un pájaro. Y deja salir el aire... Eso es.",
-					"¿Lo has oído? Y si hay otro cerca, se le pega la nota. Y a ese, otro. Cada vez más bajito: a la tercera ya no pasa de ahí. Con tres bien puestos se cruza el puente alto.",
-					"El cristal aguanta donde suena y ni un paso más allá. Los peñascos acuden al que canta. Y a los Popo... a los Popo les sienta fatal que les contesten."
+					"...medio tono. Está medio tono baja. ¿Quién ha...? Ah. No grites.",
+					"@Maisha: No he dicho nada.",
+					"Has pisado. Aquí arriba se oye todo. Soy Pigo. Afino las campanas de la Aguja, y los monolitos, que también son campanas, pero no se lo ha dicho nadie.",
+					"Una vez di mal una nota y se rajó un puente. Había gente a punto de cruzar. No se cayó nadie. Lo tengo apuntado y lo leo todos los días. No se cayó nadie.",
+					"@Maisha: Tu campanilla me ha sonado bien.",
+					"...Sigue medio tono baja. Pero gracias.",
+					"Tú les has pegado un cabezazo a los de la Base. Lo he notado en las muelas. Así no. Sujeta el cetro flojo, como si fuera un pájaro, y deja salir el aire... Eso es.",
+					"El monolito se queda cantando, y si tiene otro cerca, se lo pega. Hasta tres, cada vez más bajito. Donde suena, el cristal aguanta. Donde no suena, no pises.",
+					"Los peñascos van hacia quien canta. Y a los Popo no les gusta que les contesten. En eso los entiendo."
 				],
 				"marca": [
 					"pigo_hablado",
@@ -1276,14 +1290,14 @@
 					"kipanga_vencido"
 				],
 				"lineas": [
-					"Lo he oído posarse. Y luego, silencio. Pero del bueno: del que hay entre dos notas.",
-					"Voy a afinar el puente alto. Le falta medio tono desde hace años. Hoy me atrevo."
+					"Se ha posado. Escucha qué silencio. Este sí me gusta.",
+					"Voy a afinar el puente alto. Hace años que le falta medio tono. ¿Te quedas? No tienes que hacer nada. Solo quedarte ahí."
 				]
 			},
 			{
 				"lineas": [
-					"Arriba, en el Nido, anida Kipanga. Vino con la estrella, dicen. No le des la nota a él: dásela a los monolitos y espera a que pase por encima.",
-					"Y si clava una pluma junto a un monolito, rómpela. Zumban. Desafinan todo lo que tocan. No lo soporto."
+					"En el Nido está Kipanga. Dicen que vino con la estrella. La nota no se la des a él: dásela a los monolitos y espera a que pase por encima.",
+					"Si clava una pluma al lado de uno, rómpela. Zumban. Y desafinan. No sé qué me molesta más."
 				]
 			}
 		]
@@ -1371,8 +1385,8 @@
 					"asterhaul_libre"
 				],
 				"lineas": [
-					"Me quedo un rato más aquí. Con ella. Que no se sienta sola otra vez.",
-					"Luego te alcanzo. Esta vez sí: detrás de ti."
+					"Me quedo un rato con ella. Le estoy contando lo de los cangrejos. Hay más que la última vez.",
+					"Luego te alcanzo. Voy detrás de ti. Esta vez hasta yo me lo creo."
 				]
 			},
 			{
@@ -1380,10 +1394,12 @@
 					"mauti_nucleo_hablado"
 				],
 				"lineas": [
-					"Te estaba esperando. ¿Lo oyes? Es más fuerte aquí abajo. No es un ruido: es un pulso, como el de un pecho.",
-					"He intentado pasar sola a la primera sala. Sin ti. Otra vez. Y la puerta no se ha movido. Me parece que no me estaba esperando a mí.",
-					"Hay tres salas, Maisha. Una para cada cosa que te han enseñado aquí. Empieza por la del oeste. Yo me quedo aquí, escuchando.",
-					"Y cuando llegues al fondo... no le pegues de primeras. Escúchalo antes. Prométemelo."
+					"Trescientos nueve escalones. Te estaba esperando.",
+					"@Maisha: ¿No has entrado?",
+					"Lo he intentado. Sí, sin ti. Sí, otra vez. La puerta ni se ha movido, así que hoy no ha hecho falta rescatarme.",
+					"Hay tres salas, una por cada cosa que te han enseñado aquí. Empieza por la del oeste.",
+					"Y cuando llegues al fondo, no le pegues de primeras. Llevo un rato escuchándola y no me suena a enfado. ¿Me lo prometes?",
+					"@Maisha: Te lo prometo."
 				],
 				"marca": [
 					"mauti_nucleo_hablado"
@@ -1391,8 +1407,8 @@
 			},
 			{
 				"lineas": [
-					"Empujar, llamar, cantar. Una cosa en cada sala.",
-					"Cuando estén los tres sellos encendidos, la puerta del medio se abre. Ahí es."
+					"Empujar, llamar y cantar. Una cosa en cada sala. Con los tres sellos encendidos se abre la puerta de en medio.",
+					"Yo no me muevo de aquí. ¿Ves? Voy aprendiendo."
 				]
 			}
 		]
@@ -1428,10 +1444,11 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Ya está. Ya está, ya está. Shhh.",
-					"No estaba enfadada, Maisha. Tenía miedo. La encadenaron por si latía demasiado fuerte... y ella latía más fuerte para que alguien la oyera.",
-					"La semilla mayor. Cayó antes que tú. Antes que todo. Y se ha pasado siglos aquí abajo, sola, esperando a que alguien bajara a escucharla.",
-					"Pon la mano. Yo pongo la mía. Sin prisa. Que note que no vamos a irnos."
+					"Hola. Hola, tú. ¿Te hemos asustado?",
+					"@Maisha: Latía cada vez más fuerte.",
+					"Es que no bajaba nadie. Yo me volví de piedra, que hace menos ruido, pero viene a ser lo mismo.",
+					"Es una semilla, Maisha. Llegó antes que tú y que yo, y se ha pasado todo este tiempo aquí abajo, oyéndonos andar por encima.",
+					"Pon la mano. Yo pongo la mía. No tenemos ninguna prisa."
 				]
 			}
 		]
