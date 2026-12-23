@@ -689,7 +689,7 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Qué | Decisión |
 | --- | --- |
 | Por qué | A Iam le sonaban robóticos: todos con el mismo molde, explicando la historia en orden y cerrando con una frase bonita. La historia no cambia. |
-| **Maisha habla** | Contesta en voz alta, con frases cortas. Antes solo pensaba. Pendiente de que Iam lo confirme al jugar. |
+| **Maisha habla** | Contesta en voz alta, con frases cortas. Antes solo pensaba. **Confirmado por Iam (2026-12-23).** |
 | Manías | Cada personaje tiene la suya: Mauti lo cuenta todo y dice que ha llegado antes; Korongo susurra; Sungura no para; Corteza da las gracias una sola vez. |
 | Se conocen | Kasia y Bata se pican, Nungu le debe tres semanas a Corteza, Shamba y Kalamu se escribían cartas, Pino presume del ciervo. Seis charlas nuevas. |
 | «Mi abuela decía» | Solo Shamba, Mdiria y Ndoto (y el abuelo de Bata, por la trama). |
