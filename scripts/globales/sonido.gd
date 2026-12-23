@@ -69,7 +69,7 @@ const VOLUMEN := {
 	"rana_croa": -6.0, "rana_salta": -7.0, "rana_cae": -4.0,
 	"murcielago_chillido": -6.0, "murcielago_grito": -3.0, "onda_rebota": -5.0, "murcielago_mareo": -5.0,
 	"murcielago_aleteo": -8.0, "bundi_ulula": -4.0, "bundi_conjura": -5.0, "bundi_lanza": -5.0, "bundi_esfuma": -6.0,
-	"orbe_rebota": -3.0, "buibui_invoca": -4.0, "mende_corre": -10.0, "mende_muere": -6.0, "rango_nuevo": -3.0, "cencerro": -5.0, "escala_tramo": -5.0,
+	"orbe_rebota": -3.0, "buibui_invoca": -4.0, "mende_corre": -10.0, "mende_muere": -6.0, "rango_nuevo": -3.0, "cencerro": -5.0, "balido": -9.0, "escala_tramo": -5.0,
 	"kambare_ruge": -2.0, "kambare_salta": -3.0, "kambare_cae": -2.0, "kambare_escupe": -4.0, "kambare_dolor": -2.0,
 	"kambare_vencido": -2.0, "cangrejo_chasca": -6.0, "cangrejo_vuelca": -4.0,
 	"guardian_brama": -2.0, "guardian_carga": -2.0, "mascara_cruje": -3.0, "mascara_rompe": -2.0,

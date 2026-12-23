@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4svdykg2fmf4"
-path="res://.godot/imported/cencerro_n.png-1729632f3b6243ac3a3472d0d334f544.ctex"
+uid="uid://bqpiu3nvq2t5p"
+path="res://.godot/imported/muro_corral_n.png-72e6844a169e5d0c089492c61483ad75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/mundos/raiz/objetos/cencerro_n.png"
-dest_files=["res://.godot/imported/cencerro_n.png-1729632f3b6243ac3a3472d0d334f544.ctex"]
+source_file="res://arte/mundos/raiz/canada/muro_corral_n.png"
+dest_files=["res://.godot/imported/muro_corral_n.png-72e6844a169e5d0c089492c61483ad75.ctex"]
 
 [params]
 

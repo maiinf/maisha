@@ -121,7 +121,7 @@ const CAMPAMENTOS := {
 	"korongo": ["res://arte/mundos/raiz/pasarelas/palafito.png", Vector2(88, 12), "pasarelas_palafito", 46.0, false],
 	"fuko": ["res://arte/mundos/raiz/camino/madriguera.png", Vector2(96, 14), "camino_madriguera", 50.0, false],
 	"sungura": ["res://arte/mundos/raiz/senda/horreo.png", Vector2(84, 12), "senda_horreo", 46.0, false],
-	"mbuzi": ["res://arte/mundos/raiz/canada/aprisco.png", Vector2(124, 20), "canada_aprisco", 56.0, false],
+	"mbuzi": ["res://arte/mundos/raiz/canada/aprisco.png", Vector2(72, 20), "canada_aprisco", 56.0, false],
 	"kasia": ["res://arte/mundos/raiz/orilla/casa_barcas.png", Vector2(100, 14), "orilla_casa_barcas", 54.0, false],
 	"bata": ["res://arte/mundos/raiz/embarcadero/casa_bata.png", Vector2(60, 12), "embarcadero_casa_bata", 46.0, false],
 }

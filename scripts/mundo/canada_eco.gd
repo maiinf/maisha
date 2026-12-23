@@ -2,14 +2,14 @@ extends "res://scripts/mundo/escena_mundo.gd"
 ## CAÑADA DEL ECO: el camino del Bosque Cobrizo al Lago Espejo (el quinto de los caminos de Raíz).
 ## Una garganta entre dos paredes de peña, con mesetas de hierba encima; un arroyo baja hacia el lago y el camino
 ## lo cruza por un puentecito y un vado. MBUZI, la cabra montés pastora, vive en su aprisco del norte (encargo:
-## tres cencerros que el eco esparció; al devolverlos descuelga la ESCALA DE CUERDA hasta la cornisa del quinto
-## ECO PERDIDO). Una zona corrupta en el ensanche del sur y un secreto tras un matorral al noroeste.
+## llevarle sus doce cabras al corral, ver canada/cabras.gd; después descuelga la ESCALA DE CUERDA hasta la cornisa del
+## quinto ECO PERDIDO). Una zona corrupta en el ensanche del sur y un secreto tras un matorral al noroeste.
 ## Al oeste, el paso al Lago Espejo (aún cerrado).
 
 const CHARLA_SCRIPT := preload("res://scripts/mundo/charla.gd")
 const PEDREGAL := preload("res://scripts/mundo/canada/pedregal.gd")
 const CABRAS := preload("res://scripts/mundo/canada/cabras.gd")
-const APRISCO := Vector2i(40, 7)          # la casilla del aprisco («{» en el mapa)
+const CORRAL := preload("res://scripts/mundo/canada/corral.gd")
 
 
 func _ready() -> void:
@@ -48,19 +48,14 @@ func _al_purgar_region() -> void:
 	_hud.mostrar_mensaje("¡La Cañada del Eco vuelve a sonar a agua y a viento!")
 
 
-## Las doce cabras: arriba, en el borde de la meseta del norte (sobre la cara de la peña), repartidas a lo largo de
-## la cañada; y su corral, junto al aprisco
+## Las doce cabras, sueltas por el prado en tres grupos (Tumbo, la última, sola y mirando), y su corral, junto a la casa
 func _poner_cabras(filas: PackedStringArray) -> void:
+	var corral: Node2D = CORRAL.new()
+	corral.name = "Corral"
+	$Entidades.add_child(corral)
 	var cabras: Node2D = CABRAS.new()
 	cabras.name = "Cabras"
-	for x in [14, 22, 27, 33, 47, 52, 58, 63, 70, 76, 90, 96]:
-		var y := 0
-		while y < filas.size() - 1 and filas[y + 1][x] == "0":
-			y += 1
-		# (y es la última casilla de peña sobre el fondo: el borde de la meseta queda unas casillas más arriba)
-		cabras.arriba.append(Vector2(x, maxi(1, y - 3)) * 16.0 + Vector2(8, 12))
-	var pie := Vector2(APRISCO) * 16.0 + Vector2(8, 14)
-	cabras.corral = Rect2(pie + Vector2(4, -26), Vector2(38, 18))
+	cabras.filas = filas
+	cabras.casillas.assign([Vector2(27, 12), Vector2(29, 14), Vector2(31, 11), Vector2(54, 11), Vector2(56, 14), Vector2(52, 16),
+		Vector2(58, 16), Vector2(64, 16), Vector2(66, 18), Vector2(68, 16), Vector2(63, 19), Vector2(53, 9)])
 	$Entidades.add_child(cabras)
-	get_tree().get_first_node_in_group("corrupcion").aplicar_a(cabras)
-

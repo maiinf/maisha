@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp04or6hqetpi"
-path="res://.godot/imported/cencerro.png-83fe6af9c33dac89a91a294eadc49524.ctex"
+uid="uid://ddxodo48drv1r"
+path="res://.godot/imported/portillo.png-0ac2630d56b2fcdca8588a58afa5c85a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/mundos/raiz/objetos/cencerro.png"
-dest_files=["res://.godot/imported/cencerro.png-83fe6af9c33dac89a91a294eadc49524.ctex"]
+source_file="res://arte/mundos/raiz/canada/portillo.png"
+dest_files=["res://.godot/imported/portillo.png-0ac2630d56b2fcdca8588a58afa5c85a.ctex"]
 
 [params]
 

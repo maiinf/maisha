@@ -1677,26 +1677,23 @@
 				],
 				"lineas": [
 					"¡Eh, lucecita! Pisa más flojo, que aquí la peña lo repite todo y llevo dos noches sin dormir.",
-					"Soy Mbuzi. Tengo doce cabras y ahora mismo no tengo ninguna. ¿Ves eso que mastica allí arriba? Es Tumbo. Me está mirando. Lo hace a propósito.",
-					"@Maisha: ¿Por qué no bajan?",
-					"Con lo gris, la peña empezó a devolver los ruidos torcidos y se asustaron. Yo las llamo con tres cencerros, y corriendo detrás de ellas perdí los tres. Un desastre.",
-					"Uno, en el vado del oeste. Otro, al pie de la pared sur, cerca del bosque. Y el rajado, en esa mancha que huele a hierro.",
-					"Tráemelos y te descuelgo la escala de la cornisa. Arriba hay una piedra que habla sola. A mí me ha contado lo mismo cuarenta veces, pero a ti te pillará de nuevas."
+					"Soy Mbuzi. Tengo doce cabras y un corral vacío.",
+					"@Maisha: ¿Se han escapado?",
+					"Con lo gris, la peña empezó a devolver los ruidos torcidos. Se asustaron y saltaron el muro. Y a mí las rodillas ya no me dan para ir detrás.",
+					"Pero de ti huyen, que no te conocen. ¡Pues eso es lo que hace falta! Te pones detrás, andas despacio y ellas solas tiran para el corral.",
+					"Sin correr y sin golpes, ¿eh? Que la peña lo repite y sale cada una por un lado.",
+					"La negra es Tumbo. Me está mirando. Lo hace a propósito.",
+					"Mételas y te descuelgo la escala de la cornisa. Arriba hay una piedra que habla sola. A mí me ha contado lo mismo cuarenta veces, pero a ti te pillará de nuevas."
 				]
 			},
 			{
 				"si": [
-					"encargo_mbuzi"
+					"encargo_mbuzi",
+					"cabras_dentro"
 				],
 				"no": [
 					"mbuzi_cencerros"
 				],
-				"tiene": {
-					"cencerro": 3
-				},
-				"entrega": {
-					"cencerro": 3
-				},
 				"marca": [
 					"mbuzi_cencerros",
 					"escala_descolgada/canada_eco"
@@ -1705,8 +1702,10 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"Clonc, clinc... clan. ¡Esos son! El rajado suena a olla vieja. Me encanta.",
-					"A ver el grave. ¡Clooonc! ...Mira a Tumbo. Mira cómo hace que no lo ha oído.",
+					"Diez, once... y doce. ¿Y Tumbo? ¿Cómo has metido a Tumbo?",
+					"@Maisha: No le he hecho caso.",
+					"...",
+					"Cuarenta años de pastora. Cuarenta. Y era eso.",
 					"Ten, dos cuencos de sopa con leche de cabra. Y voy a por la escala."
 				],
 				"despues": [
@@ -1717,14 +1716,30 @@
 			},
 			{
 				"si": [
+					"encargo_mbuzi",
+					"cabras_once"
+				],
+				"no": [
+					"mbuzi_cencerros"
+				],
+				"lineas": [
+					"Once. Falta quien tú y yo sabemos.",
+					"Si miras a Tumbo, se planta. Si vas detrás, se va más lejos. Es llevar la contraria por deporte.",
+					"@Maisha: ¿Y si no la miro?",
+					"Mmm. Pues eso no lo he probado. Siempre me enfado antes."
+				]
+			},
+			{
+				"si": [
 					"encargo_mbuzi"
 				],
 				"no": [
 					"mbuzi_cencerros"
 				],
 				"lineas": [
-					"{cencerro} de tres. Tumbo te está mirando, que lo sepas.",
-					"Vado del oeste, pared sur y la mancha gris. Y si un murciélago se para en el aire con las alas abiertas, quítate de delante."
+					"¡Despacio! Tú detrás y ellas delante. Si echas a correr, acaban en el lago.",
+					"Tres o cuatro juntas van mejor que una. Una sola se lo piensa demasiado. Y Tumbo, para el final.",
+					"Al sur no bajes sin mirar, que en la mancha hay murciélagos. Si uno se para en el aire con las alas abiertas, quítate de delante."
 				]
 			},
 			{
@@ -1739,18 +1754,9 @@
 				]
 			},
 			{
-				"si": [
-					"mbuzi_cencerros"
-				],
 				"lineas": [
-					"¡Ya bajan! Van por la mitad. La negra, la última, es Tumbo. Se para en cada piedra a ver si me enfado.",
+					"Todas dentro. Tumbo está en medio, con cara de que ha sido idea suya.",
 					"La escala está al norte, pasado el puentecito. El lago, al oeste, al final de la cañada. ¡Tumbo! ¡Que te estoy viendo!"
-				]
-			},
-			{
-				"lineas": [
-					"La escala está al norte, pasado el puentecito. Pero sin mis cencerros no te la bajo, que la cuerda es mía.",
-					"Y no corras, que luego la peña no para de repetirlo."
 				]
 			}
 		]
@@ -1772,9 +1778,18 @@
 		"estilo": "pensamiento",
 		"conversaciones": [
 			{
+				"no": [
+					"mbuzi_cencerros"
+				],
 				"lineas": [
 					"Una cabaña de piedra con tejado de lajas y un cayado colgado junto a la puerta. Dentro brilla un candil.",
 					"En el corral, el pesebre está lleno de heno... pero no hay ni una cabra."
+				]
+			},
+			{
+				"lineas": [
+					"Una cabaña de piedra con tejado de lajas y un cayado colgado junto a la puerta. Dentro brilla un candil.",
+					"En el corral, doce cabras comen heno. Once, en realidad. La negra me mira."
 				]
 			}
 		]

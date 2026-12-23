@@ -1556,6 +1556,18 @@ def cencerro():
     return reverb(p.entera(), 1.6, 0.3)
 
 
+def balido():
+    """Una cabra que se queja: un «beee» nasal que tiembla deprisa y cae al final."""
+    d = 0.55
+    u = np.linspace(0, 1, _n(d))
+    f = 430 * (1 + 0.10 * np.minimum(u * 8, 1) - 0.14 * u ** 2) * (1 + 0.035 * np.sin(2 * np.pi * 11 * u * d))
+    voz = sierra(f, d, 14) * (0.65 + 0.35 * np.sin(2 * np.pi * 11 * u * d))
+    x = paso_banda(voz, 700, 1500) + 0.6 * paso_banda(voz, 2100, 3200) + 0.25 * voz
+    p = Pista(1.0)
+    p.poner(x * adsr(_n(d), 0.03, 0.08, 0.8, 0.18) * 0.6, 0.0)
+    return reverb(p.entera(), 1.0, 0.22)
+
+
 def escala_tramo():
     """Un tramo de la escala de cuerda que se desenrolla: el zumbido de la cuerda y el peldaño que golpea la roca."""
     p = Pista(0.5)
@@ -3494,7 +3506,7 @@ EFECTOS = {
     "murcielago_aleteo": (murcielago_aleteo, 0.5),
     "bundi_ulula": (bundi_ulula, 0.55), "bundi_conjura": (bundi_conjura, 0.5), "bundi_lanza": (bundi_lanza, 0.5),
     "bundi_esfuma": (bundi_esfuma, 0.5), "orbe_rebota": (orbe_rebota, 0.55), "buibui_invoca": (buibui_invoca, 0.5),
-    "mende_corre": (mende_corre, 0.35), "mende_muere": (mende_muere, 0.45), "rango_nuevo": (rango_nuevo, 0.6), "cencerro": (cencerro, 0.6), "escala_tramo": (escala_tramo, 0.6),
+    "mende_corre": (mende_corre, 0.35), "mende_muere": (mende_muere, 0.45), "rango_nuevo": (rango_nuevo, 0.6), "cencerro": (cencerro, 0.6), "balido": (balido, 0.5), "escala_tramo": (escala_tramo, 0.6),
     "kambare_ruge": (kambare_ruge, 0.85), "kambare_salta": (kambare_salta, 0.7), "kambare_cae": (kambare_cae, 0.9),
     "kambare_escupe": (kambare_escupe, 0.65), "kambare_dolor": (kambare_dolor, 0.8), "kambare_vencido": (kambare_vencido, 0.85),
     "raiz_ronca": (raiz_ronca, 0.7), "raiz_despierta": (raiz_despierta, 0.8), "raiz_azota": (raiz_azota, 0.9),

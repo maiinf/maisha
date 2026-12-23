@@ -1148,11 +1148,11 @@
 			]
 		},
 		{
-			"id": "cencerros_mbuzi",
+			"id": "cabras_mbuzi",
 			"tipo": "encargo",
-			"titulo": "Los cencerros de Mbuzi",
+			"titulo": "Las cabras de Mbuzi",
 			"quien": "mbuzi",
-			"texto": "Mbuzi, una cabra montés pastora de la Cañada del Eco, llamaba a su rebaño con tres cencerros. El eco de la peña los esparció por toda la cañada.",
+			"texto": "Las doce cabras de Mbuzi, pastora de la Cañada del Eco, se han escapado del corral. Huyen de quien no conocen: hay que ponerse detrás y andar despacio. Tumbo, la negra, va a lo suyo.",
 			"aparece": [
 				"encargo_mbuzi"
 			],
@@ -1162,20 +1162,31 @@
 			"premio": "La escala de la cornisa y dos sopas",
 			"pasos": [
 				{
-					"texto": "Busca los cencerros de Mbuzi ({n}/{total})",
-					"objeto": {
-						"cencerro": 3
+					"texto": "Lleva las cabras al corral, sin correr ({n}/{total})",
+					"cuenta": {
+						"prefijo": "cabra/",
+						"total": 11
 					},
-					"hecho_tambien": [
-						"mbuzi_cencerros"
+					"hecho": [
+						"cabras_once"
 					],
 					"ir": {
 						"escena": "canada_eco",
-						"buscar": "grupo:recogibles"
+						"buscar": "grupo:cabras_sueltas"
 					}
 				},
 				{
-					"texto": "Llévale los cencerros a Mbuzi",
+					"texto": "Falta Tumbo: si la miras, se planta",
+					"hecho": [
+						"cabras_dentro"
+					],
+					"ir": {
+						"escena": "canada_eco",
+						"buscar": "grupo:cabras_sueltas"
+					}
+				},
+				{
+					"texto": "Díselo a Mbuzi",
 					"hecho": [
 						"mbuzi_cencerros"
 					],

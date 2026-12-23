@@ -8,17 +8,16 @@ Genera:
   arte/mundos/raiz/canada/pedregal.png   8 × 16×16   el decorado del fondo de la garganta: grava, piedrecitas, una
                                                      losa, matojo seco, tomillo en flor, flor de roca, ramitas y una
                                                      mata de hierba verde
-  arte/mundos/raiz/canada/cabras.png     8 × 18×16   las cabras de Mbuzi: blanca (pastando, andando ×2, mirando) y
-                                                     Tumbo, la negra (lo mismo)
-  arte/mundos/raiz/canada/aprisco.png    96×80       la casa de Mbuzi, la cabra montés pastora: una cabaña de piedra
-                                                     seca con tejado de lajas, puerta de tablas y un cayado colgado;
-                                                     al lado, el pesebre de heno tras el murete de piedra del
-                                                     corral, con su portillo de palos
+  arte/mundos/raiz/canada/cabras.png     6×4 × 30×26 las cabras de Mbuzi: tres pelajes y Tumbo, la negra, por filas
+                                         (pastando, andando ×4, mirando)
+  arte/mundos/raiz/canada/muro_corral.png 4 × 16×20  el muro de piedra seca del corral; portillo, pesebre, abrevadero y
+                                         suelo_corral van cada uno en su archivo
+  arte/mundos/raiz/canada/aprisco.png    96×130      la casa de Mbuzi, la cabra montés pastora: una cabaña de piedra
+                                                     seca con tejado de lajas, puerta de tablas y un cayado colgado
   arte/mundos/raiz/canada/escala.png     3 × 16×16   la ESCALA DE CUERDA de la cornisa: 0 enrollada arriba (cerrada),
                                                      1 un tramo colgando, 2 el último tramo (con las puntas de cuerda)
   arte/mundos/raiz/canada/murcielago.png 6 × 24×20   el MURCIÉLAGO DE ECO (enemigo): colgado, alas arriba, alas abajo,
                                                      gritando, aturdido en el suelo y golpeado (blanco en el juego)
-  arte/mundos/raiz/objetos/cencerro.png  2 × 12×12   un cencerro de Mbuzi
   y su icono (16×16) en arte/interfaz/objetos.png (el 23.º)
 """
 import os
@@ -43,38 +42,16 @@ CUERDA = ["#3a2a18", "#5c4428", "#80643c", "#a48656", "#c4a874"]
 
 
 def aprisco():
-    """El aprisco de Mbuzi (144×112, la base en el centro de abajo): una cabaña de piedra seca con tejado de lajas,
-    la chimenea con humo, una ventana con un candil, el cayado y los cencerros junto a la puerta y un queso curándose
-    en un estante; a la derecha, el corral: murete de piedra, el pesebre lleno de heno, el abrevadero y el portillo."""
+    """El aprisco de Mbuzi (96×130, la base en el centro de abajo): una cabaña de piedra seca con tejado de lajas, la
+    chimenea con humo, una ventana con un candil, el cayado y los cencerros junto a la puerta y un queso curándose en un
+    estante. El corral va aparte, pieza a pieza (muro, portillo, pesebre...), para que las cabras quepan dentro."""
     import pintar_aldea as pa
     W, H = 144, 112
     lz = pa._lienzo(W, H, 18, 161)
     suelo = 108
     LUZ_ = (-0.6, -0.7, 0.5)
     PIEDRA_S = ["#2a2c30", "#3f434a", "#565b63", "#70767e", "#8b9198", "#a8adb2", "#c4c8cb"]
-    lz.pintar(lz.desenfocar(lz.elipse(66, suelo, 66, 5), 2), "#0e0c0a", 0.45)
-    # el corral, detrás a la derecha: el suelo pisado y el murete de piedra seca
-    corral = lz.elipse(108, 92, 34, 14)
-    lz.pintar(corral, rampa(["#4a4030", "#6a5a40", "#8a7a58"], lz.ruido(2, 2, semilla=163)))
-    muro = np.clip(lz.elipse(108, 92, 36, 16) - lz.elipse(108, 92, 32, 12.5), 0, 1) * (lz.y > 80)
-    muro = np.maximum(muro, np.clip(lz.elipse(108, 92, 36, 16) - lz.elipse(108, 92, 32, 12.5), 0, 1) * (lz.x > 130))
-    lz.pintar(lz.desenfocar(muro, 0.8) * (1 - muro), "#14120e", 0.5)
-    lz.sombrear(muro, PIEDRA_S[1:], 1.5, LUZ_, textura=(lz.ruido(0.6, 2, semilla=164) > 0.45) * 1.0, fuerza_tex=0.45)
-    # el portillo de palos (abierto)
-    for k in range(4):
-        lz.sombrear(lz.trazo([(80 + k * 3, 100 - k * 1.5), (80 + k * 3, 91 - k * 1.5)], 0.9), MADERA[2:], 0.4, LUZ_)
-    lz.sombrear(lz.trazo([(79, 93), (90, 88)], 0.8) + lz.trazo([(79, 99), (90, 94)], 0.8), MADERA[2:], 0.4, LUZ_)
-    # el pesebre con heno y el abrevadero
-    pes = lz.poligono([(100, 84), (126, 84), (124, 92), (102, 92)])
-    lz.sombrear(pes, MADERA[1:], 1.5, LUZ_, textura=pa.vetas(lz, 0.5, 9), fuerza_tex=0.4)
-    heno = lz.elipse(113, 83, 13, 4)
-    lz.sombrear(heno, HENO, 2, LUZ_, textura=pa.vetas(lz, 0.4, 9, False), fuerza_tex=0.5)
-    for k in range(8):
-        lz.pintar(lz.trazo([(102 + k * 3, 82), (101 + k * 3.2, 78 - k % 3)], 0.3), HENO[5])
-    abr = lz.poligono([(112, 100), (132, 100), (130, 106), (114, 106)])
-    lz.sombrear(abr, PIEDRA_S[1:], 1.2, LUZ_)
-    lz.pintar(lz.elipse(122, 100.6, 9, 1.4), "#4a8a9a")
-    lz.pintar(lz.elipse(119, 100.4, 3, 0.5), "#c8f0f0")
+    lz.pintar(lz.desenfocar(lz.elipse(47, suelo, 44, 5), 2), "#0e0c0a", 0.45)
     # la cabaña de piedra seca (a la izquierda)
     frente = pa.rect(lz, 16, 56, 70, suelo)
     pa.piedras(lz, frente, tam=4.4, semilla=165, luz=LUZ_, mortero="#22201c", rampa_p=PIEDRA_S)
@@ -121,8 +98,100 @@ def aprisco():
     for k in range(5):
         lz.sombrear(lz.elipse(9 + (k % 3) * 3.4, suelo - 2 - (k // 3) * 3, 2, 1.6), CUERDA[1:], 0.5, LUZ_)
     flores(lz, 10, (2, suelo - 4, 30, suelo), [["#5a3a6a", "#9a6aa8", "#d0b0e0"]], semilla=172, tam=0.6)
-    pa._hierba_pie(lz, 4, 140, suelo - 2, 173)
-    return lz.sprite(contorno=0.4)
+    pa._hierba_pie(lz, 4, 92, suelo - 2, 173)
+    return lz.sprite(contorno=0.4)[:, :96]
+
+
+PIEDRA_SECA = ["#2a2c30", "#3f434a", "#565b63", "#70767e", "#8b9198", "#a8adb2", "#c4c8cb"]
+LUZ_CASA = (-0.6, -0.7, 0.5)
+
+
+def muro(k):
+    """Un trozo de muro de piedra seca del corral (16×20, se ponen seguidos): piedras encajadas sin mortero, las losas de
+    canto de arriba, líquen y hierba al pie."""
+    import pintar_aldea as pa
+    lz = Lienzo(16, 20, s=6, semilla=231 + k)
+    cara = pa.rect(lz, 0, 6, 16, 19)
+    pa.piedras(lz, cara, tam=3.6, semilla=232 + k, luz=LUZ_CASA, mortero="#1c1b18", rampa_p=PIEDRA_SECA)
+    for j in range(5):                                         # las losas de canto que rematan el muro
+        x = j * 3.4 - 0.4 + (k % 2) * 0.8
+        losa = lz.poligono([(x, 7.5), (x + 0.6, 3.4 + (j * 7 + k * 3) % 3 * 0.7), (x + 3.0, 3.0 + (j * 5 + k) % 3 * 0.8), (x + 3.4, 7.5)])
+        lz.sombrear(losa, PIEDRA_SECA[2:], 1.2, LUZ_CASA, textura=lz.ruido(0.6, 2, semilla=236 + j + k), fuerza_tex=0.4)
+        lz.pintar(lz.trazo([(x + 3.3, 7.4), (x + 3.2, 4.2)], 0.25), "#1c1b18", 0.8)
+    musgo = np.clip((lz.ruido(1.5, 2, semilla=234 + k) - 0.60) * 4, 0, 1) * (lz.y > 3.5) * (lz.y < 12)
+    lz.pintar(musgo * np.clip(cara + (lz.y > 4.5) * (lz.y < 8), 0, 1), "#6d7a42", 0.6)
+    for j in range(5):
+        x = 1 + j * 3.3 + (k * 1.3) % 2
+        lz.pintar(lz.trazo([(x, 19.6), (x + 0.5 - j % 2, 17.2 - (j + k) % 2)], 0.45), "#5d793e")
+    return lz.sprite(contorno=0.0)
+
+
+def portillo():
+    """El portillo del corral, abierto de par en par contra el muro (22×22): dos postes y la hoja de palos."""
+    lz = Lienzo(22, 22, s=8, semilla=241)
+    lz.pintar(lz.desenfocar(lz.elipse(11, 20.6, 10, 1.4), 0.6), "#0e0c0a", 0.5)
+    for y in (8, 12.5, 17):
+        lz.sombrear(lz.trazo([(3, y + 1.4), (19, y)], 1.5), MADERA[1:], 0.8, LUZ, textura=vetas(lz, 0.4, 9, True, 242), fuerza_tex=0.4)
+    lz.sombrear(lz.trazo([(4, 18), (18, 8.5)], 1.2), MADERA[1:], 0.7, LUZ)
+    for (x, y0) in ((3, 3.5), (18.5, 5.5)):
+        lz.sombrear(lz.trazo([(x, 20.4), (x, y0)], 2.4), MADERA[1:], 1.2, LUZ, textura=vetas(lz, 0.4, 9, False, 243), fuerza_tex=0.5)
+        lz.pintar(lz.elipse(x, y0, 1.1, 0.6), MADERA[-1])
+    for y in (8.6, 17.4):
+        lz.pintar(lz.trazo([(2.2, y), (4.4, y)], 0.8), CUERDA[3])                    # las bisagras, de cuerda
+    return lz.sprite(contorno=CONTORNO)
+
+
+def pesebre():
+    """El pesebre lleno de heno (34×22): patas en aspa, tablas y briznas que se salen."""
+    lz = Lienzo(34, 22, s=8, semilla=244)
+    lz.pintar(lz.desenfocar(lz.elipse(17, 20.4, 15, 1.6), 0.6), "#0e0c0a", 0.55)
+    for x in (6, 28):
+        lz.sombrear(lz.trazo([(x - 3, 20.4), (x + 2.6, 9)], 1.5) + lz.trazo([(x + 3, 20.4), (x - 2.6, 9)], 1.5), MADERA[1:], 0.8, LUZ)
+    heno = np.clip(lz.elipse(17, 8.6, 14, 5) + lz.elipse(12, 6.4, 7, 3.6), 0, 1)
+    lz.sombrear(heno, HENO, 3, LUZ, textura=vetas(lz, 0.35, 7, True, 245), fuerza_tex=0.6)
+    for j in range(16):
+        x = 4 + j * 1.75
+        lz.pintar(lz.trazo([(x, 8), (x + (j * 5 % 7 - 3) * 0.7, 2.6 + j * 3 % 4)], 0.35), HENO[3 + j % 3])
+    caja = lz.poligono([(2, 9), (32, 9), (28.5, 16), (5.5, 16)])
+    lz.sombrear(caja, MADERA[1:], 2, LUZ, textura=vetas(lz, 0.45, 11, True, 246), fuerza_tex=0.5)
+    lz.pintar(lz.trazo([(3.4, 12.4), (30.6, 12.4)], 0.35) * caja, MADERA[0], 0.8)
+    for j in range(7):
+        lz.pintar(lz.trazo([(5 + j * 4, 9), (4.4 + j * 4.1, 11.6 + j % 2)], 0.35), HENO[4])
+    return lz.sprite(contorno=CONTORNO)
+
+
+def abrevadero():
+    """El abrevadero (26×14): un pilón de una sola piedra, con agua que refleja el cielo."""
+    lz = Lienzo(26, 14, s=8, semilla=247)
+    lz.pintar(lz.desenfocar(lz.elipse(13, 12.4, 12, 1.4), 0.6), "#0e0c0a", 0.55)
+    pilon = lz.poligono([(1, 4), (25, 4), (23.4, 12.6), (2.6, 12.6)])
+    lz.sombrear(pilon, PIEDRA_SECA[1:], 2, LUZ, textura=lz.ruido(0.7, 2, semilla=248), fuerza_tex=0.4)
+    lz.sombrear(lz.elipse(13, 4.2, 12.2, 2.8), PIEDRA_SECA[3:], 1, LUZ)
+    lz.pintar(lz.elipse(13, 4.4, 10.4, 1.9), rampa(["#2c6474", "#4a8a9a", "#7ab4bc"], lz.ruido(1.6, 2, semilla=249)))
+    lz.pintar(lz.elipse(9.5, 4.0, 3.4, 0.5), "#d8f4f0")
+    return lz.sprite(contorno=CONTORNO)
+
+
+def suelo_corral():
+    """La tierra pisada del corral (96×64), que se deshace en la hierba por los bordes y sale por el portillo."""
+    lz = Lienzo(96, 72, s=4, semilla=251)
+    borde = lz.ruido(3.0, 3, semilla=252)
+    zona = np.clip(pa_rect(lz, 3, 4, 93, 58) + lz.elipse(52, 62, 17, 9), 0, 1)
+    zona = np.clip((lz.desenfocar(zona, 2.0) + (borde - 0.5) * 0.8 - 0.42) * 9, 0, 1)
+    lz.pintar(zona, rampa(["#54432c", "#6e593a", "#87704a", "#9c855a"], lz.ruido(2.4, 3, semilla=253)))
+    lz.pintar(zona * (lz.ruido(0.8, 2, semilla=254) > 0.72), "#4a3a26", 0.6)
+    rng = np.random.default_rng(255)
+    for _ in range(46):                                        # briznas de heno y huellas de pezuña
+        x, y, a = 8 + rng.random() * 80, 8 + rng.random() * 48, rng.random() * 3.1
+        lz.pintar(lz.trazo([(x, y), (x + np.cos(a) * 2.6, y + np.sin(a) * 1.4)], 0.5) * zona, HENO[3 + rng.integers(3)], 0.9)
+    for _ in range(26):
+        x, y = 8 + rng.random() * 80, 8 + rng.random() * 56
+        lz.pintar((lz.elipse(x, y, 0.7, 0.9) + lz.elipse(x + 1.5, y, 0.7, 0.9)) * zona, "#3e3020", 0.7)
+    return lz.sprite(contorno=0.0)
+
+
+def pa_rect(lz, x0, y0, x1, y1):
+    return lz.poligono([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
 
 
 def bloque(k):
@@ -223,34 +292,75 @@ def pedregal(k):
     return lz.sprite(contorno=CONTORNO * 0.7)
 
 
-def cabra(k):
-    """Las cabras de Mbuzi (18×16, mirando a la derecha): 0-3 blanca con manchas grises, 4-7 Tumbo, la negra.
-    0 pastando (cabeza abajo) · 1-2 andando · 3 mirando (cabeza alta)."""
-    negra = k >= 4
-    pose = k % 4
-    lz = Lienzo(18, 16, s=8, semilla=221 + k)
-    piel = ["#1a1a1e", "#2a2a30", "#3c3c44", "#52525c"] if negra else ["#7a7a72", "#b8b6aa", "#dcdad0", "#f4f2ea"]
-    lz.pintar(lz.desenfocar(lz.elipse(9, 15, 7, 1.2), 0.5), "#0e0c0a", 0.5)
-    # patas
-    paso = {1: 1.0, 2: -1.0}.get(pose, 0.0)
-    for (x, d) in ((5.5, paso), (7.5, -paso), (11.5, -paso), (13.5, paso)):
-        lz.pintar(lz.trazo([(x, 10), (x + d * 0.6, 14.6)], 0.9), piel[1])
-        lz.pintar(lz.trazo([(x + d * 0.6, 14.2), (x + d * 0.6, 15)], 0.9), "#2a2420")
-    cuerpo = lz.elipse(9.5, 9, 5.6, 3.2)
-    lz.sombrear(cuerpo, piel, 3, LUZ, textura=lz.ruido(0.6, 2, semilla=222 + k), fuerza_tex=0.3)
-    if not negra:
-        lz.pintar(lz.elipse(8, 8.5, 1.6, 1.2), "#9a988e", 0.8)
-    lz.pintar(lz.trazo([(4.2, 7.5), (3, 6)], 0.7), piel[2])                    # el rabito
-    # la cabeza: abajo pastando, alta mirando, al frente andando
-    hx, hy = (15.5, 11.5) if pose == 0 else ((15.2, 4.5) if pose == 3 else (15.5, 6.5))
-    lz.pintar(lz.trazo([(13.5, 8), (hx - 0.5, hy + 0.5)], 2.2), piel[2])
-    cabeza = lz.elipse(hx, hy, 2.0, 1.6)
-    lz.sombrear(cabeza, piel, 1.5, LUZ)
-    lz.pintar(lz.trazo([(hx - 0.6, hy - 1.2), (hx - 2.2, hy - 3.2), (hx - 3.2, hy - 2.6)], 0.55), "#a59a80")   # cuernos
-    lz.pintar(lz.trazo([(hx - 1.2, hy - 0.4), (hx - 2.4, hy + 0.4)], 0.6), piel[1])                           # oreja
-    lz.pintar(lz.circulo(hx + 0.4, hy - 0.3, 0.35), "#0e0c0a")
-    lz.pintar(lz.trazo([(hx + 1.2, hy + 1.2), (hx + 1.0, hy + 2.4)], 0.5), piel[3] if negra else "#c8c6bc")    # barbita
-    return lz.sprite(contorno=CONTORNO * 0.8)
+PELAJES = [        # [de la sombra a la luz], manchas, cuernos
+    (["#8a7a68", "#c4b49c", "#e8dcc6", "#fbf5e6"], None),                  # crema
+    (["#8a7a68", "#c4b49c", "#ece2d0", "#fdf8ec"], "#9a5a34"),             # blanca con manchas pardas
+    (["#6e3e22", "#a4643a", "#c98a56", "#e6b480"], "#f0dcc0"),             # canela, con la tripa clara
+    (["#15151b", "#26262f", "#3a3a46", "#565666"], None),                  # Tumbo, negra con una estrella en la frente
+]
+
+
+def cabra(pose, pelaje):
+    """Las cabras de Mbuzi (30×26, mirando a la derecha; una fila por pelaje, la 4.ª es Tumbo).
+    0 pastando (cabeza abajo) · 1-4 andando · 5 mirando (cabeza alta)."""
+    piel, mancha = PELAJES[pelaje]
+    tumbo = pelaje == 3
+    lz = Lienzo(30, 26, s=8, semilla=221 + pelaje)
+    lz.pintar(lz.desenfocar(lz.elipse(14, 24.4, 10, 1.5), 0.6), "#0e0c0a", 0.5)
+    fase = {1: 0.0, 2: 0.25, 3: 0.5, 4: 0.75}.get(pose)
+    bote = 0.0 if fase is None else -abs(np.sin(fase * 2 * np.pi)) * 0.8
+
+    def pata(x, desfase, lejos):
+        a = 0.0 if fase is None else np.sin((fase + desfase) * 2 * np.pi)
+        alza = 0.0 if fase is None else max(0.0, np.cos((fase + desfase) * 2 * np.pi)) * 1.6
+        pie = (x + a * 2.6, 24.2 - alza)
+        rod = (x + a * 0.9 + 0.5, 19.8 - alza * 0.5)
+        tono = piel[0] if lejos else piel[1]
+        lz.sombrear(lz.trazo([(x, 15.5 + bote), rod], 2.3, 1.7) + lz.trazo([rod, pie], 1.6, 1.3), [piel[0], tono, piel[2 if not lejos else 1]], 0.8, LUZ)
+        lz.pintar(lz.trazo([(pie[0] - 0.1, pie[1] - 0.6), (pie[0] + 0.4, pie[1] + 0.1)], 1.5), "#2a2019")
+
+    pata(9.4, 0.5, True); pata(17.6, 0.0, True)
+    # el rabito, tieso
+    lz.sombrear(lz.trazo([(6.6, 11.6 + bote), (4.4, 8.6 + bote)], 2.0, 1.0), piel[1:], 0.8, LUZ)
+    # el cuerpo: panza redonda, lomo recto y pecho
+    b = bote
+    cuerpo = np.clip(lz.elipse(12.6, 14 + b, 7.4, 4.7) + lz.elipse(17, 13.4 + b, 4.4, 4.4), 0, 1)
+    pelo = vetas(lz, 0.35, 5, True, 222 + pelaje)
+    lz.sombrear(cuerpo, piel, 4.2, LUZ, textura=pelo, fuerza_tex=0.28)
+    if mancha and pelaje == 1:
+        m = np.clip((lz.elipse(10, 12 + b, 3.6, 2.8) + lz.elipse(16.4, 15.4 + b, 2.2, 1.8)) * 1.0, 0, 1) * cuerpo
+        lz.pintar(np.clip(m * 1.4 - lz.ruido(0.8, 2, semilla=223) * 0.35, 0, 1), rampa(["#6e3c20", mancha, "#b87448"], pelo), 0.95)
+    if pelaje == 2:
+        lz.pintar(lz.desenfocar(lz.elipse(13, 18 + b, 6, 1.6), 0.4) * cuerpo, mancha, 0.75)
+    for k in range(9):                                         # el pelo largo de la panza
+        x = 7 + k * 1.35
+        lz.pintar(lz.trazo([(x, 17.6 + b), (x - 0.4, 19.4 + b + k % 2 * 0.5)], 0.6), piel[1 + k % 2])
+    pata(8.0, 0.0, False); pata(18.8, 0.5, False)
+    # el cuello y la cabeza: abajo pastando, al frente andando, alta mirando
+    hx, hy = {0: (24.0, 20.0), 5: (22.2, 5.6)}.get(pose, (24.0, 8.4 + b * 0.5))
+    lz.sombrear(lz.trazo([(18.4, 12.6 + b), (hx - 1.4, hy + 0.6)], 5.2, 3.2), piel, 2.4, LUZ, textura=pelo, fuerza_tex=0.25)
+    if tumbo:                                                  # un collar rojo con su cencerro (los demás los guarda Mbuzi)
+        cx, cy = 18.4 + (hx - 19.8) * 0.55, 12.6 + b + (hy + 0.6 - 12.6 - b) * 0.55
+        lz.pintar(lz.trazo([(cx - 1.6, cy - 1.8), (cx + 1.2, cy + 2.0)], 1.1), "#b03a34")
+        lz.sombrear(lz.poligono([(cx + 0.4, cy + 1.6), (cx + 2.2, cy + 1.6), (cx + 2.8, cy + 4.0), (cx - 0.2, cy + 4.0)]), ["#7a5420", "#d8a848", "#fbe6a2"], 0.8, LUZ)
+    baja = 1.5 if pose == 0 else 0.0
+    for lado, tono in ((0.9, "#7a6a50"), (0.0, "#b8a680")):    # los cuernos, curvados hacia atrás
+        c = lz.curva((hx - 0.6 + lado, hy - 1.6), (hx - 1.6 + lado, hy - 5.6 + baja), (hx - 5.4 + lado, hy - 5.4 + baja))
+        lz.sombrear(lz.trazo(c, 1.4, 0.6), ["#4a3c28", tono, "#dccba4"], 0.6, LUZ)
+    cabeza = np.clip(lz.elipse(hx, hy, 2.7, 2.3) + lz.trazo([(hx + 0.6, hy + 0.4), (hx + 3.0, hy + 1.6)], 3.0, 2.2), 0, 1)
+    lz.sombrear(cabeza, piel, 2.0, LUZ)
+    if mancha and pelaje == 1:
+        lz.pintar(lz.elipse(hx - 0.6, hy - 0.4, 1.8, 1.8) * cabeza, mancha, 0.9)
+    if tumbo:
+        lz.pintar(lz.elipse(hx + 0.9, hy - 1.0, 0.7, 0.9) * cabeza, "#e8e4da")
+    lz.sombrear(lz.trazo([(hx - 1.6, hy - 0.4), (hx - 4.2, hy + 1.0)], 1.7, 0.8), [piel[0], piel[1], piel[2]], 0.6, LUZ)      # la oreja caída
+    lz.pintar(lz.trazo([(hx + 3.0, hy + 2.2), (hx + 3.8, hy + 1.6)], 0.8), "#c08a7a" if not tumbo else "#4a4650")              # el morro
+    lz.pintar(lz.elipse(hx + 0.8, hy - 0.1, 0.85, 0.75), "#f1c84a" if tumbo else "#e0b860")
+    lz.pintar(lz.elipse(hx + 0.95, hy - 0.05, 0.6, 0.35), "#0e0c0a")
+    lz.pintar(lz.trazo([(hx + 1.6, hy + 2.6), (hx + 1.0, hy + 5.2 - baja)], 1.2, 0.4), piel[2])                                # la barba
+    if pose == 0:
+        lz.pintar(lz.trazo([(26.6, 23.0), (28.2, 24.2)], 0.5) + lz.trazo([(26.8, 23.2), (28.6, 22.6)], 0.4), "#7a9a48")
+    return lz.sprite(contorno=CONTORNO)
 
 
 def escala(k):
@@ -383,37 +493,9 @@ def murcielago(estado):
     return lz.sprite(contorno=CONTORNO)
 
 
-# el cencerro: de cobre viejo, con su badajo y la correa de cuero
+# el icono del cencerro (ya no se recogen, pero los iconos de objetos.png van por número)
 CENCERRO_COL = {"o": "3a1a0c", "c": "9a4e24", "C": "c06a32", "L": "f4b470", "B": "ffe0b0", "h": "5c3e26",
                 "H": "a37036", "n": "1e1915"}
-CENCERRO_1 = [
-    "............",
-    "...hHHHh....",
-    "..h....H....",
-    "...oooo.....",
-    "..ocCLLo....",
-    "..ocCLBo....",
-    "..ocCCLo....",
-    ".occCCLLo...",
-    ".occCCCLo...",
-    ".oooonooo...",
-    ".....n......",
-    "............",
-]
-CENCERRO_2 = [
-    "............",
-    "....hHHHh...",
-    "....H....h..",
-    ".....oooo...",
-    "....oLLCco..",
-    "....oBLCco..",
-    "....oLCCco..",
-    "...oLLCCcco.",
-    "...oLCCCcco.",
-    "...ooonoooo.",
-    "......n.....",
-    "............",
-]
 ICONO = [
     "................",
     "....hHHHHHh.....",
@@ -441,12 +523,15 @@ def main():
     tira([bloque(k) for k in range(3)]).save(os.path.join(SALIDA, "bloque.png"))
     tira([tronco(k) for k in range(2)]).save(os.path.join(SALIDA, "tronco.png"))
     tira([pedregal(k) for k in range(8)]).save(os.path.join(SALIDA, "pedregal.png"))
-    tira([cabra(k) for k in range(8)]).save(os.path.join(SALIDA, "cabras.png"))
+    filas = [tira([cabra(k, p) for k in range(6)]) for p in range(4)]
+    hoja = Image.new("RGBA", (filas[0].width, filas[0].height * 4), (0, 0, 0, 0))
+    for p, fila in enumerate(filas):
+        hoja.alpha_composite(fila, (0, fila.height * p))
+    hoja.save(os.path.join(SALIDA, "cabras.png"))
+    tira([muro(k) for k in range(4)]).save(os.path.join(SALIDA, "muro_corral.png"))
+    for nombre, dibujo in (("portillo", portillo), ("pesebre", pesebre), ("abrevadero", abrevadero), ("suelo_corral", suelo_corral)):
+        Image.fromarray(dibujo(), "RGBA").save(os.path.join(SALIDA, nombre + ".png"))
     tira([murcielago(k) for k in range(6)]).save(os.path.join(SALIDA, "murcielago.png"))
-    hoja = Image.new("RGBA", (24, 12), (0, 0, 0, 0))
-    hoja.alpha_composite(pixeles(CENCERRO_1, CENCERRO_COL), (0, 0))
-    hoja.alpha_composite(pixeles(CENCERRO_2, CENCERRO_COL), (12, 0))
-    hoja.save(os.path.join(RAIZ, "arte", "mundos", "raiz", "objetos", "cencerro.png"))
     # el icono de la mochila: el 23.º de objetos.png (índice 22)
     ruta = os.path.join(RAIZ, "arte", "interfaz", "objetos.png")
     viejos = Image.open(ruta).convert("RGBA")

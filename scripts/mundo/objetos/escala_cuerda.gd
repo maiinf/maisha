@@ -1,7 +1,7 @@
 extends Node2D
 ## ESCALA DE CUERDA («"» en la Cañada del Eco): sube por la peña hasta la cornisa del quinto eco.
 ## Mientras no se pone su «marca», está enrollada arriba, atada a dos estacas, y la peña no deja pasar.
-## Cuando Mbuzi la descuelga (al devolverle sus cencerros), se desenrolla tramo a tramo hacia abajo, con el
+## Cuando Mbuzi la descuelga (con sus cabras ya en el corral), se desenrolla tramo a tramo hacia abajo, con el
 ## golpe seco de cada peldaño contra la roca, y se puede subir por ella.
 ## Dibujo: arte/mundos/raiz/canada/escala.png (herramientas/pintar_canada.py): 0 enrollada · 1 tramo · 2 el último.
 

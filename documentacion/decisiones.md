@@ -707,3 +707,16 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | La leyenda | Se cuenta a la mañana siguiente, cuando ya hay algo que explicar. Con ella, el mapa partido. |
 | Zanahorias y pesca | Favores, sin prisa. Dan sopa (una y dos). La sopa pasa a llamarse «Sopa caliente», porque ya no es solo de Juncia. |
 | Partidas a medias | Las que estaban en los recados vuelven a esa noche. Lo cosechado y lo pescado no se pierde. |
+
+## 2026-12-23 · Las rutas repetidas: cada camino de Raíz, otra cosa que hacer
+
+| Qué | Decisión |
+| --- | --- |
+| Por qué | Seis caminos de Raíz eran la misma misión con otro objeto: busca tres, llévalos, se abre un paso, oyes el eco. Propuesta con imagen: `boceto_rutas_raiz.png`. |
+| Propuesta | Cañada: pastorear. Orilla: carrera con Kasia. Cobrizo: guiar a Fuko por el sonido. Pasarelas: pescar en silencio. Surcos: repetir de memoria el camino de Sungura. Msafiri se queda igual. Se hacen de una en una. |
+| **Elegido por Iam** | Empezar por las cabras de Mbuzi. Las otras cuatro, pendientes de su visto bueno. |
+| Las cabras | Huyen de Maisha y hay que llevarlas al corral andando por detrás. Correr o golpear las espanta. |
+| Tumbo | Se planta si la miras y te sigue si le das la espalda. La misión y Mbuzi dan la pista, no la solución. |
+| El corral | Ya no va pintado en la casa: es de verdad, con muro, portillo, pesebre y abrevadero. En 3D el pintado tapaba a las cabras. |
+| Las cabras, repintadas | Más grandes, en tres pelajes, y andan con cuatro fotogramas. No se vuelven grises con la cañada, para que se vean. |
+| Partidas a medias | Quien ya tenía el encargo hecho lo conserva. Quien lo tenía a medias pierde los cencerros recogidos y pasa a las cabras. |

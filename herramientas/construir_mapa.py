@@ -1399,9 +1399,9 @@ def crear_canada():
     """La Cañada del Eco (140x46, de este a oeste): el camino del Bosque Cobrizo (este) al Lago Espejo (oeste).
     Una garganta entre dos paredes de peña («0») que se estrecha en el centro; por el fondo baja un arroyo hacia el
     lago, con un vado de piedras y un puentecito. Al este, árboles cobrizos del bosque; al oeste, hierba y flores
-    que anuncian el lago. Al norte, el aprisco de MBUZI, la cabra montés pastora (encargo: tres cencerros que el
-    eco esparció por la cañada). Muy arriba, en una CORNISA de la pared norte, el quinto ECO PERDIDO: solo se sube
-    por la ESCALA DE CUERDA («"» en esta cañada) que Mbuzi descuelga al devolverle los cencerros. Al sur, en un
+    que anuncian el lago. Al norte, el aprisco de MBUZI, la cabra montés pastora (encargo: llevarle
+    sus doce cabras al corral). Muy arriba, en una CORNISA de la pared norte, el quinto ECO PERDIDO: solo se sube
+    por la ESCALA DE CUERDA («"» en esta cañada) que Mbuzi descuelga cuando están todas. Al sur, en un
     ensanche, una zona corrupta. Al noroeste, un secreto tras un matorral."""
     ANCHO, ALTO = 140, 46
     azar = random.Random(153)
@@ -1522,13 +1522,11 @@ def crear_canada():
         if m[y][x] == ".":
             poner(x, y, "ç")
     # Mbuzi: su aprisco («{») y ella a la puerta
-    poner(40, 7, "{")
+    poner(39, 7, "{")
+    poner(46, 9, ".")                                                 # (delante del portillo del corral, sin rocas)
     poner(43, 11, "}")
     # el eco, en la cornisa
     poner(104, 5, "@")
-    # los tres cencerros: en la zona, junto al vado del oeste y en un saliente del este
-    for (x, y) in ((61, 34), (12, arroyo[12] - 2), (122, sur[122] - 2)):
-        poner(x, y, "`")
     # el secreto, tras un matorral
     poner(17, 5, "X")
     poner(16, 7, "M"); poner(17, 7, "M"); poner(18, 7, "M")
@@ -1536,7 +1534,7 @@ def crear_canada():
     for (x, y) in ((26, arroyo[26] + 3), (88, arroyo[88] - 1), (118, arroyo[118] + 3)):
         if m[y][x] == ".":
             poner(x, y, "$")
-    reservados = [(40, 7, 4), (43, 11, 2), (104, 5, 3), (17, 5, 2), (132, 22, 3), (4, 25, 3)]
+    reservados = [(39, 7, 4), (46, 8, 5), (43, 11, 2), (104, 5, 3), (17, 5, 2), (132, 22, 3), (4, 25, 3)]
 
     def libre(x, y):
         if m[y][x] not in ".," or en_zona(x, y):

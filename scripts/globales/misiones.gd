@@ -284,6 +284,7 @@ func _sigue_valiendo(n: Node, grupo: String) -> bool:
 	if grupo == "zonas":
 		return n.get("estado") != 4 and String(n.get("jefe")) == ""     # 4 = PURGADA
 	for propiedad in ["rota", "_cogido", "despierto", "abierta"]:
-		if n.get(propiedad) == true:
+		var valor: Variant = n.get(propiedad)
+		if valor is bool and valor:                                   # (en Taa, «despierto» es una señal)
 			return false
 	return not (n is CanvasItem) or (n as CanvasItem).is_visible_in_tree()

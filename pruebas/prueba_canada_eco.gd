@@ -1,6 +1,6 @@
 extends Node
 ## Prueba automática de la Cañada del Eco (el quinto camino de Raíz): del Bosque Cobrizo hacia el Lago Espejo;
-## la garganta de peña, el murciélago de eco (enemigo nuevo), Mbuzi y sus cencerros, la escala de cuerda que descuelga hasta la cornisa del quinto eco
+## la garganta de peña, el murciélago de eco (enemigo nuevo), Mbuzi y sus doce cabras (se pastorean), la escala de cuerda que descuelga hasta la cornisa del quinto eco
 ## (con su recuerdo: Maisha, Mauti y Kimya en la cañada) y el paso al lago, aún cerrado.
 ## Se ejecuta sin abrir el editor:  godot --headless --path . res://pruebas/ejecutar.tscn -- prueba_canada_eco
 
@@ -76,6 +76,65 @@ func _hablar_con(n: Node) -> void:
 	await _esperar(0.4)
 
 
+## Anda (con las teclas) hasta un punto
+func _ir_a(maisha: Node2D, donde: Vector2, limite: float) -> void:
+	var t := 0.0
+	while maisha.global_position.distance_to(donde) > 6.0 and t < limite:
+		_teclas(maisha.global_position.direction_to(donde))
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	_teclas(Vector2.ZERO)
+
+
+func _teclas(d: Vector2) -> void:
+	for par in [["mover_derecha", d.x], ["mover_izquierda", -d.x], ["mover_abajo", d.y], ["mover_arriba", -d.y]]:
+		if par[1] > 0.05:
+			Input.action_press(par[0], par[1])
+		else:
+			Input.action_release(par[0])
+
+
+## Pastorea como una persona: elige una cabra, se pone detrás (dando un rodeo) y anda hacia el corral
+func _pastorear(cabras: Node2D, maisha: Node2D, limite: float) -> float:
+	var t := 0.0
+	var elegida := -1
+	var antes := Vector2.ZERO
+	var revisa := 0.4
+	var rodeo := 0.0
+	var giro := 1.7
+	while cabras.dentro() < 11 and t < limite:
+		if elegida < 0 or cabras._cabras[elegida]["dentro"]:
+			var lejos := INF
+			for i in 11:
+				var d: float = (cabras._cabras[i]["pos"] as Vector2).distance_to(maisha.global_position)
+				if not cabras._cabras[i]["dentro"] and d < lejos:
+					lejos = d
+					elegida = i
+		var pos: Vector2 = cabras._cabras[elegida]["pos"]
+		var atras: Vector2 = pos + (pos - cabras.entrada).normalized() * 40.0
+		var yo := maisha.global_position
+		var va := yo.direction_to(atras)
+		var de_ella := yo - pos
+		if yo.distance_to(atras) > 14.0 and de_ella.length() < 78.0 and de_ella.normalized().dot((atras - pos).normalized()) < 0.5:
+			# rodearla sin asustarla
+			var lado := de_ella.orthogonal().normalized()
+			va = (lado if lado.dot(atras - yo) > 0.0 else -lado) + de_ella.normalized() * 0.3
+		elif yo.distance_to(atras) <= 14.0:
+			va = yo.direction_to(pos)
+		# si una roca corta el paso, de lado un momento
+		if t > revisa:
+			if yo.distance_to(antes) < 8.0:
+				rodeo = t + 0.7
+				giro = -giro
+			antes = yo
+			revisa = t + 0.4
+		_teclas((va.rotated(giro) if t < rodeo else va).normalized())
+		await get_tree().physics_frame
+		t += get_physics_process_delta_time()
+	_teclas(Vector2.ZERO)
+	return t
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -107,8 +166,7 @@ func _ready() -> void:
 	var zonas := get_tree().get_nodes_in_group("zonas")
 	_comprobar(zonas.size() == 1 and zonas[0].tipos_enemigo.has("murcielago"), "una zona corrupta en el ensanche del sur, con murciélagos de eco")
 	_comprobar(region.secretos_total == 1, "un secreto al noroeste")
-	var cencerros := get_tree().get_nodes_in_group("recogibles").filter(func(n: Node) -> bool: return n.objeto == "cencerro")
-	_comprobar(cencerros.size() == 3, "tres cencerros de Mbuzi")
+	_comprobar(get_tree().get_nodes_in_group("cabras_sueltas").size() == 11, "once cabras sueltas por el prado (y Tumbo, que va a lo suyo)")
 	var mbuzi: Node2D = get_tree().get_nodes_in_group("aldeanos").filter(func(n: Node) -> bool: return n.id == "mbuzi")[0]
 	_comprobar(mbuzi != null, "Mbuzi, la cabra montés, junto a su aprisco")
 	var escala: Node2D = get_tree().get_first_node_in_group("escalas")
@@ -188,22 +246,45 @@ func _ready() -> void:
 	maisha.vida = maisha.vida_maxima()
 	await _esperar(0.5)
 
-	print("Mbuzi y sus cencerros:")
+	print("Mbuzi y sus cabras:")
+	var cabras: Node2D = region.get_node(region.entidades).get_node("Cabras")
 	maisha.global_position = mbuzi.global_position + Vector2(0, 16)
 	await _esperar(0.2)
 	await _hablar_con(mbuzi)
-	_comprobar(Estado.tiene("encargo_mbuzi") and Estado.tiene("mbuzi_conocida"), "Mbuzi pide sus tres cencerros")
-	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "cencerros_mbuzi"), "sale el encargo en el diario")
-	for n in cencerros:
-		maisha.global_position = n.global_position
-		await _esperar(0.25)
-	_comprobar(Estado.cuantos("cencerro") == 3 and int(Sonido.conteo.get("cencerro", 0)) == 3, "se recogen al pasar, con su clonc (%d/3)" % Estado.cuantos("cencerro"))
+	_comprobar(Estado.tiene("encargo_mbuzi") and Estado.tiene("mbuzi_conocida"), "Mbuzi pide que metas sus doce cabras")
+	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "cabras_mbuzi"), "sale el encargo en el diario")
+	_comprobar(cabras._se_puede(cabras.entrada) and range(12).all(func(i: int) -> bool: return cabras._se_puede(cabras._cabras[i]["origen"])),
+			"todas empiezan en sitio libre")
+	# se espantan con un golpe
+	var una: Dictionary = cabras._cabras[4]
+	maisha.global_position = una["pos"] + Vector2(70, 0)
+	await _esperar(0.3)
+	var antes: Vector2 = una["pos"]
+	maisha.golpear()
+	await _esperar(0.8)
+	_comprobar((una["pos"] as Vector2).distance_to(antes) > 40.0, "un golpe de cetro las espanta")
+	# pastorear andando: detrás de la más lejana, como lo haría cualquiera
+	var segundos := await _pastorear(cabras, maisha, 240.0)
+	_comprobar(cabras.dentro() == 11 and Estado.tiene("cabras_once"), "andando detrás de ellas, once entran en el corral (%d, en %.0f s)" % [cabras.dentro(), segundos])
+	_comprobar(not cabras._cabras[11]["dentro"], "Tumbo no entra")
+	_comprobar(cabras._cabras.all(func(c: Dictionary) -> bool: return c["dentro"] or cabras._se_puede(c["pos"])), "ninguna se ha metido en la peña")
+	# Tumbo: mirándola se planta; de espaldas, te sigue
+	var tumbo: Dictionary = cabras._cabras[11]
+	await _esperar(2.4)            # (al verse sola sale corriendo)
+	maisha.global_position = Vector2(56, 14) * 16.0
+	tumbo["pos"] = Vector2(60, 15) * 16.0
+	maisha.mirar(Vector2.RIGHT)
+	await _esperar(1.0)
+	_comprobar((tumbo["pos"] as Vector2).distance_to(Vector2(60, 15) * 16.0) < 2.0, "si la miras, Tumbo se planta")
+	await _ir_a(maisha, cabras.entrada + Vector2(14, 14), 12.0)
+	await _esperar(4.0)
+	_comprobar(tumbo["dentro"] and Estado.tiene("cabras_dentro"), "si le das la espalda, te sigue hasta el corral")
 	var sopas: int = Estado.cuantos("sopa")
 	maisha.global_position = mbuzi.global_position + Vector2(0, 16)
 	await _esperar(0.3)
 	await _hablar_con(mbuzi)
-	_comprobar(Estado.tiene("mbuzi_cencerros") and Estado.cuantos("cencerro") == 0, "se los entrega")
-	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y Mbuzi le da dos sopas")
+	_comprobar(Estado.tiene("mbuzi_cencerros"), "Mbuzi las cuenta")
+	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y le da dos sopas")
 	await _esperar(2.0)
 	_comprobar(escala.descolgada(), "Mbuzi descuelga la escala (tramo a tramo; desde el aprisco no se oye: está lejos)")
 	maisha.global_position = pie
