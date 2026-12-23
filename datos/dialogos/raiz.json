@@ -1284,10 +1284,10 @@
 					"...",
 					"¿Ves? Ya se ha ido. Un pez así de gordo.",
 					"@Maisha: Perdón.",
-					"Da igual. Más ruido hacen las ranas. Desde que llegó lo gris, salen ranas de piedra del agua. Se me han llevado las tres nasas.",
-					"Una está al norte de mi islote. Otra, en el islote del sur. La otra, en el islote grande, con la mancha. A ese que vaya otro.",
-					"@Maisha: Voy yo.",
-					"Mmm. Pues si me las traes, te arreglo la pasarela del sureste. Allí, de noche, canta el agua. A mí me espanta la pesca, pero a ti igual te gusta. Soy Korongo."
+					"Se me ha tragado las tres nasas. Con cuerda y todo. Las lleva detrás, flotando, el muy presumido.",
+					"@Maisha: ¿Y si lo seguimos?",
+					"Mmm. Tú andas bajito. Podría ser. Yo voy delante. Si me quedo a la pata coja, es que está escuchando: ni un paso.",
+					"No se corre. Y las tablas claras crujen, písame las otras. Si se asusta, se despiertan las ranas de piedra, y a mí las ranas me dan mucha pereza. Soy Korongo."
 				]
 			},
 			{
@@ -1312,10 +1312,12 @@
 				},
 				"lineas": [
 					"Una. Dos. Tres. Y esta, con pez dentro. Ese es tuyo.",
+					"@Maisha: ¿Y el gordo? ¿No lo quieres pescar?",
+					"¿A ese? No. ¿Y mañana qué hago?",
 					"Ten. Dos cuencos de sopa. Y ahora me toca hacer ruido a mí. Qué rabia me da."
 				],
 				"despues": [
-					"Ya. Se puede pasar hasta el islote del sureste.",
+					"Te arreglo la pasarela del sureste. Allí, de noche, canta el agua. A mí me espanta la pesca, pero a ti igual te gusta.",
 					"Luego me cuentas qué canta. Bajito."
 				],
 				"aviso": "Korongo ha arreglado la pasarela del sureste"
@@ -1328,8 +1330,8 @@
 					"korongo_nasas"
 				],
 				"lineas": [
-					"{nasa} de tres. Bien.",
-					"Al norte, en el islote del sur y en el islote grande. Si una rana se agacha, es que va a saltar. Quítate de su sombra."
+					"Bajito. Llevas {nasa} de tres, y él lleva las demás.",
+					"Cuando duerme, se tira de la cuerda. Cuando escucha, nada. Y si sale una rana y se agacha, quítate de su sombra."
 				]
 			},
 			{

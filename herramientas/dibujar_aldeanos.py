@@ -418,6 +418,55 @@ def korongo():
     return l
 
 
+def korongo_anda(paso):
+    """Korongo de lado (hacia la derecha), de puntillas: zancadas largas con la rodilla muy arriba y el cuello en ese.
+    paso 0-3 anda · 4 se queda tiesa sobre una pata, con el ala en el pico (chsss) · 5 y 6 vuela (alas arriba y abajo)."""
+    l = Lienzo()
+    vuela = paso >= 5
+    b = -1 if paso in (1, 3) else 0
+    if vuela:                                                 # las patas, estiradas hacia atrás
+        l.rect(1, 23, 7, 23, "pico", 1); l.rect(0, 25, 6, 25, "pico", 1)
+    elif paso == 4:                                           # una pata recta y la otra encogida
+        for y in range(24, 31): l.px(11, y, "pico", 1)
+        l.rect(11, 30, 13, 30, "pico", 1)
+        l.px(13, 24, "pico", 1); l.px(14, 25, "pico", 1); l.px(13, 26, "pico", 1); l.px(12, 27, "pico", 1)
+    else:
+        atras, alante = ((6, 15), (9, 13), (14, 7), (12, 10))[paso]
+        for (x1, tono, alto) in ((atras, 0, 0), (alante, 1, 2 if paso % 2 else 0)):      # cada pata: muslo, rodilla y pie
+            for y in range(24 + b, 31 - alto):
+                f = (y - 24 - b) / (6.0 - alto - b)
+                l.px(round(11 + (x1 - 11) * f + math.sin(f * math.pi) * 1.4), y, "pico", tono)
+            l.rect(x1, 30 - alto, x1 + 2, 30 - alto, "pico", tono)
+    l.ovalo(10, 20 + b, 6.4, 4.6, "garza")                    # el cuerpo, tumbado
+    l.ovalo(13, 21 + b, 2.8, 3.2, "pecho_g", plano=True)
+    l.px(3, 21 + b, "garza", 2); l.px(2, 22 + b, "garza", 1); l.px(4, 20 + b, "garza", 3)     # la cola
+    if paso == 5:                                             # alas arriba
+        for i in range(9):
+            l.rect(5 + i // 2, 17 - i, 11 - i // 3, 17 - i, "garza", 3 if i % 3 == 0 else 2)
+        l.rect(8, 7, 10, 9, "garza", 1)
+    elif paso == 6:                                           # alas abajo
+        for i in range(9):
+            l.rect(5 + i // 3, 20 + i, 11 - i // 3, 20 + i, "garza", 3 if i % 3 == 0 else 2)
+        l.rect(8, 28, 9, 29, "garza", 1)
+    else:                                                     # el ala recogida, con sus plumas
+        l.ovalo(8.5, 19.5 + b, 4.4, 2.8, "garza")
+        for x in (5, 7, 9, 11): l.px(x, 21 + b, "garza", 3)
+        l.px(9, 21 + b, "metal", 3); l.px(9, 22 + b, "metal", 2); l.px(9, 23 + b, "azul", 3)  # el pececillo del cinto
+    c = 1 if paso in (0, 2) else 0                            # al andar, la cabeza va y viene
+    for (x, y) in ((15, 18), (16, 17), (16, 16), (15, 15), (14, 14), (14, 13), (14, 12), (15, 11)):       # el cuello en ese
+        l.px(x + (c if y < 16 else 0), y + b, "pecho_g", 2); l.px(x - 1 + (c if y < 16 else 0), y + b, "garza", 2)
+    l.ovalo(15.5 + c, 9 + b, 2.6, 2.2, "garza")               # cabeza y pico
+    l.px(16 + c, 9 + b, "ojo"); l.px(15 + c, 8 + b, "brillo")
+    for x in range(18, 23):
+        l.px(x + c, 9 + b, "pico", 3); l.px(x + c, 10 + b, "pico", 1)
+    l.rect(9 + c, 5 + b, 21 + c, 6 + b, "paja", 2); l.rect(9 + c, 5 + b, 21 + c, 5 + b, "paja", 3)    # el sombrero
+    l.rect(12 + c, 3 + b, 18 + c, 4 + b, "paja", 2); l.rect(12 + c, 3 + b, 18 + c, 3 + b, "paja", 3)
+    l.rect(12 + c, 4 + b, 18 + c, 4 + b, "seta", 1)
+    if paso == 4:                                             # la punta del ala, delante del pico
+        l.rect(16, 13, 18, 16, "garza", 2); l.rect(18, 10, 19, 14, "garza", 3); l.px(19, 9, "garza", 3); l.px(17, 16, "garza", 1)
+    return l
+
+
 def fuko():
     """FUKO: topo minero del Camino Cobrizo. Pelo negro aterciopelado, hocico rosa en forma de estrella, manos
     rosadas enormes de cavar, gafas redondas de cristal muy gordo (casi no ve), casco de cobre con una vela
@@ -1909,4 +1958,9 @@ if __name__ == "__main__":
     for i, f in enumerate(fotos):
         tira.paste(f.imagen(), (i * ANCHO, 0))
     tira.save(os.path.join(destino, "fuko_anda.png"))
+    fotos = [korongo_anda(k) for k in range(7)]                # Korongo, detrás del pez gordo (pasarelas/pez_gordo.gd)
+    tira = Image.new("RGBA", (ANCHO * len(fotos), ALTO), (0, 0, 0, 0))
+    for i, f in enumerate(fotos):
+        tira.paste(f.imagen(), (i * ANCHO, 0))
+    tira.save(os.path.join(destino, "korongo_anda.png"))
     print("Aldeanos dibujados en", destino)

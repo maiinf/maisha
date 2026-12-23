@@ -976,7 +976,7 @@ def crear_pasarelas():
     Oeste: la orilla de la aldea. Islote del norte: el palafito de Korongo, la garza pescadora. Islote grande del
     centro: una zona corrupta (salen ranas de piedra y babosas). Sur: un islote con un secreto tras un matorral.
     Sureste: el islote del ECO PERDIDO, al que lleva una pasarela ROTA («"») que Korongo arregla al devolverle
-    sus nasas. Este: la orilla de la ciénaga. Tres nasas de Korongo repartidas («`»)."""
+    sus nasas. Este: la orilla de la ciénaga."""
     ANCHO, ALTO = 140, 46
     azar = random.Random(143)
     m = [["~" for _ in range(ANCHO)] for _ in range(ALTO)]
@@ -1027,9 +1027,6 @@ def crear_pasarelas():
     # el palafito de Korongo, al norte del islote del norte, y Korongo en su embarcadero
     poner(64, 7, "{")
     poner(68, 12, "}")
-    # nasas: en el islote del norte (al este), en el islote del secreto y dentro de la zona
-    for (x, y) in ((72, 11), (25, 38), (97, 30)):
-        poner(x, y, "`")
     # el eco perdido, en su islote
     poner(115, 40, "@")
     # secreto tras un matorral, en el islote del sur

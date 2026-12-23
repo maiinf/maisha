@@ -1,6 +1,6 @@
 extends Node
 ## Prueba automática de Las Pasarelas (el segundo camino de Raíz): de Cuna de Musgo a la Ciénaga Quieta por
-## pasarelas sobre el agua; la rana de piedra (enemigo nuevo), Korongo y sus nasas, la pasarela rota que arregla
+## pasarelas sobre el agua; la rana de piedra (enemigo nuevo), Korongo y el pez gordo (se le sigue sin hacer ruido), la pasarela rota que arregla
 ## y el segundo eco perdido.
 ## Se ejecuta sin abrir el editor:  godot --headless --path . res://pruebas/ejecutar.tscn -- prueba_pasarelas
 
@@ -76,6 +76,46 @@ func _hablar_con(n: Node) -> void:
 	await _esperar(0.4)
 
 
+## Sigue al pez por las tablas, sin pisar las sueltas; se para si escucha y tira de la cuerda si duerme
+func _seguir(pez: Node2D, maisha: Node2D) -> float:
+	var red := AStarGrid2D.new()
+	red.region = Rect2i(0, 0, pez.filas[0].length(), pez.filas.size())
+	red.cell_size = Vector2(16, 16)
+	red.offset = Vector2(8, 10)
+	red.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	red.update()
+	for y in pez.filas.size():
+		for x in pez.filas[0].length():
+			if not pez.filas[y][x] in "=#.,;" or pez.SUELTAS.has(Vector2i(x, y)):
+				red.set_point_solid(Vector2i(x, y))
+	var t := 0.0
+	var teclas := {"mover_izquierda": Vector2.LEFT, "mover_derecha": Vector2.RIGHT, "mover_arriba": Vector2.UP, "mover_abajo": Vector2.DOWN}
+	while pez.fase != pez.Fase.FIN and t < 150.0:
+		var rumbo := Vector2.ZERO
+		if pez.fase in [pez.Fase.NADA, pez.Fase.ESPERA, pez.Fase.DUERME]:
+			var meta: Vector2 = pez._en(pez.TABLAS, pez._pos)
+			var a := Vector2i((maisha.global_position / 16.0).floor())
+			if maisha.global_position.distance_to(meta) > (34.0 if pez.fase == pez.Fase.DUERME else 24.0):
+				var ruta := red.get_point_path(a, Vector2i((meta / 16.0).floor()), true)
+				if ruta.size() > 1:
+					rumbo = maisha.global_position.direction_to(ruta[1])
+			elif pez.fase == pez.Fase.DUERME:
+				Input.action_press("accion")
+				await get_tree().process_frame
+				await get_tree().process_frame
+				Input.action_release("accion")
+		for n: String in teclas:
+			if rumbo.dot(teclas[n]) > 0.35:
+				Input.action_press(n)
+			else:
+				Input.action_release(n)
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	for n: String in teclas:
+		Input.action_release(n)
+	return t
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -104,8 +144,6 @@ func _ready() -> void:
 	var zonas := get_tree().get_nodes_in_group("zonas")
 	_comprobar(zonas.size() == 1 and zonas[0].tipos_enemigo.has("rana"), "una zona corrupta, donde salen ranas de piedra")
 	_comprobar(region.secretos_total == 1, "un secreto en el islote del sur")
-	var nasas := get_tree().get_nodes_in_group("recogibles").filter(func(n: Node) -> bool: return n.objeto == "nasa")
-	_comprobar(nasas.size() == 3, "tres nasas de Korongo")
 	var korongo: Node2D = get_tree().get_nodes_in_group("aldeanos").filter(func(n: Node) -> bool: return n.id == "korongo")[0]
 	_comprobar(korongo != null, "Korongo, la garza pescadora, junto a su palafito")
 	var rota: Node2D = get_tree().get_first_node_in_group("pasarelas_rotas")
@@ -160,19 +198,43 @@ func _ready() -> void:
 	_comprobar(rana.get("_muriendo"), "una semilla le quita 2: se deshace")
 	maisha.vida = maisha.vida_maxima()
 
-	print("Korongo y sus nasas:")
+	print("Korongo y el pez gordo:")
+	var pez: Node2D = get_tree().current_scene.get_node("Entidades/PezGordo")
 	maisha.global_position = korongo.global_position + Vector2(0, 16)
 	await _hablar_con(korongo)
-	_comprobar(Estado.tiene("encargo_korongo"), "Korongo pide sus tres nasas")
+	_comprobar(Estado.tiene("encargo_korongo") and pez.fase == pez.Fase.ESPERA, "Korongo cuenta lo del pez, y el pez espera dando vueltas")
 	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "nasas_korongo"), "sale el encargo en el diario")
-	for n in nasas:
-		maisha.global_position = n.global_position
-		await _esperar(0.25)
-	_comprobar(Estado.cuantos("nasa") == 3, "se recogen al pasar (%d/3)" % Estado.cuantos("nasa"))
+	maisha.global_position = pez.TABLAS[0]
+	for i in 100:
+		await _esperar(0.05)
+		if pez.fase == pez.Fase.NADA:
+			break
+	_comprobar(pez.fase == pez.Fase.NADA, "con Maisha cerca, echa a nadar")
+	maisha.global_position = pez.TABLAS[1] + Vector2(30, 0)
+	var asustado := false
+	Input.action_press("correr")
+	for i in 60:
+		var lado := "mover_izquierda" if i % 20 < 10 else "mover_derecha"
+		Input.action_press(lado)
+		await _esperar(0.05)
+		Input.action_release(lado)
+		if pez.fase == pez.Fase.HUYE:
+			asustado = true
+			break
+	Input.action_release("correr")
+	_comprobar(asustado and pez._ranas.size() == 2, "si se corre, el pez se va y despiertan dos ranas")
+	for x in pez._ranas:
+		x.queue_free()
+	await _esperar(3.0)
+	_comprobar(pez.fase == pez.Fase.ESPERA and pez.sacadas() == 0 and pez._pos == 0.0, "y vuelve al principio del tramo")
+	maisha.vida = maisha.vida_maxima()
 	var sopas: int = Estado.cuantos("sopa")
-	maisha.global_position = korongo.global_position + Vector2(0, 16)
-	await _esperar(0.3)
-	await _hablar_con(korongo)
+	var antes: int = pez.asustado
+	var tarda := await _seguir(pez, maisha)
+	_comprobar(pez.fase == pez.Fase.FIN and pez.asustado == antes, "andando despacio y quieta cuando escucha, se sacan las tres (%.0f s, %d sustos)" % [tarda, pez.asustado - antes])
+	await _leer_dialogo()
+	await _esperar(2.2)
+	await _leer_dialogo()
 	_comprobar(Estado.tiene("korongo_nasas") and Estado.cuantos("nasa") == 0, "se las entrega")
 	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y Korongo le da dos sopas")
 	await _esperar(1.5)
@@ -184,6 +246,11 @@ func _ready() -> void:
 
 	print("El segundo eco perdido:")
 	var eco: Node2D = get_tree().get_first_node_in_group("ecos_perdidos")
+	for i in 60:
+		if korongo.is_in_group("interactuables"):
+			break
+		await _esperar(0.1)
+	_comprobar(korongo.global_position.distance_to(pez._su_casa) < 4.0 and korongo.is_in_group("interactuables"), "(Korongo ha vuelto volando a su palafito)")
 	maisha.global_position = eco.global_position + Vector2(-14, 4)
 	await _esperar(0.3)
 	eco.interactuar()

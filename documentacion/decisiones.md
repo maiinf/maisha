@@ -745,3 +745,15 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Partidas a medias | Quien ya tenía la galería abierta la conserva. Quien buscaba campanillas las pierde y habla con Fuko de nuevo. |
 | Fallo antiguo arreglado | Si Maisha golpeaba justo después de recibir daño o tomar sopa, podía quedarse sin poder golpear más. Era de todo el juego. |
 | Y otro más | Si el Petrino se deshacía mientras se enseñaba el golpe, las lecciones siguientes ya no salían. |
+
+## 2026-12-23 · El pez gordo (Las Pasarelas)
+
+| Qué | Decisión |
+| --- | --- |
+| **Elegido por Iam** | «Sí, Korongo»: el cuarto de los cinco caminos. Fuera las tres nasas repartidas. |
+| El pez | Se ha tragado las nasas y las lleva detrás, flotando de su cuerda. Es lo que se ve de lejos. |
+| El silencio | No se corre, no se pisan las tablas claras y, cuando el pez escucha, ni un paso. Arriba se ve cuánto ruido llevas. |
+| Korongo | Va delante de puntillas y avisa poniéndose a la pata coja, un momento antes de que el pez escuche. |
+| Si se asusta | Vuelve al principio del tramo y despiertan dos ranas de piedra. Las nasas ya sacadas no se pierden. |
+| El final | Con la última sale el pez entero. Korongo no lo quiere pescar: «¿Y mañana qué hago?». |
+| Partidas a medias | Las nasas ya recogidas valen: el pez solo lleva las que falten. |

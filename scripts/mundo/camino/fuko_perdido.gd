@@ -316,11 +316,5 @@ func _dibujar_ondas() -> void:
 
 
 func _dibujar_frase() -> void:
-	if _frase_dura <= 0.0 or _dialogo == null or _dialogo.hablando:
-		return
-	var ancho := FUENTE.get_string_size(_frase, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 50.0
-	var x := roundf(320.0 - ancho / 2.0)
-	PIEL.caja(_lienzo, Rect2(x, 266, roundf(ancho), 26), "terciopelo", 0.94)
-	_lienzo.draw_texture_rect_region(CARA, Rect2(x + 6, 264, 24, 24), Rect2(0, 0, 24, 24))
-	_lienzo.draw_string(FUENTE, Vector2(x + 37, 285), _frase, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.8))
-	_lienzo.draw_string(FUENTE, Vector2(x + 36, 284), _frase, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, PIEL.CREMA)
+	if _frase_dura > 0.0 and _dialogo and not _dialogo.hablando:
+		PIEL.frase(_lienzo, CARA, _frase, FUENTE)

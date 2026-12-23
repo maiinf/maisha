@@ -214,6 +214,16 @@ static func marco_retrato(lienzo: CanvasItem, rect: Rect2, col_acento := ORO, al
 	esquinas_oro(lienzo, Rect2(r.position + Vector2(1, 1), r.size - Vector2(2, 2)), col_acento, alfa, 4.0)
 
 
+## Lo que va soltando un personaje mientras se juega (Fuko, Korongo): su cara y la frase, abajo y centrado
+static func frase(lienzo: CanvasItem, cara: Texture2D, texto: String, fuente: Font) -> void:
+	var ancho := roundf(fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 50.0)
+	var x := roundf(320.0 - ancho / 2.0)
+	caja(lienzo, Rect2(x, 266, ancho, 26), "terciopelo", 0.94)
+	lienzo.draw_texture_rect_region(cara, Rect2(x + 6, 264, 24, 24), Rect2(0, 0, 24, 24))
+	lienzo.draw_string(fuente, Vector2(x + 37, 285), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0, 0, 0, 0.8))
+	lienzo.draw_string(fuente, Vector2(x + 36, 284), texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, CREMA)
+
+
 ## Barra / medidor pixel-art biselado con cola animada, brillo y muescas opcionales
 static func medidor(lienzo: CanvasItem, rect: Rect2, prop: float, col_relleno: Color, cola := -1.0,
 		col_cola := Color(0.95, 0.85, 0.55), alfa := 1.0, marcas := 0, umbral := -1.0) -> void:

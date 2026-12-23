@@ -9,6 +9,9 @@ Genera:
                                                          aterrizando, atontada y golpeada (blanca)
   arte/mundos/raiz/objetos/nasa.png          2 × 12×12   una nasa de Korongo (cesta de mimbre para pescar)
   y su icono (16×16) en arte/interfaz/objetos.png (el 20.º)
+  arte/mundos/raiz/pasarelas/pez_sombra.png  4 × 72×30  el pez gordo visto desde arriba, bajo el agua (nada)
+  arte/mundos/raiz/pasarelas/pez_salta.png   64×46      el pez gordo de lado, en el aire y con la boca abierta
+  arte/mundos/raiz/pasarelas/tabla_suelta.png 2 × 16×16  las tablas que crujen (de pie y tumbada)
 """
 import os
 import sys
@@ -241,8 +244,95 @@ def pixeles(filas, col):
     return img
 
 
+PEZ = ["#0c2226", "#16353a", "#214a4c", "#316260", "#4a7f74", "#6f9f88", "#a5c4a0"]
+PANZA = ["#6a5a34", "#94804a", "#bda766", "#dfcf94", "#f4ebc4"]
+
+
+def pez_sombra(k):
+    """El pez gordo desde arriba, nadando hacia la derecha: cabezota ancha con bigotes, aletas y la cola que ondula."""
+    W, H = 72, 30
+    lz = Lienzo(W, H, s=8, semilla=191)
+    onda = np.sin(k * np.pi / 2)
+    eje = lambda x: 15 + onda * max(0.0, (44 - x) / 44.0) ** 1.6 * 6.0          # la columna: quieta la cabeza, se mueve la cola
+    # la cola: dos lóbulos en abanico
+    fx, fy = 9, eje(9)
+    for lado in (-1, 1):
+        lz.sombrear(lz.poligono([(fx + 4, fy), (fx - 8, fy + lado * (9 - onda * lado * 2) - onda * 2), (fx - 5, fy + lado * 1.5)]), PEZ[1:5], 1.5, LUZ)
+    # las aletas de los lados, que reman
+    for lado in (-1, 1):
+        ay = eje(44) + lado * 8
+        lz.sombrear(lz.poligono([(49, ay - lado * 2), (35 - onda * lado * 3, ay + lado * 6), (38, ay - lado)]), PEZ[1:5], 1.5, LUZ)
+    # el cuerpo, de la cola a la cabeza
+    cuerpo = lz._vacia()
+    for x in np.linspace(9, 62, 60):
+        g = np.interp(x, (9, 18, 30, 42, 52, 58, 62), (1.6, 2.6, 5.4, 8.4, 9.4, 8.6, 6.4))
+        cuerpo = np.maximum(cuerpo, lz.circulo(x, eje(x), g))
+    lz.sombrear(cuerpo, PEZ, 6, LUZ, textura=lz.ruido(1.6, 3, semilla=192), fuerza_tex=0.3)
+    # el lomo: una raya oscura con su aleta y manchas a los lados
+    lz.pintar(lz.trazo([(x, eje(x)) for x in np.linspace(12, 50, 16)], 1.6, 0.6) * cuerpo, PEZ[0], 0.8)
+    for i, x in enumerate((18, 25, 32, 39)):
+        for lado in (-1, 1):
+            lz.pintar(lz.elipse(x, eje(x) + lado * 4.4, 1.9, 1.2) * cuerpo, PEZ[1], 0.55)
+    # la boca, los bigotes y los ojos (saltones: es lo que se le ve moverse)
+    lz.pintar(lz.trazo([(65, 11), (67, 15), (65, 19)], 0.9) * cuerpo, PEZ[0])
+    for lado in (-1, 1):
+        lz.pintar(lz.trazo([(62, 15 + lado * 4), (69, 15 + lado * 8), (66 + onda, 15 + lado * 13)], 1.3, 0.8), PEZ[5])
+        ojo = lz.circulo(58, 15 + lado * 6, 1.7)
+        lz.pintar(ojo, "#d8c870"); lz.pintar(lz.circulo(58.5, 15 + lado * 6, 0.9), "#0a1416")
+    return lz.sprite(contorno=0.5)
+
+
+def pez_salta():
+    """El pez gordo de lado, en el aire: arqueado, la panza clara, la bocaza abierta y los bigotes al viento."""
+    W, H = 64, 46
+    lz = Lienzo(W, H, s=8, semilla=195)
+    eje = lambda x: 21 + ((x - 34) / 30.0) ** 2 * 11.0                          # arqueado como un puente
+    for lado in (-1, 1):                                                       # la cola
+        lz.sombrear(lz.poligono([(12, 27), (1 if lado < 0 else 6, 29 if lado < 0 else 42), (8, 32)]), PEZ[1:6], 1.5, LUZ)
+    lz.sombrear(lz.poligono([(24, 14), (30, 2), (40, 5), (44, 12)]), PEZ[1:6], 2, LUZ,
+                textura=np.sin(lz.x * 2.4) * 0.5 + 0.5, fuerza_tex=0.4)          # la aleta del lomo
+    cuerpo = lz._vacia()
+    for x in np.linspace(9, 52, 60):
+        g = 11.5 * np.sin(np.clip((x - 4) / 58.0, 0, 1) ** 0.9 * np.pi * 0.84 + 0.1)
+        cuerpo = np.maximum(cuerpo, lz.circulo(x, eje(x), max(2.0, g)))
+    lz.sombrear(cuerpo, PEZ[1:], 7, LUZ, textura=lz.ruido(1.5, 3, semilla=196), fuerza_tex=0.3)
+    panza = lz._vacia()
+    for x in np.linspace(14, 54, 40):
+        panza = np.maximum(panza, lz.circulo(x, eje(x) + 7.5, 6.0 * np.sin(np.clip((x - 8) / 52, 0, 1) * np.pi)))
+    lz.sombrear(panza * cuerpo, PANZA, 5, LUZ)
+    for x in range(16, 46, 5):                                                 # escamas
+        for dy in (-4, 0):
+            lz.pintar(lz.trazo([(x, eje(x) + dy - 1.5), (x + 1.6, eje(x) + dy), (x, eje(x) + dy + 1.5)], 0.5) * cuerpo * (1 - panza), PEZ[2], 0.8)
+    boca = lz.elipse(55.5, 31, 6.2, 5.4, 35)
+    lz.sombrear(lz.elipse(55, 30.5, 7.6, 6.8, 35), PANZA[1:], 2, LUZ)            # los labios, gordos
+    lz.pintar(boca, "#3a1420"); lz.pintar(lz.elipse(54, 33, 3.2, 2.2, 35), "#a84a58")
+    for (p, q) in (((52, 36), (45, 44)), ((59, 25), (63, 16)), ((56, 37), (53, 45))):     # los bigotes
+        lz.pintar(lz.trazo([p, ((p[0] + q[0]) / 2 + 1.5, (p[1] + q[1]) / 2), q], 0.9, 0.35), PEZ[3])
+    lz.sombrear(lz.poligono([(36, 30), (27, 42), (42, 37)]), PEZ[1:6], 1.5, LUZ)   # la aleta
+    lz.pintar(lz.circulo(46.5, 18.5, 3.2), "#f0e4a0"); lz.pintar(lz.circulo(47.4, 18.8, 1.8), "#0a1416")
+    lz.pintar(lz.circulo(46.6, 17.8, 0.7), "#ffffff")
+    return lz.sprite(contorno=CONTORNO)
+
+
+def tabla_suelta(tumbada):
+    """Una tabla que cruje: más clara que las demás, combada, con la punta rota y un clavo salido."""
+    lz = Lienzo(16, 16, s=8, semilla=198)
+    lz.pintar(rect(lz, 0, 0, 16, 16), "#1d130c")                                  # el hueco oscuro que se ve alrededor
+    for (a, b, tono) in ((1.0, 7.2, 0), (8.4, 15.0, 1)):
+        m = lz.poligono([(a, 0.6), (b, 1.4 - tono), (b - 0.6, 14.6 + tono), ((a + b) / 2, 13.4), (a + 0.5, 15.2)])
+        lz.sombrear(m, ["#4a3626", "#6a4f38", "#86684a", "#9c7e5a", "#b0926c"], 1.4, LUZ, textura=vetas(lz, 0.4, 9, False, 199 + tono), fuerza_tex=0.45)
+    lz.pintar(lz.trazo([(3, 4), (5, 8), (3.6, 12)], 0.5), "#4a3524")
+    for (x, y) in ((4, 2.6), (11.6, 12.4)):
+        lz.pintar(lz.circulo(x, y, 0.9), "#2a2a2e"); lz.pintar(lz.circulo(x - 0.3, y - 0.3, 0.4), "#c8c8c0")
+    img = lz.sprite()
+    return np.rot90(img).copy() if tumbada else img
+
+
 def main():
     os.makedirs(SALIDA, exist_ok=True)
+    tira([pez_sombra(k) for k in range(4)]).save(os.path.join(SALIDA, "pez_sombra.png"))
+    Image.fromarray(pez_salta(), "RGBA").save(os.path.join(SALIDA, "pez_salta.png"))
+    tira([tabla_suelta(k) for k in (False, True)]).save(os.path.join(SALIDA, "tabla_suelta.png"))
     Image.fromarray(palafito(), "RGBA").save(os.path.join(SALIDA, "palafito.png"))
     tira([rana(k) for k in range(6)]).save(os.path.join(SALIDA, "rana.png"))
     hoja = Image.new("RGBA", (24, 12), (0, 0, 0, 0))

@@ -1072,9 +1072,9 @@
 		{
 			"id": "nasas_korongo",
 			"tipo": "encargo",
-			"titulo": "Las nasas de Korongo",
+			"titulo": "El pez gordo",
 			"quien": "korongo",
-			"texto": "Korongo, una garza pescadora de Las Pasarelas, ha perdido tres nasas: las ranas de piedra de Giza se las llevaron.",
+			"texto": "Un pez enorme de Las Pasarelas se ha tragado las tres nasas de Korongo y las lleva detrás, flotando. Hay que seguir su sombra sin hacer ruido y tirar de la cuerda cuando se duerma.",
 			"aparece": [
 				"encargo_korongo"
 			],
@@ -1084,7 +1084,7 @@
 			"premio": "La pasarela del sureste y dos sopas",
 			"pasos": [
 				{
-					"texto": "Busca las nasas de Korongo ({n}/{total})",
+					"texto": "Sigue al pez sin hacer ruido ({n}/{total})",
 					"objeto": {
 						"nasa": 3
 					},
@@ -1093,7 +1093,7 @@
 					],
 					"ir": {
 						"escena": "las_pasarelas",
-						"buscar": "grupo:recogibles"
+						"buscar": "grupo:pez_gordo"
 					}
 				},
 				{

@@ -36,7 +36,6 @@ entidades = NodePath("../Entidades")
 textos_carteles = Array[String](["← Cuna de Musgo", "Ciénaga Quieta →"])
 tipos_enemigo = PackedStringArray("rana", "babosa", "rana")
 viajero = "korongo"
-objeto_encargo = "nasa"
 
 [node name="Ambiente" type="Node2D" parent="." groups=["ambiente"]]
 z_index = 3
