@@ -1556,10 +1556,12 @@
 				"lineas": [
 					"¡Alguien! ¡Por fin! Hola, soy Sungura, guardo semillas, vivo aquí, ese es mi hórreo, luego te lo enseño, es que tengo un problema, ¿tienes un momento?",
 					"@Maisha: Sí.",
-					"¡Qué bien! Pues mira, yo tenía tres mazorcas de maíz antiguo, del que ya no queda, y vinieron unos cuervos de hierro y zas, zas y zas.",
-					"Una se les cayó en el bancal del oeste, otra junto a la acequia, al sureste, y la otra en esa mancha morada del este. Fui a por esa, vi la mancha y volví. Muy deprisa. Volver se me da muy bien.",
-					"Es que si se pierden, nadie vuelve a probar ese maíz. ¡Nadie! ¡Y sabe a nuez! No lo puedo ni pensar.",
-					"Tráemelas y te vacío el foso del huerto viejo, que en medio hay una piedra rarísima y desde aquí no llego. Y mira que salto."
+					"¡Qué bien! He sembrado el bancal. Entero. Con maíz antiguo, del que ya no queda. ¡Sabe a nuez! Y en la otra punta hay tres mazorcas maduras. Y no puedo.",
+					"@Maisha: ¿No llegas? Está ahí.",
+					"¡Ir, voy! ¡Lo malo es volver! Con una mazorca en brazos me emociono, y si me emociono, piso. Y si piso una semilla, bajan los cuervos de hierro y zas, zas y zas.",
+					"@Maisha: ¿Y dónde están las semillas?",
+					"Eso lo saben mis pies. Yo no. Yo cruzo, tú miras, y luego pasas por donde yo. ¡Igualito! ¡Sin saltarte nada!",
+					"Y te vacío el foso del huerto viejo, que en medio hay una piedra rarísima. ¡Venga, al palo de la cinta! ¡Ya voy yo! ¡Ya casi estoy!"
 				]
 			},
 			{
@@ -1584,6 +1586,8 @@
 				},
 				"lineas": [
 					"¡Las tres! ¡Con todos los granos! Los he contado. Sí, ya, cuento deprisa.",
+					"@Maisha: Mira detrás.",
+					"¡Ha brotado! ¡El bancal! ¡Que ha brotado! ...Un momento. Me siento. Ya. Ya me levanto.",
 					"Toma, sopa de maíz, dos cuencos. ¡No es de ESTE maíz, no pongas esa cara! ¡Y ahora, a la compuerta!"
 				],
 				"despues": [
@@ -1601,7 +1605,8 @@
 				],
 				"lineas": [
 					"¿{mazorca} de tres? Vas bien, vas muy bien, no quiero meterte prisa. ¿Te estoy metiendo prisa?",
-					"El bancal del oeste, la acequia del sureste y la mancha del este. Los cuervos marcan una raya en el suelo antes de tirarse. Si la ves, ¡salta!"
+					"Del palo de la cinta al maíz, por donde yo pise. Si se te olvida, tira de la cinta y corro otra vez. ¡Me encanta!",
+					"Y los cuervos marcan una raya en el suelo antes de tirarse. Si la ves, ¡salta!"
 				]
 			},
 			{

@@ -1094,7 +1094,7 @@ def crear_senda():
     Huertas y bancales de los antiguos labradores, con vallas, pacas y setos. Una ACEQUIA cruza de lado a lado
     (con un puentecito) y sube por el este hasta un huerto rodeado de agua: allí, en medio, el cuarto ECO PERDIDO.
     El foso del huerto («"») se vacía cuando SUNGURA, la liebre guardasemillas, cierra la compuerta al devolverle
-    sus tres mazorcas antiguas. Sungura vive en un hórreo («{»), al oeste, junto a la acequia. Una zona corrupta al
+    sus tres mazorcas antiguas (se sacan del bancal de al lado, camino_sungura.gd). Sungura vive en un hórreo («{»), al oeste, junto a la acequia. Una zona corrupta al
     este y un secreto tras un matorral en el seto del oeste. Abajo, verde de la aldea; arriba, el pasto seco del campo."""
     ANCHO, ALTO = 64, 100
     azar = random.Random(151)
@@ -1180,9 +1180,6 @@ def crear_senda():
     # pacas de heno sueltas
     for (x, y) in ((22, 58), (36, 50), (12, 26), (40, 70), (20, 90), (50, 94)):
         poner(x, y, "+")
-    # las tres mazorcas: en el bancal del oeste, junto a la acequia del sur-este y dentro de la zona
-    for (x, y) in ((10, 50), (50, 70), (48, 46)):
-        poner(x, y, "`")
     # secreto tras un matorral en el seto del oeste
     poner(3, 36, "X")
     for (dx, dy) in [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0)]:

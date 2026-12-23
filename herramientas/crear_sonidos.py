@@ -75,6 +75,16 @@ def menu_atras():
     return reverb(p.entera(), 0.8, 0.15)
 
 
+def paso_surco():
+    """Un pasito de Sungura en la tierra, con su nota (el juego la sube o la baja según la fila del bancal)."""
+    tierra = paso_bajo(ruido(0.07), 900) * adsr(_n(0.07), 0.002, 0.03, 0.2, 0.03) * 0.5
+    p = Pista(0.6)
+    p.poner(tierra, 0.0)
+    p.poner(kalimba("D5", 0.6), 0.0, 0.8)
+    p.poner(balafon("D5", 0.4), 0.0, 0.3)
+    return reverb(p.entera(), 0.7, 0.14)
+
+
 def mochila_abrir():
     """Una bolsa de tela que se abre y una notita."""
     roce = paso_banda(ruido(0.18), 1500, 6000) * adsr(_n(0.18), 0.03, 0.05, 0.4, 0.08) * 0.35
@@ -3621,6 +3631,7 @@ EFECTOS = {
     "jua_ola": (jua_ola, 0.80),
     "candado_brilla": (candado_brilla, 0.78),
     "candado_golpe": (candado_golpe, 0.82),
+    "paso_surco": (paso_surco, 0.7),
 }
 
 AMBIENTES = {

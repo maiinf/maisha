@@ -1239,9 +1239,9 @@
 		{
 			"id": "mazorcas_sungura",
 			"tipo": "encargo",
-			"titulo": "Las mazorcas de Sungura",
+			"titulo": "Por donde pisa Sungura",
 			"quien": "sungura",
-			"texto": "Sungura, una liebre de la Senda de los Surcos, guarda las semillas de los cultivos antiguos de Raíz. Los cuervos de óxido le han robado tres mazorcas.",
+			"texto": "Sungura ha sembrado su bancal con maíz antiguo y no recuerda dónde. Sus pies, sí. Hay que fijarse en su camino y repetirlo igual, sin pisar las semillas, para sacar tres mazorcas de la otra punta.",
 			"aparece": [
 				"encargo_sungura"
 			],
@@ -1251,7 +1251,7 @@
 			"premio": "El huerto de la acequia y dos sopas",
 			"pasos": [
 				{
-					"texto": "Busca las mazorcas de Sungura ({n}/{total})",
+					"texto": "Repite el camino de Sungura ({n}/{total})",
 					"objeto": {
 						"mazorca": 3
 					},
@@ -1260,7 +1260,7 @@
 					],
 					"ir": {
 						"escena": "senda_surcos",
-						"buscar": "grupo:recogibles"
+						"buscar": "grupo:camino_sungura"
 					}
 				},
 				{

@@ -757,3 +757,16 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Si se asusta | Vuelve al principio del tramo y despiertan dos ranas de piedra. Las nasas ya sacadas no se pierden. |
 | El final | Con la última sale el pez entero. Korongo no lo quiere pescar: «¿Y mañana qué hago?». |
 | Partidas a medias | Las nasas ya recogidas valen: el pez solo lleva las que falten. |
+
+## 2026-12-23 · Por donde pisa Sungura (Senda de los Surcos)
+
+| Qué | Decisión |
+| --- | --- |
+| **Elegido por Iam** | «Sí, Sungura»: el quinto y último de los cinco caminos. Fuera las tres mazorcas repartidas. |
+| El bancal | Está sembrado y no se ve dónde. En la otra punta hay tres matas de maíz antiguo. |
+| La memoria | Sungura lo cruza y los montones se encienden y suenan. Luego se repite igual, del palo de la cinta al maíz. |
+| Si se olvida | Se tira de la cinta y Sungura corre otra vez, sin castigo y las veces que haga falta. |
+| Si se pisa una semilla | Bajan dos cuervos de óxido. Con cada fallo Sungura va más despacio y la huella dura más. |
+| Tres caminos | Cada vez más largos. El tercero lo enseña empezando por el final, que es su manía al contar las cosas. |
+| El final | Brota el bancal entero y se queda así para siempre. |
+| **Las rutas repetidas** | Terminadas: Cañada, Orilla, Cobrizo, Pasarelas y Surcos piden cada una algo distinto. |

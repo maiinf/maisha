@@ -10,6 +10,10 @@ Genera:
   arte/mundos/raiz/senda/cuervo.png      6 × 26×22   el CUERVO DE ÓXIDO (enemigo): alas arriba, alas abajo, en picado,
                                                      posado picoteando, atontado y golpeado (blanco en el juego)
   arte/mundos/raiz/objetos/mazorca.png   2 × 12×12   una mazorca de maíz antiguo de Sungura
+  arte/mundos/raiz/senda/monton.png      4 × 24×24   un montoncito del bancal, visto desde arriba: sembrado, con la
+                                                     huella dorada de Sungura, pisado (semillas fuera) y brotado
+  arte/mundos/raiz/senda/maiz.png        2 × 30×46   la mata de maíz antiguo, con su mazorca y sin ella
+  arte/mundos/raiz/senda/palo.png        16×28       el palo de la cinta: por ahí se empieza a cruzar
   y su icono (16×16) en arte/interfaz/objetos.png (el 22.º)
 """
 import os
@@ -172,6 +176,81 @@ def cuervo(estado):
     return lz.sprite(contorno=CONTORNO)
 
 
+TIERRA = ["#24140c", "#3a2214", "#54331e", "#6e472a", "#8a5e38", "#a87a4a"]
+HOJA = ["#1e3a1a", "#2f5a26", "#457a34", "#64993f", "#8fbf55", "#bfe07a"]
+
+
+def monton(estado):
+    """Un montoncito de tierra del bancal, desde arriba. 0 sembrado · 1 con la huella dorada · 2 pisado · 3 brotado."""
+    lz = Lienzo(24, 24, s=8, semilla=171)
+    if estado == 2:
+        lz.pintar(lz.desenfocar(lz.elipse(12, 13, 9, 7), 0.8), TIERRA[0], 0.75)
+        hueco = lz.elipse(12, 13, 7.4, 5.4)
+        lz.sombrear(hueco, TIERRA[:4], 1.0, (0.6, 0.7, 0.5), textura=lz.ruido(0.7, 2, semilla=172), fuerza_tex=0.6)
+        for (x, y, c) in ((8, 11, 4), (11, 15, 5), (14.5, 11.5, 4), (16, 15, 3), (12.5, 12.5, 5), (5, 16, 4), (19, 10, 4)):
+            lz.pintar(lz.elipse(x, y + 0.5, 1.5, 1.1, 30), TIERRA[0], 0.8)
+            lz.pintar(lz.elipse(x, y, 1.4, 1.0, 30), MAIZ[c])
+        return lz.sprite(contorno=0.0)
+    lz.pintar(lz.desenfocar(lz.elipse(12.4, 13.8, 8.8, 6.2), 1.0), TIERRA[0], 0.6)
+    loma = lz.elipse(12, 12.8, 7.8, 5.2)
+    lz.sombrear(loma, ["#2a180e", "#3a2214", "#482a18", "#56351f", "#664226"], 2.6, LUZ, textura=lz.ruido(0.6, 2, semilla=173), fuerza_tex=0.85)
+    for (x, y) in ((8.6, 11), (13.4, 10), (15.6, 13.6), (10.6, 14.8)):      # terrones y pajitas
+        lz.pintar(lz.circulo(x, y, 0.8), TIERRA[1], 0.9)
+        lz.pintar(lz.trazo([(x + 1, y + 0.6), (x + 2.6, y)], 0.35), TIERRA[5], 0.7)
+    if estado == 1:
+        lz.brillo(lz.desenfocar(lz.elipse(12, 12.8, 8.4, 6), 1.0), "#f2c45a", 2.0, 0.55)
+        for (x, y) in ((9.4, 14.4), (14.6, 14.4)):            # las dos patas largas de atrás y las manos, delante
+            lz.pintar(lz.elipse(x, y, 1.6, 3.0), "#fde27e")
+        for (x, y) in ((11, 8.6), (13.6, 9.4)):
+            lz.pintar(lz.circulo(x, y, 1.2), "#fff3c0")
+    if estado == 3:
+        for (x, y, k) in ((8, 12, 0.8), (13, 10, 1.0), (16, 14, 0.85), (11, 15.5, 0.9)):
+            for lado in (-1, 1):
+                lz.pintar(lz.poligono([(x, y + 1.6), (x + lado * 3.4 * k, y - 2.6 * k), (x + lado * 0.8, y - 0.6)]), HOJA[4 if lado < 0 else 3])
+            lz.pintar(lz.trazo([(x, y + 2), (x, y - 1.6 * k)], 0.6), HOJA[5])
+    return lz.sprite(contorno=0.0)
+
+
+def maiz(con_mazorca):
+    """La mata de maíz antiguo, más alta que Maisha: caña, hojas largas que se doblan, el penacho y una mazorca gorda."""
+    lz = Lienzo(30, 46, s=8, semilla=181)
+    lz.pintar(lz.desenfocar(lz.elipse(15, 43.4, 8, 1.8), 0.7), "#120c08", 0.55)
+    lz.sombrear(lz.elipse(15, 42.6, 6.4, 2.4), TIERRA[1:], 1.6, LUZ, textura=lz.ruido(0.7, 2, semilla=182), fuerza_tex=0.5)
+    cana = lz.trazo([(15, 43), (14.6, 28), (15.2, 8)], 1.7, 1.0)
+    lz.sombrear(cana, HOJA, 1.0, LUZ)
+    for y in (36, 29, 22, 15):
+        lz.pintar(lz.trazo([(13.4, y), (16.4, y)], 0.5), HOJA[1], 0.8)
+    for (y, lado, largo, cae) in ((37, -1, 11, 1), (33, 1, 12, 3), (27, -1, 13, 4), (22, 1, 12, 5), (16, -1, 9, 3), (13, 1, 8, 2)):
+        x = 15
+        hoja = lz.poligono([(x, y), (x + lado * largo * 0.45, y - 6.4), (x + lado * largo, y + cae), (x + lado * largo * 0.55, y - 1.0), (x, y + 4.0)])
+        lz.sombrear(hoja, HOJA, 1.2, LUZ, textura=lz.ruido(0.6, 2, semilla=183 + y), fuerza_tex=0.3)
+        lz.pintar(lz.trazo([(x, y + 1), (x + lado * largo * 0.48, y - 4.8), (x + lado * largo * 0.94, y + cae - 0.4)], 0.35), HOJA[5], 0.7)
+    for (dx, dy) in ((-4, -5), (-2, -7), (0.4, -7.6), (2.6, -6.6), (4.4, -4.6)):       # el penacho
+        lz.pintar(lz.trazo([(15.2, 9), (15.2 + dx * 0.6, 9 + dy * 0.7), (15.2 + dx, 9 + dy)], 0.7, 0.4), MAIZ[4 if dx < 1 else 3])
+    if con_mazorca:
+        lz.brillo(lz.desenfocar(lz.elipse(19.4, 25, 4.6, 7, 14), 1.0), "#f2c45a", 1.6, 0.45)
+        lz.sombrear(lz.elipse(19.4, 25, 3.0, 6.0, 14), MAIZ, 1.8, LUZ, textura=((lz.y + lz.x * 0.25) % 1.7 < 0.8) * 1.0, fuerza_tex=0.55)
+        for (x, y) in ((18.6, 22), (20.4, 25), (19, 27.4)):
+            lz.pintar(lz.circulo(x, y, 0.7), MAIZ_ROJO[2])
+        lz.sombrear(lz.poligono([(16, 24), (16.6, 32), (20, 32.6), (18, 29)]), HOJA, 0.8, LUZ)
+        lz.sombrear(lz.poligono([(22.8, 25), (22, 31.6), (18.6, 32.8), (20.6, 29.4)]), HOJA, 0.8, LUZ)
+    else:
+        lz.sombrear(lz.poligono([(15.6, 28), (19.4, 29), (20.4, 33), (17, 32)]), HOJA[:4], 0.8, LUZ)
+    return lz.sprite(contorno=CONTORNO)
+
+
+def palo():
+    """El palo de la cinta: una estaca clavada con un lazo rojo que vuela. Por ahí se empieza."""
+    lz = Lienzo(16, 28, s=8, semilla=191)
+    lz.pintar(lz.desenfocar(lz.elipse(8, 26, 4.6, 1.3), 0.6), "#120c08", 0.55)
+    lz.sombrear(rect(lz, 6.4, 3, 9.4, 26), MADERA, 1.2, LUZ, textura=vetas(lz, 0.6, 192), fuerza_tex=0.5)
+    lz.sombrear(lz.elipse(7.9, 3.2, 1.6, 0.9), MADERA[2:], 0.6, LUZ)
+    for puntos in ([(8.6, 7), (13, 6), (15.4, 9.4), (12.6, 11), (9, 11)], [(8.4, 9), (12.6, 12), (13.4, 18), (10, 15.4), (6.8, 11)]):
+        lz.sombrear(lz.poligono(puntos), MAIZ_ROJO[1:] + ["#f08a78"], 0.8, LUZ)
+    lz.sombrear(rect(lz, 5.4, 6.4, 10.4, 10.4), MAIZ_ROJO[1:] + ["#f08a78"], 0.8, LUZ)
+    return lz.sprite(contorno=CONTORNO)
+
+
 MAZORCA_COL = {"o": "5a2a10", "c": "c0702a", "C": "e09a3a", "L": "f2c45a", "B": "fde27e", "h": "3e6a2a", "H": "6a8246", "r": "a8343a"}
 MAZORCA_1 = [
     "............",
@@ -225,6 +304,9 @@ def main():
     os.makedirs(SALIDA, exist_ok=True)
     Image.fromarray(horreo(), "RGBA").save(os.path.join(SALIDA, "horreo.png"))
     tira([cuervo(k) for k in range(6)]).save(os.path.join(SALIDA, "cuervo.png"))
+    tira([monton(k) for k in range(4)]).save(os.path.join(SALIDA, "monton.png"))
+    tira([maiz(True), maiz(False)]).save(os.path.join(SALIDA, "maiz.png"))
+    Image.fromarray(palo(), "RGBA").save(os.path.join(SALIDA, "palo.png"))
     hoja = Image.new("RGBA", (24, 12), (0, 0, 0, 0))
     hoja.alpha_composite(pixeles(MAZORCA_1, MAZORCA_COL), (0, 0))
     hoja.alpha_composite(pixeles(MAZORCA_2, MAZORCA_COL), (12, 0))

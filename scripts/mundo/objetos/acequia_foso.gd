@@ -1,6 +1,6 @@
 extends Node2D
 ## EL FOSO DE LA ACEQUIA («"» en la Senda de los Surcos): el agua que rodea el huerto del eco. No se puede cruzar.
-## Cuando se pone su «marca» (Sungura cierra la compuerta al devolverle sus mazorcas), el agua baja poco a poco,
+## Cuando se pone su «marca» (Sungura cierra la compuerta al llevarle sus mazorcas), el agua baja poco a poco,
 ## con un gorgoteo, y queda el fondo de barro húmedo: ya se puede pasar.
 ## El fondo (tierra) lo pinta pintar_suelo.py; el agua la dibuja este nodo, encima.
 

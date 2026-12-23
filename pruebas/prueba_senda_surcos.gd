@@ -1,6 +1,6 @@
 extends Node
 ## Prueba automática de la Senda de los Surcos (el cuarto camino de Raíz): de Cuna de Musgo al Campo Segado;
-## el cuervo de óxido (enemigo nuevo), Sungura y sus mazorcas, la acequia, el foso que se vacía y el cuarto eco.
+## el cuervo de óxido (enemigo nuevo), Sungura y su bancal (se repite su camino de memoria), la acequia, el foso que se vacía y el cuarto eco.
 ## Se ejecuta sin abrir el editor:  godot --headless --path . res://pruebas/ejecutar.tscn -- prueba_senda_surcos
 
 const R := preload("res://scripts/combate/reglas_combate.gd")
@@ -75,6 +75,63 @@ func _hablar_con(n: Node) -> void:
 	await _esperar(0.4)
 
 
+func _hasta(bancal: Node2D, fase: int) -> void:
+	for i in 900:
+		if bancal.fase == fase:
+			return
+		await get_tree().physics_frame
+
+
+## Cada camino empieza y acaba en el borde y no se toca a sí mismo (si no, habría atajos)
+func _caminos_claros(bancal: Node2D) -> bool:
+	var largo := 0
+	for r: Dictionary in bancal.RONDAS:
+		var c: Array = r["camino"]
+		var montones: Array[Vector2i] = [c[0]]
+		for i in c.size() - 1:
+			while montones[-1] != c[i + 1]:
+				montones.append(montones[-1] + (c[i + 1] - c[i] as Vector2i).sign())
+		for i in montones.size():
+			for j in range(i + 2, montones.size()):
+				if (montones[i] - montones[j]).length_squared() <= 1:
+					return false
+		if montones.size() <= largo:
+			return false
+		largo = montones.size()
+	return true
+
+
+## Va al palo por fuera del bancal, mira y repite el camino andando con las teclas
+func _repetir_caminos(bancal: Node2D, maisha: Node2D) -> float:
+	var t := 0.0
+	var teclas := {"mover_izquierda": Vector2.LEFT, "mover_derecha": Vector2.RIGHT, "mover_arriba": Vector2.UP, "mover_abajo": Vector2.DOWN}
+	while bancal.fase != bancal.Fase.FIN and t < 100.0:
+		var meta := maisha.global_position
+		if bancal.fase == bancal.Fase.TURNO:
+			meta = bancal.centro(bancal.camino[mini(bancal.hecho + 1, bancal.camino.size() - 1)])
+			if bancal.hecho >= 0:                             # (primero, al centro del montón: así no se come las esquinas)
+				var aqui: Vector2 = bancal.centro(bancal.camino[bancal.hecho])
+				var sigue := meta - aqui
+				if absf((maisha.global_position - aqui).dot(Vector2(sigue.y, sigue.x).normalized())) > 4.0:
+					meta = aqui
+		elif bancal.fase == bancal.Fase.ESPERA:
+			meta = bancal._palo.position
+			var pies := maisha.global_position
+			if bancal.BANCAL.grow(6).intersects(Rect2(pies, Vector2.ZERO).expand(meta)) and pies.distance_to(meta) > 60.0:
+				meta = Vector2(pies.x, 1374.0) if absf(pies.y - 1374.0) > 6.0 else Vector2(meta.x, 1374.0)
+		var rumbo := meta - maisha.global_position
+		for n: String in teclas:
+			if rumbo.dot(teclas[n]) > 2.0:
+				Input.action_press(n)
+			else:
+				Input.action_release(n)
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	for n: String in teclas:
+		Input.action_release(n)
+	return t
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -105,8 +162,6 @@ func _ready() -> void:
 	var zonas := get_tree().get_nodes_in_group("zonas")
 	_comprobar(zonas.size() == 1 and zonas[0].tipos_enemigo.has("cuervo"), "una zona corrupta, donde salen cuervos de óxido")
 	_comprobar(region.secretos_total == 1, "un secreto en el seto del oeste")
-	var mazorcas := get_tree().get_nodes_in_group("recogibles").filter(func(n: Node) -> bool: return n.objeto == "mazorca")
-	_comprobar(mazorcas.size() == 3, "tres mazorcas de Sungura")
 	var sungura: Node2D = get_tree().get_nodes_in_group("aldeanos").filter(func(n: Node) -> bool: return n.id == "sungura")[0]
 	_comprobar(sungura != null, "Sungura, la liebre guardasemillas, junto a su hórreo")
 	var foso: Node2D = get_tree().get_first_node_in_group("acequias")
@@ -165,21 +220,54 @@ func _ready() -> void:
 	_comprobar(cuervo.get("_muriendo"), "la explosión le da aunque vuele: se deshace")
 	maisha.vida = maisha.vida_maxima()
 
-	print("Sungura y sus mazorcas:")
+	print("Sungura y su bancal:")
+	var bancal: Node2D = get_tree().current_scene.get_node("Entidades/Bancal")
+	_comprobar(_caminos_claros(bancal), "los tres caminos tienen una sola forma de hacerse y cada vez son más largos")
 	maisha.global_position = sungura.global_position + Vector2(0, 16)
 	await _hablar_con(sungura)
-	_comprobar(Estado.tiene("encargo_sungura") and Estado.tiene("sungura_conocida"), "Sungura pide sus tres mazorcas")
+	_comprobar(Estado.tiene("encargo_sungura") and bancal.fase != bancal.Fase.QUIETO, "Sungura cuenta lo del bancal y se va al palo")
 	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "mazorcas_sungura"), "sale el encargo en el diario")
-	for n in mazorcas:
-		maisha.global_position = n.global_position
-		await _esperar(0.25)
-	_comprobar(Estado.cuantos("mazorca") == 3, "se recogen al pasar (%d/3)" % Estado.cuantos("mazorca"))
+	await _hasta(bancal, bancal.Fase.ESPERA)
+	maisha.global_position = bancal._palo.position + Vector2(8, 0)
+	await _hasta(bancal, bancal.Fase.MUESTRA)
+	await _esperar(1.5)
+	_comprobar(bancal._luz.size() >= 2, "al llegar al palo, corre y va encendiendo su camino (%d)" % bancal._luz.size())
+	maisha.global_position = bancal.centro(bancal.camino[0])
+	await _esperar(0.1)
+	_comprobar(bancal.fase == bancal.Fase.BRINCA and bancal.fallos == 0, "si Maisha entra antes de tiempo, vuelve a empezar, sin castigo")
+	maisha.global_position = bancal._palo.position + Vector2(8, 0)
+	await _hasta(bancal, bancal.Fase.TURNO)
+	_comprobar(bancal.fase == bancal.Fase.TURNO, "y luego le toca a Maisha")
+	maisha.global_position = bancal.centro(bancal.camino[-1])
+	await _esperar(0.2)
+	_comprobar(bancal.hecho == -1 and Estado.cuantos("mazorca") == 0, "entrar por el final no vale")
+	maisha.global_position = bancal.centro(bancal.camino[0])
+	await _esperar(0.1)
+	_comprobar(bancal.hecho == 0, "por el palo, sí")
+	maisha.global_position = bancal.centro(Vector2i(9, 3))
+	await _esperar(0.2)
+	_comprobar(bancal.fase == bancal.Fase.CUERVOS and bancal._cuervos.size() == 2, "al pisar una semilla bajan dos cuervos")
+	maisha.global_position = bancal._palo.position + Vector2(8, 0)
+	for c in bancal._cuervos:
+		c.morir()
+	await _hasta(bancal, bancal.Fase.MUESTRA)
+	_comprobar(bancal.fase == bancal.Fase.MUESTRA and bancal._ritmo() < bancal.RONDAS[0]["paso"], "espantados, corre otra vez y más despacio")
+	await _hasta(bancal, bancal.Fase.TURNO)
+	bancal._palo.interactuar()
+	await _hasta(bancal, bancal.Fase.MUESTRA)
+	_comprobar(bancal.fase == bancal.Fase.MUESTRA and bancal.fallos == 1, "tirando de la cinta, lo repite")
+	maisha.vida = maisha.vida_maxima()
 	var sopas: int = Estado.cuantos("sopa")
-	maisha.global_position = sungura.global_position + Vector2(0, 16)
-	await _esperar(0.3)
-	await _hablar_con(sungura)
+	var tarda := await _repetir_caminos(bancal, maisha)
+	_comprobar(bancal.fase == bancal.Fase.FIN and bancal.fallos == 1, "repitiendo su camino a pie se sacan las tres (%.0f s, %d fallos más)" % [tarda, bancal.fallos - 1])
+	await _esperar(1.6)
+	await _leer_dialogo()
+	await _esperar(2.2)
+	await _leer_dialogo()
 	_comprobar(Estado.tiene("sungura_mazorcas") and Estado.cuantos("mazorca") == 0, "se las entrega")
 	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y Sungura le da dos sopas")
+	await _esperar(2.0)
+	_comprobar(sungura.global_position.distance_to(bancal._su_casa) < 4.0 and sungura.is_in_group("interactuables"), "(y vuelve a su hórreo)")
 	await _esperar(2.0)
 	_comprobar(foso.vacia(), "Sungura cierra la compuerta y el foso se vacía")
 	maisha.global_position = Vector2(41 * 16, 18 * 16 + 8)

@@ -622,6 +622,66 @@ def sungura():
     return l
 
 
+def sungura_corre(paso):
+    """Sungura de lado (hacia la derecha), a brincos por el bancal: 0 recogida para saltar · 1 estirada en el aire ·
+    2 cae sobre las manos · 3 sentada, muy tiesa, con las orejas arriba · 4 brinca de alegría con los brazos en alto ·
+    5 agachada, tapándose los ojos con las orejas."""
+    l = Lienzo()
+
+    def oreja(x, y, dx, dy, largo, tono):
+        for i in range(largo):
+            a, b = round(x + dx * i), round(y + dy * i)
+            l.px(a, b, "liebre", tono); l.px(a + 1, b, "liebre", tono if i < largo - 1 else 3)
+            if 1 < i < largo - 1 and tono > 1:
+                l.px(a + 1, b, "rubor", 0)
+
+    # cuerpo (x, y, ancho, alto), cabeza y orejas (hacia dónde van) de cada postura
+    cx, cy, rx, ry, hx, hy, ox, oy = {
+        0: (9.5, 23.5, 6.2, 5.4, 15, 17.5, -0.55, -0.85), 1: (10.5, 19.5, 7.6, 4.0, 18, 14.5, -1.0, -0.3),
+        2: (10, 21.5, 6.6, 4.8, 16.5, 19.5, -0.8, -0.65), 3: (10.5, 23, 5.4, 6.4, 13, 13.5, 0.05, -1.0),
+        4: (11, 20.5, 5.0, 6.2, 12.5, 11.5, -0.3, -0.95), 5: (11, 25.5, 6.6, 4.6, 14.5, 23, 0.0, 0.0)}[paso]
+    if paso == 1:                                             # las patas: estiradas, atrás y delante
+        l.rect(0, 22, 5, 23, "liebre", 1); l.rect(0, 23, 3, 24, "liebre", 2); l.rect(16, 21, 22, 21, "liebre", 1); l.rect(17, 20, 23, 20, "liebre", 2)
+    elif paso == 2:
+        l.rect(3, 26, 9, 27, "liebre", 1); l.rect(7, 28, 12, 28, "liebre", 2); l.rect(15, 24, 16, 30, "liebre", 1); l.rect(17, 23, 18, 30, "liebre", 2)
+    elif paso == 4:
+        l.rect(7, 26, 9, 28, "liebre", 1); l.rect(12, 26, 14, 28, "liebre", 2); l.rect(8, 29, 11, 29, "liebre", 2); l.rect(13, 29, 17, 29, "liebre", 3)
+        for i in range(5):
+            l.rect(4 - i // 2, 17 - i, 5 - i // 2, 17 - i, "liebre", 2); l.rect(17 + i // 2, 17 - i, 18 + i // 2, 17 - i, "liebre", 3)
+    else:
+        l.rect(5, 28, 9, 30, "liebre", 1); l.rect(6, 30, 14, 30, "liebre", 2)
+        if paso != 5:
+            l.rect(14, 24, 15, 29, "liebre", 2); l.rect(14, 30, 17, 30, "liebre", 3)
+    if paso not in (3, 4, 5):
+        oreja(hx - 1, hy - 3, ox * 0.9, oy * 1.05, 8, 1)      # la oreja de detrás
+    elif paso != 5:
+        oreja(hx + 1, hy - 3, ox + 0.3, oy, 8, 1)
+    l.ovalo(cx, cy, rx, ry, "liebre")
+    l.ovalo(cx + 1.5, cy + 1.6, rx * 0.6, ry * 0.55, "pie_seta", plano=True)   # el delantal de saco
+    l.px(int(cx) + 1, int(cy) + 1, "maiz", 3); l.px(int(cx) + 3, int(cy) + 1, "musgo", 3); l.px(int(cx) + 2, int(cy) + 2, "pie_seta", 0)
+    rabo = (int(cx - rx), int(cy - 1))
+    l.rect(rabo[0] - 1, rabo[1], rabo[0], rabo[1] + 1, "hocico", 3)
+    if paso != 1:
+        l.ovalo(cx - 1.6, cy + 2.2, 3.0, 2.8, "liebre")       # el muslo
+    l.ovalo(hx, hy, 4.0, 3.5, "liebre")                       # cabeza
+    l.ovalo(hx + 2.2, hy + 1.2, 1.9, 1.5, "hocico", plano=True)
+    l.px(int(hx) + 4, int(hy), "rubor")
+    if paso == 5:                                             # las orejas, delante de los ojos
+        for y in range(7):
+            l.rect(11, 20 + y, 14, 20 + y, "liebre", 1); l.rect(15, 20 + y, 18, 20 + y, "liebre", 1)
+            l.rect(12, 19 + y, 13, 19 + y, "liebre", 3); l.rect(16, 19 + y, 17, 19 + y, "liebre", 3)
+        l.rect(12, 21, 12, 24, "rubor", 0); l.rect(16, 21, 16, 24, "rubor", 0)
+        return l
+    l.rect(int(hx) + 1, int(hy) - 1, int(hx) + 1, int(hy), "ojo"); l.px(int(hx) + 1, int(hy) - 1, "brillo")
+    if paso == 4:
+        l.rect(int(hx) + 3, int(hy) + 2, int(hx) + 4, int(hy) + 2, "nariz")
+    oreja(hx - 1, hy - 3, ox, oy, 9 if paso != 4 else 8, 2)
+    # el pañuelo verde, con la punta al viento
+    px, py = int((cx + hx) / 2 + 1), int((cy + hy) / 2 + (0 if paso in (3, 4) else 1))
+    l.rect(px - 2, py, px + 1, py + 1, "musgo", 2); l.px(px - 3, py + (1 if paso != 1 else -1), "musgo", 3); l.px(px - 4, py + (2 if paso != 1 else -1), "musgo", 1)
+    return l
+
+
 def mbuzi():
     """MBUZI: cabra montés pastora de la Cañada del Eco, mayor y tranquila. Pelo blanco con manchas grises, cuernos
     gruesos que se curvan hacia atrás y hacia fuera, barba larga, ojos entornados con cejas blancas, orejas caídas
@@ -1963,4 +2023,9 @@ if __name__ == "__main__":
     for i, f in enumerate(fotos):
         tira.paste(f.imagen(), (i * ANCHO, 0))
     tira.save(os.path.join(destino, "korongo_anda.png"))
+    fotos = [sungura_corre(k) for k in range(6)]               # Sungura, por el bancal (senda/camino_sungura.gd)
+    tira = Image.new("RGBA", (ANCHO * len(fotos), ALTO), (0, 0, 0, 0))
+    for i, f in enumerate(fotos):
+        tira.paste(f.imagen(), (i * ANCHO, 0))
+    tira.save(os.path.join(destino, "sungura_corre.png"))
     print("Aldeanos dibujados en", destino)

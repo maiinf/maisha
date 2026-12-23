@@ -65,7 +65,7 @@ const VOLUMEN := {
 	"konokono_escupe": -5.0, "konokono_dolor": -3.0, "konokono_vencida": -2.0, "babosa_chof": -9.0, "sorber": -4.0,
 	"cosechadora_arranca": -2.0, "cosechadora_tolva": -5.0, "cosechadora_tuerca": -5.0, "cosechadora_atascada": -2.0,
 	"cosechadora_ira": -3.0, "cosechadora_embiste": -3.0, "cosechadora_choque": -2.0, "cosechadora_dolor": -2.0,
-	"cosechadora_vencida": -2.0, "cosechadora_fuego": -3.0, "fuego_quema": -5.0, "comprar": -3.0, "cristal": -5.0, "eco_voz": -2.0, "pagina": -4.0, "libro_abrir": -3.0, "libro_cerrar": -3.0, "pluma": -8.0, "topo_excava": -4.0, "topo_sale": -2.0, "campanilla": -5.0, "cuervo_graznido": -4.0, "cuervo_picado": -3.0, "agua_baja": -3.0,
+	"cosechadora_vencida": -2.0, "cosechadora_fuego": -3.0, "fuego_quema": -5.0, "comprar": -3.0, "cristal": -5.0, "eco_voz": -2.0, "pagina": -4.0, "libro_abrir": -3.0, "libro_cerrar": -3.0, "pluma": -8.0, "topo_excava": -4.0, "topo_sale": -2.0, "campanilla": -5.0, "paso_surco": -4.0, "cuervo_graznido": -4.0, "cuervo_picado": -3.0, "agua_baja": -3.0,
 	"rana_croa": -6.0, "rana_salta": -7.0, "rana_cae": -4.0,
 	"murcielago_chillido": -6.0, "murcielago_grito": -3.0, "onda_rebota": -5.0, "murcielago_mareo": -5.0,
 	"murcielago_aleteo": -8.0, "bundi_ulula": -4.0, "bundi_conjura": -5.0, "bundi_lanza": -5.0, "bundi_esfuma": -6.0,
@@ -347,7 +347,7 @@ func _process(delta: float) -> void:
 # --- Efectos --------------------------------------------------------------------
 
 ## Un efecto de sonido. «donde»: posición en el mundo (si está lejos de la cámara, suena más flojo o no suena)
-func efecto(nombre: String, volumen_db := 0.0, donde: Variant = null, variar := 0.05) -> void:
+func efecto(nombre: String, volumen_db := 0.0, donde: Variant = null, variar := 0.05, tono := 1.0) -> void:
 	if _ultimo.get(nombre, -1) == Engine.get_process_frames():
 		return
 	var vol: float = float(VOLUMEN.get(nombre, -4.0)) + volumen_db
@@ -373,7 +373,7 @@ func efecto(nombre: String, volumen_db := 0.0, donde: Variant = null, variar := 
 		_efectos.push_back(_efectos.pop_front())
 	jugador.stream = stream
 	jugador.volume_db = vol
-	jugador.pitch_scale = 1.0 + randf_range(-variar, variar)
+	jugador.pitch_scale = tono + randf_range(-variar, variar)
 	jugador.play()
 
 
