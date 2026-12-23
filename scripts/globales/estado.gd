@@ -48,8 +48,6 @@ const OBJETOS := {
 		"texto": "Una cesta de mimbre para pescar, de Korongo. Las ranas de piedra se la llevaron."},
 	"campanilla": {"uno": "Campanilla de cobre", "encargo": 3, "hecho": "fuko_campanillas", "icono": 20,
 		"texto": "Una campanilla de cobre de Fuko. Colgada en un cruce de galerías, le dice por dónde va sin necesidad de ver."},
-	"remo": {"uno": "Remo de Kasia", "encargo": 3, "hecho": "kasia_remos", "icono": 23,
-		"texto": "Un remo de madera de fresno, con una cinta roja atada en el mango. Kasia ata una cinta a cada remo para saber cuál es cuál."},
 	"mazorca": {"uno": "Mazorca antigua", "encargo": 3, "hecho": "sungura_mazorcas", "icono": 21,
 		"texto": "Maíz de los antiguos labradores de Raíz, de granos dorados y alguno rojo. Sungura guarda sus semillas para que no se pierdan."},
 	"ficha_taa": {"uno": "Ficha del Índice", "encargo": 0, "hecho": "", "icono": 27,

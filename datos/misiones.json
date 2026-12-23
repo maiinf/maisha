@@ -1198,34 +1198,34 @@
 			]
 		},
 		{
-			"id": "remos_kasia",
+			"id": "carrera_kasia",
 			"tipo": "encargo",
-			"titulo": "Los remos de Kasia",
+			"titulo": "La carrera de Kasia",
 			"quien": "kasia",
-			"texto": "Kasia, una nutria barquera de la Orilla de Juncos, cruza el río en su balsa. La corriente se le llevó tres remos y los cangrejos de herrumbre se los han quedado.",
+			"texto": "Kasia, una nutria barquera de la Orilla de Juncos, no le presta la balsa a nadie que corra menos que ella. Ella va por el río y tú por la orilla.",
 			"aparece": [
 				"encargo_kasia"
 			],
 			"hecha": [
 				"kasia_remos"
 			],
-			"premio": "Un viaje en balsa al banco de arena y dos sopas",
+			"premio": "La balsa de Kasia, para cruzar al banco de arena, y dos sopas",
 			"pasos": [
 				{
-					"texto": "Busca los remos de Kasia ({n}/{total})",
-					"objeto": {
-						"remo": 3
-					},
+					"texto": "Gánale la carrera a Kasia",
+					"hecho": [
+						"kasia_carrera"
+					],
 					"hecho_tambien": [
 						"kasia_remos"
 					],
 					"ir": {
 						"escena": "orilla_juncos",
-						"buscar": "grupo:recogibles"
+						"buscar": "grupo:meta_carrera"
 					}
 				},
 				{
-					"texto": "Llévale los remos a Kasia",
+					"texto": "Habla con Kasia",
 					"hecho": [
 						"kasia_remos"
 					],

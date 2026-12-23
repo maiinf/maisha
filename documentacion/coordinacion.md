@@ -186,6 +186,7 @@ Nada de confirmar cosa por cosa. **Confiamos y nos contamos lo que hacemos.**
 - 2026-12-23 · claude · **Diálogos reescritos** en los cinco `datos/dialogos/*.json`: más naturales y con Maisha contestando. En `scripts/interfaz/dialogo.gd`, una línea `@Maisha: …` la dice otro personaje (nombre en verde, sin retrato). Prueba nueva: `prueba_dialogos`.
 - 2026-12-23 · claude · **Arranque nuevo en el Kitovu: el asalto de noche** (`asalto.gd`, `shamba_rastrillo.gd`, `casa_shamba.gd`). La primera pelea suena con «combate» y la noche es una hora fija del reloj (`Reloj.hora_fija`, nueva): si algún día quieres otra luz o una música propia para esa noche, el sitio es ese.
 - 2026-12-23 · claude · **Cañada del Eco, a pastorear**: el encargo de Mbuzi ya no son tres cencerros, ahora se pastorean sus doce cabras. Corral nuevo de piezas sueltas (`canada/corral.gd`), cabras repintadas y sonido `balido`. En `edificios_hd2d.gd` no he tocado nada: `aprisco.png` mide ahora 96 de ancho, sin el corral pintado.
+- 2026-12-23 · claude · **Orilla de Juncos, a correr**: el encargo de Kasia ya no son tres remos, ahora es una carrera (`orilla/carrera.gd`): ella por el río en la balsa y Maisha por la orilla, saltando cangrejos. Nuevos `kasia_rema`, `cangrejitos`, `poste` y `meta`; `balsa.png` es ahora un solo dibujo. No he tocado tu motor. La carrera usa la música de la orilla: si te apetece componerle una versión más rápida, estupendo.
 
 ---
 

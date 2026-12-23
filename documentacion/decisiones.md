@@ -720,3 +720,14 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | El corral | Ya no va pintado en la casa: es de verdad, con muro, portillo, pesebre y abrevadero. En 3D el pintado tapaba a las cabras. |
 | Las cabras, repintadas | Más grandes, en tres pelajes, y andan con cuatro fotogramas. No se vuelven grises con la cañada, para que se vean. |
 | Partidas a medias | Quien ya tenía el encargo hecho lo conserva. Quien lo tenía a medias pierde los cencerros recogidos y pasa a las cabras. |
+
+## 2026-12-23 · La carrera de Kasia (Orilla de Juncos)
+
+| Qué | Decisión |
+| --- | --- |
+| **Elegido por Iam** | «Sí, la carrera»: el segundo de los cinco caminos. Fuera los tres remos. |
+| El recorrido | Poste del norte, poste del sur y vuelta a la raya. Así Kasia te adelanta bajando y la puedes cazar subiendo, al final. |
+| Los cangrejos | Son de arena, no de herrumbre: se saltan con Acción. Un tropezón frena, pero no quita vida. |
+| Perder | No castiga: se repite hablando con Kasia, y cada vez rema un poco más cansada. |
+| La balsa | Ya no está rota: es suya y no se la presta a quien corra menos que ella. |
+| Partidas a medias | Quien ya tenía la balsa la conserva. Quien buscaba los remos pasa a la carrera. |

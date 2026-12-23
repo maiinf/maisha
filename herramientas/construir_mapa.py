@@ -3063,8 +3063,8 @@ def crear_orilla():
     """La Orilla de Juncos (64x100, de sur a norte): el camino de la Ciénaga Quieta (sur) al Embarcadero Junco
     (norte). Por el este baja el RÍO ANCHO, con camas de juncos en las orillas y un banco de arena en medio, donde
     está el sexto ECO PERDIDO. Por el oeste, el camino entre juncos y sauces. A media altura, la CASA DE BARCAS de
-    KASIA, la nutria barquera (encargo: tres remos que se llevó la corriente); al devolvérselos arregla su BALSA («"» en
-    esta orilla: el embarcadero roto) y lleva a Maisha al banco de arena. Una zona corrupta en una playa del sur
+    KASIA, la nutria barquera (encargo: ganarle una carrera por la orilla, sin nada en el mapa); entonces presta su BALSA
+    («"» en esta orilla) para cruzar al banco de arena. Una zona corrupta en una playa del sur
     y un secreto entre los juncos del noroeste."""
     ANCHO, ALTO = 64, 100
     azar = random.Random(191)
@@ -3116,7 +3116,7 @@ def crear_orilla():
 
     camino([(20, 99), (21, 88), (16, 72), (18, 58), (24, 46), (22, 32), (17, 18), (20, 0)])
     camino([(19, 44), (27, 43), (34, 43), (rio[41][0] - 1, 42)], 1)   # → la casa de barcas y el embarcadero de la balsa
-    # el embarcadero roto: la balsa que cruza al banco de arena (cerrado hasta que la nutria la arregla)
+    # el embarcadero: la balsa que cruza al banco de arena (Kasia la presta cuando se le gana la carrera)
     for x in range(rio[41][0], 46):
         for y in (41, 42):
             if m[y][x] == "~":
@@ -3126,9 +3126,6 @@ def crear_orilla():
     poner(rio[41][0] - 4, 41, "}")
     # el eco, en el banco de arena
     poner(50, 40, "@")
-    # los tres remos: en la playa de la zona, entre los juncos del norte y río abajo, en la orilla
-    for (x, y) in ((24, 78), (rio[14][0] - 2, 14), (rio[90][0] - 2, 90)):
-        poner(x, y, "`")
     # el secreto, entre los juncos del noroeste, tras un matorral
     poner(6, 12, "X")
     poner(5, 13, "M"); poner(6, 13, "M"); poner(7, 13, "M")

@@ -5,6 +5,8 @@ extends StaticBody2D
 ## y desaparece con «esconder_si» (p. ej. Corteza se mete en su taller al reconstruirlo:
 ## si pasa delante de Maisha, camina hasta la puerta del edificio «se_mete_en»).
 
+signal ha_hablado                  # al acabar del todo la conversación
+
 const CHARLA := preload("res://scripts/mundo/charla.gd")
 const SOMBRA := preload("res://scripts/personajes/sombra.gd")
 const AMBAR := Color("e6a852")
@@ -111,6 +113,7 @@ func interactuar() -> void:
 	await CHARLA.hablar(self, id)
 	_tiene_novedad = CHARLA.tiene_novedad(id)
 	queue_redraw()
+	ha_hablado.emit()
 
 
 func _al_poner_marca(marca: String) -> void:

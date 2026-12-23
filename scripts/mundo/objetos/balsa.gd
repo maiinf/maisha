@@ -1,11 +1,10 @@
 extends Node2D
 ## LA BALSA DE KASIA («"» en la Orilla de Juncos): las casillas «"» son el trecho de río que cruza la balsa, del
 ## embarcadero (oeste) al banco de arena (este). El agua no se puede pisar nunca.
-##   - Sin su «marca» la balsa está medio hundida junto al embarcadero, rota: al mirarla, Maisha piensa que así no
-##     se puede usar.
-##   - Con la marca (Kasia la arregla al devolverle sus remos) flota en el embarcadero. Con Acción, Maisha se sube y
-##     la balsa cruza sola al otro lado, despacio y meciéndose; allí Maisha baja a tierra. Para volver, igual.
-## Dibujo: arte/mundos/raiz/orilla/balsa.png (herramientas/pintar_orilla.py): 0 hundida · 1 a flote.
+##   - Sin su «marca» es solo de Kasia: hay un letrero, y Maisha no se sube. Kasia rema en ella en su carrera.
+##   - Con la marca (Kasia la presta cuando se le gana) Maisha se sube con Acción y la balsa cruza sola al otro lado,
+##     despacio y meciéndose; allí Maisha baja a tierra. Para volver, igual.
+## Dibujo: arte/mundos/raiz/orilla/balsa.png (herramientas/pintar_orilla.py).
 
 const R := preload("res://scripts/combate/reglas_combate.gd")
 const CHARLA := preload("res://scripts/mundo/charla.gd")
@@ -54,16 +53,11 @@ func _ready() -> void:
 		cuerpo.add_child(forma)
 	_sprite = Sprite2D.new()
 	_sprite.texture = DIBUJO
-	_sprite.hframes = 2
-	_sprite.frame = 1 if Estado.tiene(marca) else 0
 	_sprite.position = _oeste
 	add_child(_sprite)
-	Estado.marca_puesta.connect(func(m: String) -> void:
-		if m == marca:
-			_sacar_del_agua())
 
 
-func arreglada() -> bool:
+func prestada() -> bool:
 	return Estado.tiene(marca)
 
 
@@ -76,21 +70,21 @@ func interactuar() -> void:
 	await usar()
 
 
-## Kasia la saca del agua: la balsa sube, chorrea y queda a flote
-func _sacar_del_agua() -> void:
-	var t := create_tween()
-	t.tween_property(_sprite, "position:y", _oeste.y + 4.0, 0.3)
-	t.tween_callback(func() -> void:
-		_sprite.frame = 1
-		Sonido.efecto("kambare_salta", -8.0, _sprite.global_position))
-	t.tween_property(_sprite, "position:y", _oeste.y, 0.5).set_trans(Tween.TRANS_BACK)
+## En la carrera la lleva Kasia (carrera.gd)
+func llevar(donde: Vector2) -> void:
+	_sprite.global_position = donde
+
+
+func volver() -> void:
+	en_el_este = false
+	_sprite.position = _oeste
 
 
 func usar() -> void:
 	if cruzando:
 		return
-	if not arreglada():
-		await CHARLA.hablar(self, "orilla_balsa_rota")
+	if not prestada():
+		await CHARLA.hablar(self, "orilla_balsa")
 		return
 	var maisha := get_tree().get_first_node_in_group("maisha") as Node2D
 	if maisha == null:
@@ -121,6 +115,5 @@ func usar() -> void:
 
 func _process(delta: float) -> void:
 	_tiempo += delta
-	if arreglada():
-		_sprite.rotation = sin(_tiempo * 1.6) * 0.03
-		_sprite.offset.y = sin(_tiempo * 2.0) * 0.8
+	_sprite.rotation = sin(_tiempo * 1.6) * 0.03
+	_sprite.offset.y = sin(_tiempo * 2.0) * 0.8

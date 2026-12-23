@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://068ciibltvw8"
-path="res://.godot/imported/remo_n.png-44847a209194d67b7460b212e9b70df9.ctex"
+uid="uid://duhrkvyjrcyqp"
+path="res://.godot/imported/poste_n.png-1f393c39f8e1b1e7b5a091a63eda35e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/mundos/raiz/objetos/remo_n.png"
-dest_files=["res://.godot/imported/remo_n.png-44847a209194d67b7460b212e9b70df9.ctex"]
+source_file="res://arte/mundos/raiz/orilla/poste_n.png"
+dest_files=["res://.godot/imported/poste_n.png-1f393c39f8e1b1e7b5a091a63eda35e5.ctex"]
 
 [params]
 

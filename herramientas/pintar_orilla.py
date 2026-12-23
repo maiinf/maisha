@@ -6,13 +6,14 @@ Genera:
   arte/mundos/raiz/orilla/casa_barcas.png  96×72      la casa de Kasia, la nutria barquera: una caseta de tablas sobre
                                                       pilotes en la orilla, con tejado de juncos, una puerta grande
                                                       para sacar la barca, redes tendidas, una boya, y el soporte de
-                                                      los remos con tres huecos vacíos
-  arte/mundos/raiz/orilla/balsa.png        2 × 40×26  la balsa de troncos atados: 0 medio hundida (rota), 1 a flote,
-                                                      con su pértiga
+                                                      los remos, vacío
+  arte/mundos/raiz/orilla/balsa.png        40×26      «la Rápida», la balsa de troncos atados, con su pértiga
+  arte/mundos/raiz/orilla/kasia_rema.png   4×2, 40×36 Kasia remando (a un lado y al otro): fila 0 de frente, 1 de espaldas
+  arte/mundos/raiz/orilla/cangrejitos.png  4 × 24×21  los cangrejos de arena de la carrera: andando ×3 y con las pinzas arriba
+  arte/mundos/raiz/orilla/poste.png        20×46      el poste de la carrera, a rayas, con su campana
+  arte/mundos/raiz/orilla/meta.png         92×40      la raya de salida: dos palos y una cuerda con banderines
   arte/mundos/raiz/orilla/cangrejo.png     6 × 26×20  el CANGREJO DE HERRUMBRE (enemigo): andando ×2, en guardia
                                                       (pinzas delante), panza arriba, pellizcando y golpeado
-  arte/mundos/raiz/objetos/remo.png        2 × 12×12  un remo de Kasia
-  y su icono (16×16) en arte/interfaz/objetos.png (el 24.º)
 """
 import os
 import sys
@@ -111,32 +112,139 @@ def casa_barcas():
     return lz.sprite(contorno=0.4)
 
 
-def balsa(k):
-    """La balsa de troncos: 0 medio hundida y torcida (rota, falta un tronco), 1 a flote, con su pértiga."""
+def balsa():
+    """La balsa de troncos, a flote, con su pértiga."""
     W, H = 40, 26
-    lz = Lienzo(W, H, s=6, semilla=271 + k)
-    if k == 1:
-        lz.pintar(lz.desenfocar(lz.elipse(20, 20, 18, 3.4), 1.0), "#0e1a1a", 0.5)
-    troncos = 5 if k == 1 else 4
-    for i in range(troncos):
+    lz = Lienzo(W, H, s=6, semilla=272)
+    lz.pintar(lz.desenfocar(lz.elipse(20, 20, 18, 3.4), 1.0), "#0e1a1a", 0.5)
+    for i in range(5):
         y = 9 + i * 2.8
-        hundido = (0 if k == 1 else i * 1.2)
-        t = lz.trazo([(3, y + hundido * 0.4), (37, y - (1.5 if k == 0 and i == 0 else 0))], 2.6)
+        t = lz.trazo([(3, y), (37, y)], 2.6)
         lz.sombrear(t, MADERA[1:7], 1.4, LUZ, textura=vetas(lz, 0.4, 9, True, 272 + i), fuerza_tex=0.45)
         lz.pintar(lz.elipse(37, y, 1.0, 1.3), "#a07a50")                              # el corte del tronco
     for x in (9, 31):                                                                    # las cuerdas
-        lz.pintar(lz.trazo([(x, 7.5), (x + 0.5, 9 + troncos * 2.8)], 0.7), "#a48656")
-    if k == 0:
-        # el agua por encima de la mitad de la balsa
-        agua = lz.poligono([(0, 15), (40, 11), (40, 26), (0, 26)])
-        lz.pintar(agua, AGUA[2], 0.75)
-        lz.pintar(agua * (np.sin(lz.x * 0.9 + lz.y * 2) > 0.85), AGUA[4], 0.6)
-    else:
-        # la pértiga, apoyada encima
-        lz.sombrear(lz.trazo([(5, 6), (35, 18)], 0.9), MADERA[3:8], 0.6, LUZ)
-        for y in (21.5, 23):
-            lz.pintar(lz.trazo([(2, y), (38, y)], 0.4), AGUA[4], 0.5)                 # las ondas
+        lz.pintar(lz.trazo([(x, 7.5), (x + 0.5, 23)], 0.7), "#a48656")
+    lz.sombrear(lz.trazo([(5, 6), (35, 18)], 0.9), MADERA[3:8], 0.6, LUZ)                # la pértiga
+    for y in (21.5, 23):
+        lz.pintar(lz.trazo([(2, y), (38, y)], 0.4), AGUA[4], 0.5)                     # las ondas
     return lz.sprite(contorno=CONTORNO * 0.8)
+
+
+def kasia_rema(k, espaldas):
+    """Kasia de pie en la balsa, remando con las dos manos: 0 la pala entra por la derecha, 1 empuja, 2 y 3 por la
+    izquierda. Es la misma Kasia de dibujar_aldeanos.py, sin el remo al hombro."""
+    from dibujar_aldeanos import kasia, MATERIALES
+    l = kasia()
+    for y in range(32):
+        for x in range(24):
+            if l.m[y][x] and (l.m[y][x][0] == "concha" or (y > 15 and (x > 17 or x < 6) and y < 28)):
+                l.m[y][x] = None                                                         # (fuera el remo y los brazos)
+            if espaldas and l.m[y][x] and l.m[y][x][0] not in ("pelo", "paja", "bufanda"):
+                l.m[y][x] = ("pelo", 2 if x < 13 else 1)
+    if espaldas:
+        for (x, y) in ((8, 9), (9, 9), (9, 10), (8, 14), (9, 18), (8, 19), (9, 20)):
+            l.px(x, y, "pelo", 3)
+        for (x, y) in ((11, 27), (12, 27), (11, 28), (12, 28), (12, 29), (13, 29), (13, 30), (14, 30)):
+            l.px(x, y, "pelo", 1)                                                        # la cola, por detrás
+    img = Image.new("RGBA", (40, 36), (0, 0, 0, 0))
+    hondo = k % 2                                                                        # 1 = la pala, dentro del agua
+    img.alpha_composite(l.imagen(), (8, 3 + hondo))
+    col = {n: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for n, h in
+           {"o": "251812", "c": "905C45", "C": "B88A62", "r": "B02531", "p0": "2B1E17", "p": "7C5843", "P": "A57559", "a": "D6EFEA", "A": "8CC4C4"}.items()}
+    # el remo, cruzado delante del cuerpo: del hombro de un lado a la pala del otro
+    x0, y0, x1, y1 = (9, 15, 33, 28 + hondo * 3)
+    n = 60
+    puntos = [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)) for i in range(n + 1)]
+    remo = {}
+    for i, (x, y) in enumerate(puntos):
+        ancho = 1 if i < n * 0.76 else 2
+        for d in range(-ancho, ancho + 1):
+            remo[(x, y + d)] = "o" if abs(d) == ancho else ("C" if d < 0 or ancho == 1 else "c")
+        if n * 0.68 < i < n * 0.76:
+            remo[(x, y)] = "r"                                                           # la cinta roja
+    capa = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    for (x, y), t in remo.items():
+        if 0 <= x < 40 and 0 <= y < 36:
+            capa.putpixel((x, y), col[t])
+    for i in (int(n * 0.16), int(n * 0.52)):                                             # las dos manos
+        mx, my = puntos[i]
+        for dx, dy, t in ((-1, -1, "p"), (0, -1, "P"), (1, -1, "p"), (-1, 0, "p"), (0, 0, "P"), (1, 0, "p"), (-1, 1, "p0"), (0, 1, "p"), (1, 1, "p0"),
+                          (0, -2, "p0"), (-2, 0, "p0"), (2, 0, "p0")):
+            capa.putpixel((mx + dx, my + dy), col[t])
+    if hondo:                                                                            # la salpicadura
+        for (x, y, t) in ((36, 27, "a"), (37, 24, "A"), (35, 25, "A"), (38, 28, "a"), (29, 32, "a"), (28, 30, "A"), (37, 31, "a"), (32, 33, "a"), (34, 33, "a"), (30, 33, "A"), (36, 33, "A")):
+            capa.putpixel((x, y), col[t])
+    if k >= 2:
+        capa = capa.transpose(Image.FLIP_LEFT_RIGHT)
+    img.alpha_composite(capa)
+    return np.asarray(img)
+
+
+def cangrejito(k):
+    """Un cangrejo de arena, vivo (nada de herrumbre): coral, de ojos saltones y bien alzado sobre las patas, que en 3D lo
+    bajo se aplasta. 0-2 andando de lado, 3 con las pinzas arriba (lo han pisado)."""
+    lz = Lienzo(24, 21, s=8, semilla=291)
+    CORAL = ["#5a1a14", "#9a3424", "#d0583a", "#ee8a5c", "#fbbf90"]
+    lz.pintar(lz.desenfocar(lz.elipse(12, 19.4, 8.5, 1.1), 0.4), "#0e0c0a", 0.5)
+    paso = (0.0, 1.0, -1.0, 0.0)[k]
+    for i in range(3):
+        for lado in (-1, 1):
+            d = paso * (1 if (i + (lado > 0)) % 2 else -1)
+            lz.pintar(lz.trazo([(12 + lado * 5, 13 + i * 0.6), (12 + lado * (9.0 - i * 1.6), 13.4 + i * 0.7), (12 + lado * (10.0 - i * 2.4) + d, 19)], 0.95), CORAL[1])
+    lz.sombrear(lz.elipse(12, 11.6, 7, 5), CORAL, 3.4, LUZ, textura=lz.ruido(0.8, 2, semilla=292), fuerza_tex=0.25)
+    for (x, y) in ((9, 9.6), (13.6, 8.8), (15.6, 11)):
+        lz.pintar(lz.circulo(x, y, 0.6), CORAL[4])
+    lz.pintar(lz.trazo([(10, 14.2), (12, 14.9), (14, 14.2)], 0.4), CORAL[0])
+    for lado in (-1, 1):
+        lz.pintar(lz.trazo([(12 + lado * 2.2, 8), (12 + lado * 2.6, 4.6)], 0.8), CORAL[2])
+        lz.pintar(lz.circulo(12 + lado * 2.6, 3.6, 1.5), "#fff8e8")
+        lz.pintar(lz.circulo(12 + lado * 2.6, 3.9, 0.85), "#140e18")
+        px, py = (12 + lado * 8.8, 4.4) if k == 3 else (12 + lado * 9.0, 9.4)
+        lz.pintar(lz.trazo([(12 + lado * 6, 11), (px, py + 1)], 1.1), CORAL[1])
+        lz.sombrear(lz.elipse(px, py, 2.5, 2.5), CORAL[1:], 1.4, LUZ)
+        lz.pintar(lz.trazo([(px, py - 0.2), (px + lado * 0.5, py - 2.6)], 0.5), CORAL[0])
+    return lz.sprite(contorno=CONTORNO)
+
+
+def poste():
+    """El poste de la carrera: un tronco clavado en la arena, pintado a rayas, con una campana y un pañuelo rojo."""
+    lz = Lienzo(20, 46, s=8, semilla=295)
+    lz.pintar(lz.desenfocar(lz.elipse(9, 43.6, 6, 1.5), 0.6), "#0e0c0a", 0.55)
+    palo = lz.trazo([(9, 43.5), (9, 5)], 3.6)
+    lz.sombrear(palo, MADERA[2:8], 1.8, LUZ, textura=vetas(lz, 0.4, 10, False, 296), fuerza_tex=0.4)
+    for i, y in enumerate((12, 20, 28)):                                                 # las franjas, ya desconchadas
+        franja = palo * (np.abs(lz.y - y - lz.x * 0.12) < 2.1) * (lz.ruido(1.0, 2, semilla=297 + i) > 0.3)
+        lz.sombrear(franja, ["#6a1418", "#a82834", "#d64a50", "#ee8080"], 1.6, LUZ)
+    lz.sombrear(lz.elipse(9, 5, 2.4, 1.2), MADERA[5:8], 0.6, LUZ)
+    for k in range(4):                                                                   # piedras al pie
+        lz.sombrear(lz.elipse(4 + k * 3.3, 42.6 + (k % 2) * 0.8, 1.9, 1.3), ["#3a3c40", "#666b72", "#989da2", "#c0c4c6"], 0.8, LUZ)
+    lz.sombrear(lz.trazo([(9, 8), (16.5, 8)], 1.1), MADERA[2:7], 0.5, LUZ)               # el brazo y la campana
+    lz.pintar(lz.trazo([(15.5, 8.4), (15.5, 10)], 0.4), "#a48656")
+    LATON = ["#3a2a10", "#9a7430", "#e8c46a", "#fbe6a2"]
+    campana = lz.poligono([(14.4, 10), (16.6, 10), (17.6, 14.4), (18.4, 15.4), (12.6, 15.4), (13.4, 14.4)])
+    lz.sombrear(campana, LATON, 1.2, LUZ)
+    lz.pintar(lz.circulo(15.5, 16.2, 0.7), LATON[0])
+    lz.sombrear(lz.poligono([(7, 15), (2, 17), (1, 23), (3.4, 21.4), (5, 24.4), (7.4, 18)]), ["#6a1418", "#a82834", "#d64a50", "#ee8080"], 1.2, LUZ)
+    return lz.sprite(contorno=CONTORNO)
+
+
+def meta():
+    """La raya de salida y de llegada: dos palos torcidos, clavados en la tierra, y una cuerda con banderines de trapo."""
+    lz = Lienzo(92, 40, s=6, semilla=301)
+    for x, t in ((6, -1.0), (86, 1.2)):
+        lz.pintar(lz.desenfocar(lz.elipse(x, 37.6, 4.5, 1.2), 0.6), "#0e0c0a", 0.5)
+        lz.sombrear(lz.trazo([(x, 37.6), (x + t, 5)], 2.6), MADERA[2:8], 1.3, LUZ, textura=vetas(lz, 0.4, 9, False, 302), fuerza_tex=0.4)
+        lz.sombrear(lz.circulo(x + t, 4, 2.0), ["#3a2a10", "#9a7430", "#e8c46a", "#fbe6a2"], 1.0, LUZ)
+    cae = lambda x: 7 + 6.5 * (1 - ((x - 46) / 40.0) ** 2)
+    TELAS = [["#6a1418", "#a82834", "#d64a50", "#ee8080"], ["#8a6a3a", "#c9b07e", "#e8d8ac", "#fff8e8"], ["#1c3f3f", "#2f7272", "#4fa0a0", "#8ccaca"], ["#7a4a10", "#c07a1c", "#e6a23c", "#f8cf7c"]]
+    for i in range(9):
+        x = 11.5 + i * 8.6
+        y = cae(x)
+        sopla = (i * 5 % 3 - 1) * 0.9
+        lz.sombrear(lz.poligono([(x - 2.9, cae(x - 2.9)), (x + 2.9, cae(x + 2.9)), (x + sopla, y + 8.6)]), TELAS[i % 4], 1.4, LUZ,
+                    textura=lz.ruido(0.7, 2, semilla=303 + i), fuerza_tex=0.2)
+    lz.pintar(lz.trazo([(x, cae(x)) for x in range(6, 87, 4)], 0.7), "#a48656")
+    return lz.sprite(contorno=CONTORNO)
 
 
 def cangrejo(estado):
@@ -193,34 +301,6 @@ def cangrejo(estado):
 
 
 REMO_COL = {"o": "251812", "c": "5b392b", "C": "905c45", "L": "b88a62", "B": "e2cea0", "r": "8c281e", "R": "de6771"}
-REMO_1 = [
-    "............",
-    ".........oo.",
-    "........oLo.",
-    ".......oLo..",
-    "......oCo...",
-    ".....oCo....",
-    "....orRo....",
-    "...occo.....",
-    "..oLCCo.....",
-    ".oLCCco.....",
-    ".oCCco......",
-    "..ooo.......",
-]
-REMO_2 = [
-    "............",
-    ".oo.........",
-    ".oLo........",
-    "..oLo.......",
-    "...oCo......",
-    "....oCo.....",
-    "....orRo....",
-    ".....occo...",
-    ".....oCCLo..",
-    ".....ocCCLo.",
-    "......ocCCo.",
-    ".......ooo..",
-]
 ICONO = [
     "................",
     "............oo..",
@@ -244,12 +324,16 @@ ICONO = [
 def main():
     os.makedirs(SALIDA, exist_ok=True)
     Image.fromarray(casa_barcas()).save(os.path.join(SALIDA, "casa_barcas.png"))
-    tira([balsa(k) for k in range(2)]).save(os.path.join(SALIDA, "balsa.png"))
+    Image.fromarray(balsa()).save(os.path.join(SALIDA, "balsa.png"))
+    filas = [tira([kasia_rema(k, e) for k in range(4)]) for e in (False, True)]
+    rema = Image.new("RGBA", (160, 72), (0, 0, 0, 0))
+    for i, fila in enumerate(filas):
+        rema.paste(fila, (0, 36 * i))
+    rema.save(os.path.join(SALIDA, "kasia_rema.png"))
+    tira([cangrejito(k) for k in range(4)]).save(os.path.join(SALIDA, "cangrejitos.png"))
+    Image.fromarray(poste()).save(os.path.join(SALIDA, "poste.png"))
+    Image.fromarray(meta()).save(os.path.join(SALIDA, "meta.png"))
     tira([cangrejo(k) for k in range(6)]).save(os.path.join(SALIDA, "cangrejo.png"))
-    hoja = Image.new("RGBA", (24, 12), (0, 0, 0, 0))
-    hoja.alpha_composite(pixeles(REMO_1, REMO_COL), (0, 0))
-    hoja.alpha_composite(pixeles(REMO_2, REMO_COL), (12, 0))
-    hoja.save(os.path.join(RAIZ, "arte", "mundos", "raiz", "objetos", "remo.png"))
     # el icono de la mochila: el 24.º de objetos.png (índice 23)
     ruta = os.path.join(RAIZ, "arte", "interfaz", "objetos.png")
     viejos = Image.open(ruta).convert("RGBA")

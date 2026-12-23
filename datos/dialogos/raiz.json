@@ -2020,34 +2020,30 @@
 		"conversaciones": [
 			{
 				"no": [
-					"kasia_conocida"
+					"kasia_reto",
+					"kasia_remos"
 				],
 				"marca": [
 					"kasia_conocida",
-					"encargo_kasia"
+					"encargo_kasia",
+					"kasia_reto"
 				],
 				"lineas": [
-					"¡Te echo una carrera hasta el poste! ...Vale, no, que no tengo remos. Pero ganaba yo.",
-					"@Maisha: ¿Y los remos?",
-					"Los dejé secando, subió el río y hala. Ahora los tienen unos cangrejos de hierro. ¡Que ni reman! Se los quedan porque flotan.",
-					"Uno está junto a la playa del sur. Otro, río abajo. Y el otro, entre los juncos del norte.",
-					"Soy Kasia. Tengo la balsa más rápida de este río. Bata dice que la suya es más grande. Y yo digo: ¿quién ha preguntado eso?",
-					"Tráeme los remos y te cruzo al banco de arena en lo que tardas en decir «banco de arena». Allí hay una piedra que canta por las noches."
+					"¿Vas al banco de arena? Ahí no se llega sin mi balsa. Y en mi balsa no se sube nadie que corra menos que yo.",
+					"@Maisha: ¿Y quién dice que corro menos que tú?",
+					"¡OH! ¿Eso es un sí? Es un sí. ¡Por fin! Bata ya no quiere correr conmigo. Dice que hago trampas. ¡Es la corriente! ¿Qué hago, no la uso?",
+					"Soy Kasia. Y esta es la Rápida. Yo voy por el río y tú por la orilla: poste del norte, poste del sur y otra vez a la raya. Los postes se tocan, que luego vienen las discusiones.",
+					"Los cangrejos no se apartan. Se lo he pedido. Hay que saltarlos.",
+					"Si ganas, te presto la balsa. No vas a ganar. ¡A la raya, a la raya!"
 				]
 			},
 			{
 				"si": [
-					"encargo_kasia"
+					"kasia_carrera"
 				],
 				"no": [
 					"kasia_remos"
 				],
-				"tiene": {
-					"remo": 3
-				},
-				"entrega": {
-					"remo": 3
-				},
 				"marca": [
 					"kasia_remos",
 					"balsa_arreglada/orilla_juncos"
@@ -2056,25 +2052,26 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"¡El de la cinta roja! ¡Es el bueno! Con este le gané a un tronco. Y el tronco iba lanzado.",
-					"Toma, dos cuencos de sopa de pescado. La hago yo. Si está sosa, no me lo digas. ¡A por la balsa!"
+					"¿Qué? ¿Qué? No. ¡Pero si iba bien! ¡Me ha frenado un pez!",
+					"@Maisha: Un pez.",
+					"¡Grande! ...Vale. Me has ganado. Bien. Estupendo. No pasa nada. Voy a pensar en esto toda la noche.",
+					"Toma, dos cuencos de sopa de pescado. La hago yo. Si está sosa, no me lo digas, que hoy ya llevo bastante."
 				],
 				"despues": [
-					"¡Al agua! Súbete cuando quieras, que se sabe el camino. Y no te asomes, que aquí cubre más de lo que parece.",
+					"Y la balsa, lo prometido. Se sabe el camino: tú te subes y ella va. En el banco de arena hay una piedra que canta por las noches.",
 					"¡Cuenta en voz alta mientras cruzas! ¡A ver si batimos el récord!"
 				],
-				"aviso": "Kasia ha sacado la balsa del agua: ya puedes cruzar al banco de arena"
+				"aviso": "Kasia te presta la balsa: ya puedes cruzar al banco de arena"
 			},
 			{
 				"si": [
-					"encargo_kasia"
+					"kasia_reto"
 				],
 				"no": [
-					"kasia_remos"
+					"kasia_carrera"
 				],
 				"lineas": [
-					"¿{remo} de tres? Yo a estas alturas ya habría acabado. ...No es verdad.",
-					"Playa del sur, río abajo y juncos del norte. A los cangrejos, de frente, no hay quien les haga nada. Espera a que pellizquen y dales entonces."
+					"¿Otra? ¡Otra! Norte, sur y a la raya. Esta vez te voy a dejar... No. No te voy a dejar nada."
 				]
 			},
 			{
@@ -2119,19 +2116,50 @@
 			{
 				"lineas": [
 					"Una caseta de tablas sobre pilotes, medio metida en el río. Por la puerta grande asoma la proa de una barca.",
-					"En la pared hay un soporte para cinco remos. Solo quedan dos."
+					"En la pared hay cincuenta y tres rayas hechas con un clavo. Encima pone «YO». Al lado hay otra raya, muy pequeña. Encima pone «Bata»."
 				]
 			}
 		]
 	},
-	"orilla_balsa_rota": {
+	"orilla_balsa": {
 		"nombre": "Maisha",
 		"estilo": "pensamiento",
 		"conversaciones": [
 			{
 				"lineas": [
-					"Una balsa de troncos atada al embarcadero, medio hundida. Le falta un tronco y no tiene con qué remar.",
-					"Así no llega ni a la mitad del río."
+					"Una balsa de troncos, muy bien atada. Tiene un letrero: «LA RÁPIDA. No tocar. No subir. No mirar mucho rato».",
+					"La dueña no puede andar lejos."
+				]
+			}
+		]
+	},
+	"kasia_gana": {
+		"nombre": "Kasia",
+		"conversaciones": [
+			{
+				"no": [
+					"kasia_gana_1"
+				],
+				"marca": "kasia_gana_1",
+				"lineas": [
+					"¡GANÉ! ¿Has visto la curva? ¡Dime que has visto la curva!",
+					"@Maisha: Estaba mirando a un cangrejo.",
+					"Ya, ya. Se te ha quedado la pinza marcada. Oye, un secreto: bajando me lleva el río, pero subiendo remo yo. Y pesa. ¿Otra? ¡Di que otra!"
+				]
+			},
+			{
+				"no": [
+					"kasia_gana_2"
+				],
+				"marca": "kasia_gana_2",
+				"lineas": [
+					"¡Y van dos! Dos rayas más en la pared. Se me va a acabar la pared.",
+					"Los cangrejos se saltan antes de llegar, no encima. Encima ya es tarde. Pregúntale a mi cola."
+				]
+			},
+			{
+				"lineas": [
+					"¡Otra para mí! Uf. Espera, que respiro. Estoy bien. Estoy estupenda. Igual la próxima remo un pelín más despacio, por la digestión."
 				]
 			}
 		]
