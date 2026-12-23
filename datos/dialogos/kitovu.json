@@ -97,126 +97,79 @@
 			},
 			{
 				"si": [
-					"amanecer_granja"
-				],
-				"no": [
-					"tarea_cosecha"
-				],
-				"marca": "tarea_cosecha",
-				"lineas": [
-					"[sonrisa] ¡Buenos días! Kuku ha dormido delante de tu puerta. A mí eso no me lo ha hecho nunca.",
-					"Oye, ¿me echas una pata? Son cinco zanahorias. Yo me agacho muy bien; lo que ya no me sale es volver.",
-					"Ponte al lado de cada una, pulsa Acción y tira con ganas."
-				],
-				"aviso": "Tarea: arranca 5 zanahorias · {Tab} abre la mochila"
-			},
-			{
-				"si": [
-					"cena_shamba"
-				],
-				"no": [
-					"amanecer_granja"
-				],
-				"lineas": [
-					"Descansa. Y si oyes ronquidos, es Kuku. Siempre es Kuku."
-				]
-			},
-			{
-				"si": [
-					"tarea_cosecha"
-				],
-				"no": [
-					"hecha_cosecha"
-				],
-				"tiene": {
-					"zanahoria": 5
-				},
-				"entrega": {
-					"zanahoria": 5
-				},
-				"marca": [
-					"hecha_cosecha",
-					"tarea_pesca"
-				],
-				"lineas": [
-					"[sonrisa] ¡Cinco, y ninguna rota! La primera vez que lo hice yo rompí once. Y solo había plantadas nueve.",
-					"Ahora, la cena. En el estanque aún quedan peces. Ponte en la orilla, echa el sedal con Acción y espera.",
-					"Cuando el pez esté en lo verde, ¡tira! Acción, ni antes ni después. Son muy suyos, los peces de aquí."
-				],
-				"aviso": "Tarea: pesca un pez en el estanque"
-			},
-			{
-				"si": [
-					"tarea_cosecha"
-				],
-				"no": [
-					"hecha_cosecha"
-				],
-				"lineas": [
-					"[sonrisa] Llevas {zanahoria} de cinco. Tira sin miedo, que no se quejan."
-				]
-			},
-			{
-				"si": [
-					"tarea_pesca"
-				],
-				"no": [
-					"hecha_pesca"
-				],
-				"tiene": {
-					"pez": 1
-				},
-				"entrega": {
-					"pez": 1
-				},
-				"marca": [
-					"hecha_pesca",
-					"tarea_cerca"
-				],
-				"lineas": [
-					"[sonrisa] ¡Menudo pez! Voy a tener que buscar la sartén grande.",
-					"[pensativo] Una última cosa. La cerca del huerto tiene un hueco, y por la noche se me cuelan los bichos a comerse las raíces.",
-					"Al oeste de la casa hay un tronco caído con tablas. Coge unas y tápalo. Yo lo intenté el martes y me clavé la manga."
-				],
-				"aviso": "Tarea: arregla la cerca del huerto"
-			},
-			{
-				"si": [
-					"tarea_pesca"
-				],
-				"no": [
-					"hecha_pesca"
-				],
-				"lineas": [
-					"Espera a que pique, y tira cuando esté en lo verde. Yo tardé un verano entero en aprender. No lo digo para animarte, es que fue así."
-				]
-			},
-			{
-				"si": [
-					"tarea_cerca",
-					"cerca_arreglada"
+					"asalto_noche"
 				],
 				"no": [
 					"cetro_recibido"
 				],
-				"marca": [
-					"hecha_cerca",
-					"cetro_recibido",
-					"mapa_partido"
+				"lineas": [
+					"[sorpresa] ¿Has oído eso? No me digas que es Kuku. Kuku no rompe vallas.",
+					"@Maisha: Shamba. El palo de la pared.",
+					"Déjate de palos ahora, que ahí fuera hay...",
+					"[sorpresa] Anda. Se ha encendido.",
+					"@Maisha: ¿Eso lo hace siempre?",
+					"[pensativo] Eso no lo ha hecho nunca. Ni conmigo, ni con mi madre, ni con mi abuela.",
+					"[sorpresa] ¡El huerto! ¡Están en el huerto! ¡Yo voy con el rastrillo! ¡Tú coge lo que puedas!"
+				]
+			},
+			{
+				"si": [
+					"asalto_noche",
+					"cetro_recibido"
+				],
+				"no": [
+					"asalto_vencido"
 				],
 				"lineas": [
-					"[sonrisa] A ver... Ni se mueve. Está mejor que cuando la puse yo.",
-					"[pensativo] Siéntate un momento. Hay una cosa que no te he dicho, y llevo todo el día dándole vueltas.",
-					"Cuando entraste por esa puerta te brilló el brote de la cabeza. Y eso yo ya lo había oído contar."
+					"[sorpresa] ¡Mis zanahorias no! ¡Fuera! ¡Bichos! ¡Pedruscos!",
+					"@Maisha: ¡Traigo el palo!",
+					"[sorpresa] ¡Pues dales con el palo, que yo solo tengo un rastrillo!",
+					"@Maisha: ¿Por qué lado se coge?",
+					"¡Por el que no brilla! ¡Digo yo!"
+				]
+			},
+			{
+				"si": [
+					"asalto_vencido"
+				],
+				"no": [
+					"amanecer_granja"
+				],
+				"lineas": [
+					"[sorpresa] ¡Eso, corred! ¡Y no volváis!",
+					"@Maisha: Ya no corren, Shamba. Son piedras.",
+					"[sonrisa] Déjame, que llevaba años con ganas de gritárselo a alguien.",
+					"[pensativo] Ese cetro lleva toda mi vida colgado en la pared. Una vez lo usé para bajar un tarro.",
+					"@Maisha: Se ha encendido solo. Yo no he hecho nada.",
+					"[pensativo] Ya. Eso es lo que me tiene pensando.",
+					"Anda, para dentro. Mañana te lo cuento, que de noche estas cosas dan más miedo del que deben."
+				]
+			},
+			{
+				"si": [
+					"amanecer_granja"
+				],
+				"no": [
+					"mapa_partido"
+				],
+				"marca": [
+					"mapa_partido",
+					"tarea_cerca"
+				],
+				"lineas": [
+					"[sonrisa] Buenos días. ¿Has dormido? Yo tampoco. Kuku ha roncado por los tres.",
+					"@Maisha: Me ibas a contar lo del cetro.",
+					"[pensativo] Sí. Ayer, cuando entraste por esa puerta, te brilló el brote de la cabeza. Y eso yo ya lo había oído contar."
 				],
 				"despues": [
-					"[sonrisa] Mira cómo brilla. Ay, si lo viera mi abuela.",
 					"Llévate también este mapa. Está roto: el trozo del norte se perdió, y dicen que acabó en Sigilia. Si pasas por allí, pregunta.",
-					"[pensativo] Y ahora, lo serio. Giza ha dejado manchas de piedra por el valle, y con ellas se agarra a la raíz del Arco, al norte.",
+					"[pensativo] Y ahora, lo serio. Lo de anoche sale de las manchas de piedra que Giza ha dejado por el valle. Con ellas se agarra a la raíz del Arco, al norte.",
 					"Límpialas y tendrá que soltarse. Por las buenas no creo que quiera.",
-					"[sonrisa] Ten cuidado, ¿eh? Y vuelve. Te guardo sopa. De zanahoria."
+					"@Maisha: ¿Y si vuelven esta noche?",
+					"[triste] Pues entrarán por donde ayer, que me han dejado la cerca hecha astillas.",
+					"Al oeste de la casa hay un tronco caído con tablas. ¿Me la arreglas tú? Yo con el martillo me clavo la manga."
 				],
-				"aviso": "¡Cetro de Raíz y mapa partido! Míralos en la mochila ({Tab})",
+				"aviso": "¡Mapa partido! Míralo en la mochila ({Tab})",
 				"historia": [
 					{
 						"imagen": "1_kitovu_antes",
@@ -262,32 +215,106 @@
 					}
 				],
 				"tras_historia": [
-					"[sorpresa] Y aquí estás. Con un brote de luz, y con tierra hasta en las hojas.",
+					"[sorpresa] Y anoche se encendió. Contigo delante, y con tierra hasta en las hojas.",
 					"@Maisha: ¿Y si no soy yo?",
-					"Pues me habrás arrancado cinco zanahorias, que ya es algo.",
-					"[sonrisa] Pero el cetro cree que sí. Anda, cógelo. Es tuyo."
+					"Pues has echado a cuatro bichos de mi huerto, que ya es algo.",
+					"[sonrisa] Quédatelo. En la pared solo cogía polvo."
 				]
 			},
 			{
 				"si": [
-					"tarea_cerca"
+					"cena_shamba"
 				],
 				"no": [
+					"amanecer_granja"
+				],
+				"lineas": [
+					"Descansa. Y si oyes ronquidos, es Kuku. Siempre es Kuku."
+				]
+			},
+			{
+				"si": [
+					"tarea_cosecha"
+				],
+				"no": [
+					"hecha_cosecha"
+				],
+				"tiene": {
+					"zanahoria": 5
+				},
+				"entrega": {
+					"zanahoria": 5
+				},
+				"recibe": {
+					"sopa": 1
+				},
+				"marca": [
+					"hecha_cosecha",
+					"tarea_pesca"
+				],
+				"lineas": [
+					"[sonrisa] ¡Cinco, y ninguna rota! La primera vez que lo hice yo rompí once. Y solo había plantadas nueve.",
+					"Toma, sopa para llevar. Si te dan un golpe, un trago y a seguir.",
+					"Y si te cansas de zanahoria, en el estanque quedan peces. Echa el sedal con Acción y espera.",
+					"Cuando el pez esté en lo verde, ¡tira! Ni antes ni después. Son muy suyos, los peces de aquí."
+				],
+				"aviso": "+1 sopa caliente (tómala con {F})"
+			},
+			{
+				"si": [
+					"tarea_pesca"
+				],
+				"no": [
+					"hecha_pesca"
+				],
+				"tiene": {
+					"pez": 1
+				},
+				"entrega": {
+					"pez": 1
+				},
+				"recibe": {
+					"sopa": 2
+				},
+				"marca": "hecha_pesca",
+				"lineas": [
+					"[sonrisa] ¡Menudo pez! Voy a tener que buscar la sartén grande.",
+					"@Maisha: ¿Hoy no hay sopa de zanahoria?",
+					"[sorpresa] ¿Cómo que no? De pez con zanahoria. Toma, dos."
+				],
+				"aviso": "+2 sopas calientes (tómalas con {F})"
+			},
+			{
+				"si": [
+					"mapa_partido",
 					"cerca_arreglada"
 				],
+				"no": [
+					"hecha_cerca",
+					"tarea_cosecha"
+				],
+				"marca": [
+					"hecha_cerca",
+					"tarea_cosecha"
+				],
 				"lineas": [
-					"Las tablas están en el tronco caído, al oeste de la casa. Y el hueco de la cerca... es el sitio por donde pasa Kuku."
-				]
+					"[sonrisa] A ver... Ni se mueve. Está mejor que cuando la puse yo.",
+					"Oye, esto ya es por gusto, ¿eh? Sin prisa. Si me traes cinco zanahorias, te hago sopa para el camino.",
+					"Ponte al lado de cada una, pulsa Acción y tira con ganas. Yo me agacho muy bien; lo que ya no me sale es volver."
+				],
+				"aviso": "Favor: 5 zanahorias, cuando te venga bien"
 			},
 			{
 				"si": [
-					"cetro_recibido"
+					"mapa_partido",
+					"cerca_arreglada"
 				],
 				"no": [
-					"portal_raiz"
+					"hecha_cerca"
 				],
+				"marca": "hecha_cerca",
 				"lineas": [
-					"El Arco de Raíz está al norte. A esos bichos de piedra dales con el cetro sin pena, que ellos a mis coles no les tuvieron ninguna."
+					"[sonrisa] A ver... Ni se mueve. Está mejor que cuando la puse yo."
 				]
 			},
 			{
@@ -320,20 +347,57 @@
 				]
 			},
 			{
+				"si": [
+					"tarea_cerca"
+				],
+				"no": [
+					"cerca_arreglada",
+					"portal_raiz"
+				],
 				"lineas": [
-					"[sonrisa] ¡Has vuelto! ¿Has comido? No me mientas, que tienes cara de no haber comido."
+					"Las tablas están en el tronco caído, al oeste de la casa. Y el hueco de la cerca... bueno, el hueco se ve solo."
 				]
-			}
-		]
-	},
-	"narrador_cetro": {
-		"nombre": "",
-		"estilo": "narrador",
-		"conversaciones": [
+			},
+			{
+				"si": [
+					"tarea_cosecha"
+				],
+				"no": [
+					"hecha_cosecha"
+				],
+				"tiene": {
+					"zanahoria": 1
+				},
+				"lineas": [
+					"[sonrisa] Llevas {zanahoria} de cinco. Tira sin miedo, que no se quejan."
+				]
+			},
+			{
+				"si": [
+					"tarea_pesca"
+				],
+				"no": [
+					"hecha_pesca",
+					"portal_raiz"
+				],
+				"lineas": [
+					"Espera a que pique, y tira cuando esté en lo verde. Yo tardé un verano entero en aprender. No lo digo para animarte, es que fue así."
+				]
+			},
+			{
+				"si": [
+					"cetro_recibido"
+				],
+				"no": [
+					"portal_raiz"
+				],
+				"lineas": [
+					"El Arco de Raíz está al norte. A esos bichos de piedra dales con el cetro sin pena, que ellos a mis coles no les tuvieron ninguna."
+				]
+			},
 			{
 				"lineas": [
-					"El cetro despierta en las manos de Maisha.",
-					"Pulsa {J} para golpear. Prueba con el espantapájaros del huerto."
+					"[sonrisa] ¡Has vuelto! ¿Has comido? No me mientas, que tienes cara de no haber comido."
 				]
 			}
 		]
@@ -344,7 +408,7 @@
 		"conversaciones": [
 			{
 				"lineas": [
-					"Bien. Giza ha dejado manchas de piedra por el valle: búscalas y límpialas."
+					"Giza ha dejado manchas de piedra por el valle: búscalas y límpialas."
 				]
 			}
 		]
@@ -356,7 +420,7 @@
 			{
 				"lineas": [
 					"Una mancha de Giza. Ha vuelto de piedra un trozo de raíz y le bebe la vida.",
-					"Esos seres son Petrinos: trozos de raíz que Giza ha vuelto de piedra y obliga a caminar.",
+					"Los del huerto eran Petrinos: trozos de raíz que Giza ha vuelto de piedra y obliga a caminar.",
 					"Entra y limpia la mancha. Cuando estés dentro, ya no podrás salir hasta acabar."
 				]
 			}
@@ -485,9 +549,32 @@
 				]
 			},
 			{
+				"si": [
+					"asalto_noche"
+				],
+				"marca": "cetro_recibido",
+				"lineas": [
+					"El cetro tiembla en su soporte. La luz le sube por la madera como si respirara.",
+					"@Maisha: Vale. Vale, ya voy.",
+					"Está caliente. Cuando Maisha lo toca, deja de temblar."
+				],
+				"aviso": "¡Cetro de Raíz! Fuera siguen los golpes"
+			},
+			{
 				"lineas": [
 					"Un cetro de madera viva con un brote en la punta.",
 					"Parece... tranquilo. Como si esperara algo."
+				]
+			}
+		]
+	},
+	"casa_shamba_sin_cetro": {
+		"nombre": "Maisha",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"lineas": [
+					"Con las manos vacías, no. Y eso de la pared no deja de brillar."
 				]
 			}
 		]
@@ -863,6 +950,15 @@
 		"nombre": "Maisha",
 		"estilo": "pensamiento",
 		"conversaciones": [
+			{
+				"si": [
+					"asalto_noche"
+				],
+				"estilo": "pensamiento",
+				"lineas": [
+					"No. Shamba está ahí fuera con un rastrillo. Yo no me escondo."
+				]
+			},
 			{
 				"si": [
 					"kuku_perdida"

@@ -532,7 +532,7 @@ func tomar_sopa() -> bool:
 	if not _golpeando:
 		expresar("celebrar", 0.5)
 	if hud:
-		hud.mostrar_mensaje("¡Sopa de Juncia! +%d hojas" % Estado.SOPA_CURA)
+		hud.mostrar_mensaje("¡Sopa caliente! +%d hojas" % Estado.SOPA_CURA)
 	return true
 
 

@@ -248,7 +248,7 @@
 				"kuku_devuelta"
 			],
 			"hecha": [
-				"cetro_recibido"
+				"mapa_partido"
 			],
 			"premio": "Cetro de Raíz y mapa partido",
 			"pasos": [
@@ -265,7 +265,7 @@
 				{
 					"texto": "Pasa la noche en la granja",
 					"hecho": [
-						"amanecer_granja"
+						"asalto_noche"
 					],
 					"ir": {
 						"escena": "casa_shamba",
@@ -273,15 +273,125 @@
 					}
 				},
 				{
+					"texto": "Coge el cetro de la pared",
+					"hecho": [
+						"cetro_recibido"
+					],
+					"ir": {
+						"escena": "casa_shamba",
+						"buscar": "casilla:9,5"
+					}
+				},
+				{
+					"texto": "Echa a los bichos de piedra del huerto",
+					"hecho": [
+						"asalto_vencido"
+					],
+					"ir": {
+						"escena": "kitovu",
+						"buscar": "grupo:enemigos"
+					}
+				},
+				{
 					"texto": "Habla con Mzee Shamba",
 					"hecho": [
-						"tarea_cosecha"
+						"mapa_partido"
 					],
 					"ir": {
 						"escena": "casa_shamba",
 						"buscar": "aldeano:shamba"
 					}
+				}
+			]
+		},
+		{
+			"id": "cerca",
+			"tipo": "historia",
+			"titulo": "La cerca del huerto",
+			"quien": "shamba",
+			"texto": "Los bichos de piedra rompieron la cerca del huerto. Si no se arregla, esta noche volverán a entrar por ahí.",
+			"aparece": [
+				"asalto_vencido",
+				"tarea_cerca"
+			],
+			"pasos": [
+				{
+					"texto": "Coge tablas del tronco caído",
+					"hecho": [
+						"tablas_cogidas"
+					],
+					"ir": {
+						"escena": "kitovu",
+						"buscar": "grupo:troncos"
+					}
 				},
+				{
+					"texto": "Arregla la cerca del huerto",
+					"hecho": [
+						"cerca_arreglada"
+					],
+					"ir": {
+						"escena": "kitovu",
+						"buscar": "grupo:cercas"
+					},
+					"hecho_tambien": [
+						"portal_raiz"
+					]
+				}
+			]
+		},
+		{
+			"id": "manchas",
+			"tipo": "historia",
+			"titulo": "Las manchas de Giza",
+			"quien": "shamba",
+			"texto": "Giza ha dejado manchas por el valle y una raíz de piedra tapa el Arco de Raíz. Con el cetro, Maisha puede devolverles la vida.",
+			"aparece": [
+				"mapa_partido"
+			],
+			"hecha": [
+				"portal_raiz"
+			],
+			"premio": "El Arco de Raíz se abre",
+			"pasos": [
+				{
+					"texto": "Limpia las manchas de Giza ({n}/{total})",
+					"cuenta": {
+						"prefijo": "zona/kitovu/",
+						"total": 3
+					},
+					"ir": {
+						"escena": "kitovu",
+						"buscar": "grupo:zonas"
+					}
+				},
+				{
+					"texto": "Vence a Mzizi, la raíz del Arco",
+					"hecho": [
+						"portal_raiz"
+					],
+					"ir": {
+						"escena": "kitovu",
+						"buscar": "grupo:arena_jefe"
+					}
+				}
+			]
+		},
+		{
+			"id": "despensa",
+			"tipo": "encargo",
+			"titulo": "La despensa de Mzee Shamba",
+			"quien": "shamba",
+			"texto": "Con cinco zanahorias, y luego con un pez, Mzee Shamba hace sopa para el camino. Es un favor: cuando venga bien.",
+			"aparece": [
+				"hecha_cerca",
+				"tarea_cosecha"
+			],
+			"hecha": [
+				"hecha_pesca"
+			],
+			"premio": "Sopa caliente (devuelve vida)",
+			"pasos": [
 				{
 					"texto": "Arranca zanahorias del huerto ({n}/{total})",
 					"objeto": {
@@ -326,73 +436,6 @@
 					"ir": {
 						"escena": "casa_shamba",
 						"buscar": "aldeano:shamba"
-					}
-				},
-				{
-					"texto": "Coge tablas del tronco caído",
-					"hecho": [
-						"tablas_cogidas"
-					],
-					"ir": {
-						"escena": "kitovu",
-						"buscar": "grupo:troncos"
-					}
-				},
-				{
-					"texto": "Arregla la cerca del huerto",
-					"hecho": [
-						"cerca_arreglada"
-					],
-					"ir": {
-						"escena": "kitovu",
-						"buscar": "grupo:cercas"
-					}
-				},
-				{
-					"texto": "Cuéntaselo a Mzee Shamba",
-					"hecho": [
-						"cetro_recibido"
-					],
-					"ir": {
-						"escena": "casa_shamba",
-						"buscar": "aldeano:shamba"
-					}
-				}
-			]
-		},
-		{
-			"id": "manchas",
-			"tipo": "historia",
-			"titulo": "Las manchas de Giza",
-			"quien": "shamba",
-			"texto": "Giza ha dejado manchas por el valle y una raíz de piedra tapa el Arco de Raíz. Con el cetro, Maisha puede devolverles la vida.",
-			"aparece": [
-				"cetro_recibido"
-			],
-			"hecha": [
-				"portal_raiz"
-			],
-			"premio": "El Arco de Raíz se abre",
-			"pasos": [
-				{
-					"texto": "Limpia las manchas de Giza ({n}/{total})",
-					"cuenta": {
-						"prefijo": "zona/kitovu/",
-						"total": 3
-					},
-					"ir": {
-						"escena": "kitovu",
-						"buscar": "grupo:zonas"
-					}
-				},
-				{
-					"texto": "Vence a Mzizi, la raíz del Arco",
-					"hecho": [
-						"portal_raiz"
-					],
-					"ir": {
-						"escena": "kitovu",
-						"buscar": "grupo:arena_jefe"
 					}
 				}
 			]

@@ -98,7 +98,7 @@ const OBJETOS := {
 		"texto": "La pluma dorada con la que se escribió el primer nombre de Maandiko. El Índice Vivo la llevaba clavada en el lomo; ahora la llevas tú. No pesa nada, y aun así se nota."},
 	"llave_compuerta": {"uno": "Llave de compuerta", "encargo": 0, "hecho": "", "icono": 25,
 		"texto": "La llave de repuesto de Mfereji: una manivela de hierro en T. Encaja en las ruedas doradas de las compuertas del Canal."},
-	"sopa": {"uno": "Sopa de Juncia", "encargo": 0, "hecho": "", "icono": 10, "usable": true,
+	"sopa": {"uno": "Sopa caliente", "encargo": 0, "hecho": "", "icono": 10, "usable": true,
 		"texto": "Calentita. Devuelve 3 hojas de vida. Tómala con {F} (o desde aquí, con Acción), incluso en plena pelea."},
 }
 ## Cuántas hojas devuelve una sopa
@@ -317,8 +317,18 @@ func cargar() -> bool:
 	if guardado_extra is Dictionary:
 		extra = guardado_extra.duplicate(true)
 	extra["hd2d"] = true
+	_poner_al_dia()
 	partida_cambiada.emit()
 	return true
+
+
+## Partidas a medias de cuando el cetro se ganaba con recados: vuelven a la noche en la granja, que ahora trae el asalto
+## (lo que ya se cosechó o pescó se queda hecho)
+func _poner_al_dia() -> void:
+	if tiene("amanecer_granja") and not tiene("cetro_recibido"):
+		for m in ["amanecer_granja", "amanecer_visto", "tarea_cerca", "tablas_cogidas", "cerca_arreglada"]:
+			marcas.erase(m)
+		objetos.erase("tablas")
 
 
 ## Carga la partida y lleva a Maisha al sitio donde se guardó

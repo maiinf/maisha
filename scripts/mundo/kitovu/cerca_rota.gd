@@ -1,5 +1,5 @@
 extends StaticBody2D
-## EL HUECO DE LA CERCA del huerto: con unas tablas, se arregla.
+## EL HUECO DE LA CERCA del huerto: entera hasta que la rompen los Petrinos (la noche del asalto); con unas tablas, se arregla.
 
 const TEXTURA := preload("res://arte/mundos/kitovu/cerca.png")
 const CHARLA := preload("res://scripts/mundo/charla.gd")
@@ -28,11 +28,15 @@ func _ready() -> void:
 	forma.shape = caja
 	forma.position = Vector2(0, -2)
 	add_child(forma)
-	_sprite.frame = 1 if Estado.tiene("cerca_arreglada") else 0
+	_sprite.frame = 0 if _rota() else 1
+
+
+func _rota() -> bool:
+	return Estado.tiene("asalto_noche") and not Estado.tiene("cerca_arreglada")
 
 
 func interactuar() -> void:
-	if Estado.tiene("cerca_arreglada"):
+	if not _rota():
 		await CHARLA.hablar(self, "kitovu_cerca_bien")
 	elif Estado.quitar("tablas"):
 		Sonido.efecto("cerca_martillo")
@@ -44,6 +48,6 @@ func interactuar() -> void:
 		t.tween_callback(func() -> void: _sprite.frame = 1)
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud:
-			hud.mostrar_mensaje("¡Cerca arreglada! Vuelve con Mzee Shamba")
+			hud.mostrar_mensaje("¡Cerca arreglada!")
 	else:
 		await CHARLA.hablar(self, "kitovu_cerca_rota")

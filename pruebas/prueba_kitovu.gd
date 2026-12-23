@@ -56,10 +56,12 @@ func _leer_dialogo() -> int:
 	var dialogo := get_tree().get_first_node_in_group("dialogo")
 	var lineas := 0
 	for i in 120:
+		if not is_instance_valid(dialogo):
+			return lineas                     # (al acabar de hablar se ha cambiado de escena)
 		if not dialogo.hablando:
 			# entre las partes de una historia hay un instante sin texto: esperar un poco
 			await _esperar(0.3)
-			if not dialogo.hablando:
+			if not is_instance_valid(dialogo) or not dialogo.hablando:
 				break
 		await _pulsar_accion()
 		await _pulsar_accion()
@@ -291,29 +293,116 @@ func _ready() -> void:
 	await _atender(4.0)
 	_comprobar(Estado.tiene("shamba_noto") and Estado.tiene("cena_shamba") and not Estado.tiene("tarea_cosecha"), "luego se presenta y cenan (sin tareas todavía)")
 
-	print("La noche y la mañana siguiente:")
+	print("La noche: el golpe y el cetro:")
 	for i in 160:
-		if Estado.tiene("tarea_cosecha"):
+		if get_tree().get_nodes_in_group("aldeanos").is_empty():
 			break
 		if _dialogo().hablando:
 			await _leer_dialogo()
 		await _esperar(0.25)
-	_comprobar(Estado.tiene("amanecer_granja"), "anochece, Maisha duerme y amanece")
-	_comprobar(Estado.tiene("tarea_cosecha"), "a la mañana siguiente, el castor pide las zanahorias")
+	_comprobar(Estado.tiene("asalto_noche") and not Estado.tiene("amanecer_granja"), "un golpe los despierta en plena noche")
+	_comprobar(get_tree().get_nodes_in_group("aldeanos").is_empty(), "Shamba sale corriendo con el rastrillo")
+	var casa := get_tree().current_scene
+	_comprobar(casa._cetro.visible and not Estado.tiene("cetro_recibido"), "el cetro sigue en la pared, encendido")
+	_maisha().global_position = _puerta("salida").punto_llegada()
+	await _esperar(0.2)
+	await _empujar("mover_abajo", 0.6)
+	await _atender(0.5)
+	_comprobar(_escena() == "CasaDeShamba" and not Estado.cambiando, "sin el cetro no se sale")
+	for n in get_tree().get_nodes_in_group("interactuables"):
+		if n.get("charla") == "casa_shamba_cetro":
+			await _usar(n)
 	await _atender(1.0)
+	_comprobar(Estado.tiene("cetro_recibido") and _maisha().get_node("Ropa").puestas().has("arma"), "Maisha coge el cetro de la pared")
+	await _esperar(1.0)
+	_comprobar(not casa._cetro.visible, "y en la pared ya no está")
 
-	print("Tarea 1: zanahorias")
+	print("El asalto al huerto:")
+	await _salir_de_casa()
+	await _atender(3.0)
+	maisha = _maisha()
+	_comprobar(Reloj.luz_dia() < 0.3, "fuera es de noche (%.2f)" % Reloj.luz_dia())
+	_comprobar(maisha.combate_activo, "ya se puede luchar")
+	var cerca: Node2D = get_tree().get_nodes_in_group("cercas")[0]
+	_comprobar(cerca._sprite.frame == 0, "la cerca está rota")
+	_comprobar(get_tree().get_nodes_in_group("zonas").all(func(z: Node2D) -> bool: return not z.activa), "las manchas de Giza siguen dormidas")
+	_comprobar(_puerta("casa_shamba").cerrada_hasta == "asalto_vencido", "la casa no deja esconderse")
+	_comprobar(get_tree().get_nodes_in_group("enemigos").size() == 1, "primero viene un Petrino solo")
+	var primero: Node2D = get_tree().get_nodes_in_group("enemigos")[0]
+	maisha.global_position = primero.global_position + Vector2(-26, 0)
+	await _esperar(1.0)
+	var ayudante := get_tree().root.get_node_or_null("AyudanteLecciones")
+	_comprobar(Estado.tiene("leccion/golpe") and ayudante and "golpe" in ayudante.vistas, "al acercarse, el mundo se para y enseña el cetro (J)")
+	# caer no deja la partida atascada
+	maisha.set("_invulnerable", 0.0)
+	maisha.recibir_danio(99, maisha.global_position + Vector2(4, 0), "contacto")
+	await _esperar(2.5)
+	_comprobar(not maisha.esta_caida and maisha.vida == maisha.vida_maxima(), "si Maisha cae, se levanta junto a la casa")
+	_comprobar(not get_tree().get_nodes_in_group("enemigos").is_empty(), "y la pelea sigue")
+	# cerrar el juego a media pelea y seguir
+	Estado.guardar()
+	Estado.continuar()
+	await _esperar(0.5)
+	await _esperar_cambio("Kitovu")
+	await _atender(3.0)
+	_comprobar(get_tree().get_nodes_in_group("enemigos").size() == 1, "si se cierra el juego a media pelea, la pelea vuelve a empezar")
+	get_tree().get_nodes_in_group("enemigos")[0].morir()
+	await _esperar(0.5)
+	_comprobar(get_tree().get_nodes_in_group("enemigos").size() == 3, "luego vienen tres más")
+	var shamba: Node2D = get_tree().get_nodes_in_group("aldeanos")[0]
+	var bicho: Node2D = get_tree().get_nodes_in_group("enemigos")[0]
+	shamba.set("_descanso", 0.0)
+	bicho.global_position = shamba.global_position + Vector2(16, 0)
+	await _esperar(0.3)
+	_comprobar(bicho.global_position.distance_to(shamba.global_position) > 24.0 and bicho.vida == R.PETRINO_VIDA, "Shamba los aparta con el rastrillo, sin hacerles daño")
+	for e in get_tree().get_nodes_in_group("enemigos"):
+		e.morir()
+	await _esperar(1.0)
+	_comprobar(Estado.tiene("asalto_vencido"), "sin Petrinos, el asalto ha terminado")
+	await _atender(3.0)
+	await _esperar_cambio("CasaDeShamba")
+
+	print("La mañana siguiente: la leyenda y el mapa:")
+	for i in 160:
+		if Estado.tiene("mapa_partido"):
+			break
+		if _dialogo().hablando:
+			await _leer_dialogo()
+		await _esperar(0.25)
+	_comprobar(Estado.tiene("amanecer_granja") and Reloj.hora_fija < 0.0, "amanece")
+	_comprobar(Estado.tiene("mapa_partido") and Estado.tiene("tarea_cerca"), "Shamba da el mapa partido y pide arreglar la cerca")
+	var ilustracion: Texture2D = _dialogo().get("_ilustracion")
+	_comprobar(ilustracion != null and ilustracion.resource_path.ends_with("6_hoy.png"), "cuenta la historia con ilustraciones, hasta la última")
+	await _atender(2.5)
+
+	print("La cerca:")
 	await _salir_de_casa()
 	_comprobar(Estado.tiene("amanecer_visto"), "fuera, el valle amanece con luz anaranjada")
+	_comprobar(get_tree().get_nodes_in_group("enemigos").is_empty() and get_tree().get_nodes_in_group("aldeanos").is_empty(), "no queda nadie de la noche")
+	cerca = get_tree().get_nodes_in_group("cercas")[0]
+	await _usar(cerca, Vector2(0, 10))
+	await _atender(0.5)
+	_comprobar(not Estado.tiene("cerca_arreglada"), "sin tablas no se arregla")
+	var tronco: Node2D = get_tree().get_nodes_in_group("troncos")[0]
+	await _usar(tronco, Vector2(0, 12))
+	_comprobar(Estado.cuantos("tablas") == 1, "del tronco salen las tablas")
+	await _usar(cerca, Vector2(0, 10))
+	await _esperar(0.5)
+	_comprobar(Estado.tiene("cerca_arreglada") and Estado.cuantos("tablas") == 0, "con las tablas se arregla la cerca")
+	_comprobar(Misiones.seguida().get("id", "") == "manchas", "y la historia sigue por las manchas, sin más recados")
+
+	print("Los favores (zanahorias y pez), que dan sopa:")
+	await _entrar_en_casa()
+	await _hablar_con_shamba()
+	_comprobar(Estado.tiene("hecha_cerca") and Estado.tiene("tarea_cosecha"), "al volver a hablar, Shamba pide zanahorias como favor")
+	await _salir_de_casa()
 	for z in get_tree().get_nodes_in_group("zanahorias").slice(0, 5):
 		await _usar(z)
 		await _esperar(0.1)
 	_comprobar(Estado.cuantos("zanahoria") == 5, "se arrancan 5 zanahorias (%d)" % Estado.cuantos("zanahoria"))
 	await _entrar_en_casa()
 	await _hablar_con_shamba()
-	_comprobar(Estado.tiene("hecha_cosecha") and Estado.cuantos("zanahoria") == 0, "Mzee Shamba las recibe y pide un pez")
-
-	print("Tarea 2: pescar")
+	_comprobar(Estado.tiene("hecha_cosecha") and Estado.cuantos("zanahoria") == 0 and Estado.cuantos("sopa") == 1, "a cambio, una sopa")
 	await _salir_de_casa()
 	var sitio: Node2D = get_tree().get_nodes_in_group("sitios_pesca")[0]
 	await _usar(sitio, Vector2(8, 6))
@@ -335,38 +424,9 @@ func _ready() -> void:
 	await _esperar(1.0)
 	await _entrar_en_casa()
 	await _hablar_con_shamba()
-	_comprobar(Estado.tiene("tarea_cerca"), "Mzee Shamba recibe el pez y pide arreglar la cerca")
-
-	print("Tarea 3: la cerca")
+	_comprobar(Estado.tiene("hecha_pesca") and Estado.cuantos("sopa") == 3, "por el pez, dos sopas más")
 	await _salir_de_casa()
-	var cerca: Node2D = get_tree().get_nodes_in_group("cercas")[0]
-	await _usar(cerca, Vector2(0, 10))
-	await _atender(0.5)
-	_comprobar(not Estado.tiene("cerca_arreglada"), "sin tablas no se arregla")
-	var tronco: Node2D = null
-	for n in get_tree().get_nodes_in_group("interactuables"):
-		if n.get_script().resource_path.ends_with("tronco.gd"):
-			tronco = n
-	await _usar(tronco, Vector2(0, 12))
-	_comprobar(Estado.cuantos("tablas") == 1, "del tronco salen las tablas")
-	await _usar(cerca, Vector2(0, 10))
-	await _esperar(0.5)
-	_comprobar(Estado.tiene("cerca_arreglada") and Estado.cuantos("tablas") == 0, "con las tablas se arregla la cerca")
-
-	print("El cetro y el mapa:")
-	await _entrar_en_casa()
-	await _hablar_con_shamba()
-	await _atender(2.5)
-	_comprobar(Estado.tiene("cetro_recibido") and Estado.tiene("mapa_partido"), "Mzee Shamba da el Cetro de Raíz y el mapa partido")
-	var ilustracion: Texture2D = _dialogo().get("_ilustracion")
-	_comprobar(ilustracion != null and ilustracion.resource_path.ends_with("6_hoy.png"), "cuenta la historia con ilustraciones, hasta la última")
-	_comprobar(_maisha().get_node("Ropa").puestas().has("arma"), "Maisha lleva el cetro")
-	_comprobar(not get_tree().current_scene._cetro.visible, "el cetro ya no está en la pared")
-	await _salir_de_casa()
-	await _atender(2.0)
-	_comprobar(Estado.tiene("narr/cetro"), "el narrador explica el golpe")
 	maisha = _maisha()
-	_comprobar(maisha.combate_activo, "ya se puede luchar")
 	var espantapajaros: Node2D = get_tree().get_nodes_in_group("espantapajaros")[0]
 	maisha.global_position = espantapajaros.global_position + Vector2(-14, 2)
 	maisha.mirar(Vector2.RIGHT)
@@ -374,7 +434,7 @@ func _ready() -> void:
 		await _esperar(0.4)
 		maisha.golpear()
 	await _atender(1.5)
-	_comprobar(Estado.tiene("narr/espantapajaros"), "tras 3 golpes al espantapájaros, el narrador señala el arco")
+	_comprobar(Estado.tiene("narr/espantapajaros"), "tras 3 golpes al espantapájaros, el narrador recuerda las manchas")
 
 	print("La mochila:")
 	await get_tree().process_frame
@@ -396,8 +456,6 @@ func _ready() -> void:
 	mochila.cerrar()
 	_comprobar(not get_tree().paused, "al cerrarla, el juego sigue")
 
-	var ayudante := get_tree().root.get_node_or_null("AyudanteLecciones")
-	_comprobar(Estado.tiene("leccion/golpe") and ayudante and "golpe" in ayudante.vistas, "junto al espantapájaros, el mundo se para y enseña el cetro (J)")
 	print("Las manchas de Giza (zonas de práctica):")
 	var practicas: Array = get_tree().get_nodes_in_group("zonas").filter(func(z: Node2D) -> bool: return z.jefe == "")
 	var arena: Node2D = get_tree().get_nodes_in_group("arena_jefe")[0]

@@ -19,6 +19,8 @@ const EMPIEZA := 0.12                  # la hora de una partida nueva (por la ma
 const MARCA_INICIO := "visto/cuna_de_musgo"
 
 var oscuridad := 0.0
+## Una hora parada a mano por una escena (la noche del asalto en el Kitovu); -1 = manda el reloj
+var hora_fija := -1.0
 
 ## La luz del sol ha cambiado un poco (o ha pasado de día a noche): las sombras (sombra.gd) se miran entonces,
 ## en vez de mirar el reloj cada una en cada fotograma (hay mapas con casi 2000)
@@ -29,7 +31,7 @@ var _ultima_luz := Vector2(-1.0, -1.0)
 
 func _process(delta: float) -> void:
 	_avisar_luz()
-	if not Estado.jugando or get_tree().paused or not Estado.tiene(MARCA_INICIO):
+	if hora_fija >= 0.0 or not Estado.jugando or get_tree().paused or not Estado.tiene(MARCA_INICIO):
 		return
 	Estado.extra["hora"] = fposmod(hora() + delta / DURACION, 1.0)
 
@@ -43,7 +45,7 @@ func _avisar_luz() -> void:
 
 
 func hora() -> float:
-	return float(Estado.extra.get("hora", EMPIEZA))
+	return hora_fija if hora_fija >= 0.0 else float(Estado.extra.get("hora", EMPIEZA))
 
 
 ## Pone la hora a mano (pruebas y capturas)
@@ -53,7 +55,7 @@ func poner_hora(h: float) -> void:
 
 ## 1 = pleno día, 0 = noche cerrada
 func luz_dia() -> float:
-	if not Estado.tiene(MARCA_INICIO):
+	if hora_fija < 0.0 and not Estado.tiene(MARCA_INICIO):
 		return 1.0
 	var h := hora()
 	var alba := _avance_alba(h)
@@ -68,7 +70,7 @@ func luz_dia() -> float:
 
 ## Lo anaranjado de la luz: sube y baja dentro del atardecer y del amanecer (0 fuera de ellos)
 func calidez() -> float:
-	if not Estado.tiene(MARCA_INICIO):
+	if hora_fija < 0.0 and not Estado.tiene(MARCA_INICIO):
 		return 0.0
 	var h := hora()
 	var alba := _avance_alba(h)

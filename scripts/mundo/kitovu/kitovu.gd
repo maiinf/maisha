@@ -5,11 +5,12 @@ extends "res://scripts/mundo/escena_mundo.gd"
 ##      un recuerdo (una imagen fija y sus pensamientos). Al final, la chispa entra en su brote.
 ##   3. Se oye cloquear: Kuku, la gallina de Mzee Shamba, se ha escapado. Huye, se cansa y se coge.
 ##   4. Con la gallina en brazos, en la puerta de la granja: el castor sale desconfiado y se ablanda.
-##      Dentro: la cena, una noche junto al fuego y, a la mañana siguiente, las tareas
-##      (zanahorias, un pez y la cerca). Al terminarlas, el cetro de su familia y el mapa partido.
-##   4. Giza ha dejado manchas por el valle: 3 zonas de práctica (cada partida en sitios y con formas distintas).
+##      Dentro, la cena. De noche, los Petrinos rompen la cerca y el cetro de la pared se enciende solo:
+##      Maisha lo coge y sale al huerto, a su primera pelea (asalto.gd).
+##   4. A la mañana siguiente, la leyenda, el mapa partido y la cerca. Las zanahorias y el pez son favores (dan sopa).
+##   5. Giza ha dejado manchas por el valle: 3 zonas de práctica (cada partida en sitios y con formas distintas).
 ##      El narrador enseña algo en cada una: golpe y semillas, Latido y Aliento, y la última «a solas».
-##   5. Limpias las tres, despierta Mzizi, la raíz del Arco (miniboss). Al vencerla, el Arco se abre.
+##   6. Limpias las tres, despierta Mzizi, la raíz del Arco (miniboss). Al vencerla, el Arco se abre.
 ## Sin cetro, las manchas están dormidas y Maisha no se atreve a acercarse.
 
 const CHARLA := preload("res://scripts/mundo/charla.gd")
@@ -17,6 +18,7 @@ const CHISPA := preload("res://scripts/mundo/kitovu/chispa_vida.gd")
 const GALLINA_PERDIDA := preload("res://scripts/mundo/kitovu/gallina_perdida.gd")
 const GALLINA := preload("res://scripts/mundo/kitovu/gallina.gd")
 const ALDEANO := preload("res://scripts/mundo/aldea/aldeano.gd")
+const ASALTO := preload("res://scripts/mundo/kitovu/asalto.gd")
 const TEXTURA_GALLINA := preload("res://arte/mundos/kitovu/gallina.png")
 ## Los sitios a los que guía la chispa de vida (casillas): el pozo, la torre y el monumento
 const SITIOS_CHISPA := [Vector2i(11, 15), Vector2i(25, 10), Vector2i(36, 12)]
@@ -67,13 +69,18 @@ func _ready() -> void:
 		e.golpeado.connect(_al_golpear_espantapajaros)
 	if not Estado.tiene("kitovu_despierta"):
 		_despertar.call_deferred()
-	elif Estado.tiene("cetro_recibido") and not Estado.tiene("narr/cetro"):
-		_narrar.call_deferred("narrador_cetro", "narr/cetro", 0.8)
+	elif _de_noche():
+		add_child(ASALTO.new())
 
 
-## Con el cetro, las manchas despiertan; la arena de Mzizi, solo cuando no queda ninguna
+## La noche del asalto: desde que Maisha sale con el cetro hasta que amanece
+func _de_noche() -> bool:
+	return Estado.tiene("asalto_noche") and Estado.tiene("cetro_recibido") and not Estado.tiene("amanecer_granja")
+
+
+## Con el cetro (y ya de día), las manchas despiertan; la arena de Mzizi, solo cuando no queda ninguna
 func _activar_zonas() -> void:
-	var cetro := Estado.tiene("cetro_recibido")
+	var cetro := Estado.tiene("cetro_recibido") and not _de_noche()
 	for z in _practicas:
 		z.activa = cetro
 	if _arena:
@@ -93,6 +100,9 @@ func _poner_sonido() -> void:
 	if not Estado.tiene("kitovu_despierta"):
 		# partida nueva: sigue la música del despertar (o empieza, si no venía sonando) y luego la del Kitovu
 		Sonido.musica("despertar", 2.0, "kitovu")
+		Sonido.ambiente(_ambiente_de_escena())
+	elif _de_noche():
+		Sonido.musica("combate", 1.0)
 		Sonido.ambiente(_ambiente_de_escena())
 	else:
 		super()
@@ -118,6 +128,8 @@ func _preparar_comienzo() -> void:
 	if _puerta_casa:
 		# hasta devolver a Kuku no abre nadie (a quien ya conoce a Shamba de antes, le abre siempre)
 		_puerta_casa.cerrada_hasta = "" if Estado.tiene("shamba_conocido") else "kuku_devuelta"
+		if _de_noche():
+			_puerta_casa.cerrada_hasta = "asalto_vencido"      # en pleno asalto no se esconde nadie
 		_puerta_casa.cerrada.connect(_puerta_cerrada)
 	_crear_brillo_brote()
 	if Estado.tiene("kitovu_despierta") and not Estado.tiene("recuerdo_3") and not Estado.tiene("shamba_conocido"):
@@ -356,7 +368,7 @@ func _poner_arco_sur() -> void:
 
 
 func _al_golpear_espantapajaros(veces: int) -> void:
-	if veces == 3:
+	if veces == 3 and not _de_noche():
 		_narrar("narrador_espantapajaros", "narr/espantapajaros", 0.3)
 
 
@@ -472,14 +484,14 @@ func _leccion_lista() -> CanvasLayer:
 	return _leccion
 
 
-## El cetro: la primera vez que Maisha llega junto al espantapájaros con el cetro
+## El cetro: la primera vez que Maisha tiene cerca algo a lo que darle (el primer Petrino del asalto; o el espantapájaros)
 func _comprobar_leccion_golpe() -> void:
 	if _ensenando or not Estado.tiene("cetro_recibido") or Estado.tiene("leccion/golpe"):
 		return
 	var dialogo := get_tree().get_first_node_in_group("dialogo")
 	if dialogo and dialogo.hablando:
 		return
-	for e in get_tree().get_nodes_in_group("espantapajaros"):
+	for e in get_tree().get_nodes_in_group("enemigos") + get_tree().get_nodes_in_group("espantapajaros"):
 		if (e as Node2D).global_position.distance_to(_maisha.global_position) < 34.0:
 			_ensenando = true
 			Estado.marcar("leccion/golpe")

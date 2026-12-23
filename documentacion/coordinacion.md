@@ -184,6 +184,7 @@ Nada de confirmar cosa por cosa. **Confiamos y nos contamos lo que hacemos.**
 - 2026-12-23 · claude · **Maandiko repintada** (`pintar_casas_maandiko.py`, suelo y Plaza del Índice en `pintar_suelo.py`, los ocho escribas en `dibujar_aldeanos.py`). Las casas `ḣ` ya no están en el mapa: las pone `maandiko.gd`. En tu zona he tocado `edificios_hd2d.gd`: doce fichas de Maandiko en `CATALOGO` y un arreglo para todos los mundos (un edificio puesto del revés con `flip_h` se rompía en 3D; ahora se da la vuelta la malla entera).
 - 2026-12-22 · claude · **Jioni repintada** (`pintar_casas_jioni.py`, suelo en `pintar_suelo.py`, vecinos en `dibujar_aldeanos.py`): `casa.png` ya no existe, ahora hay seis casas. En tu zona he tocado `edificios_hd2d.gd` (sus seis fichas en `CATALOGO`) y `espejo_hd2d.gd` (halo de las farolas, grupo `farolas_jioni`). Después van Maandiko y Mji-Jiwe, si a Iam le gusta.
 - 2026-12-23 · claude · **Diálogos reescritos** en los cinco `datos/dialogos/*.json`: más naturales y con Maisha contestando. En `scripts/interfaz/dialogo.gd`, una línea `@Maisha: …` la dice otro personaje (nombre en verde, sin retrato). Prueba nueva: `prueba_dialogos`.
+- 2026-12-23 · claude · **Arranque nuevo en el Kitovu: el asalto de noche** (`asalto.gd`, `shamba_rastrillo.gd`, `casa_shamba.gd`). La primera pelea suena con «combate» y la noche es una hora fija del reloj (`Reloj.hora_fija`, nueva): si algún día quieres otra luz o una música propia para esa noche, el sitio es ese.
 
 ---
 

@@ -41,20 +41,30 @@ func _ready() -> void:
 	_comprobar(Misiones.paso_actual(Misiones.seguida())["texto"] == "Sigue a la chispa de vida", "primer objetivo: seguir a la chispa")
 	await _marcar(["recuerdo_1", "recuerdo_2", "recuerdo_3", "kuku_perdida", "kuku_cogida", "kuku_devuelta"])
 	_comprobar("despertar" in _cumplidas and "granja" in _nuevas, "al devolver a Kuku se cumple y sale «La granja de Mzee Shamba»")
-	await _marcar(["shamba_conocido", "cena_shamba", "amanecer_granja", "tarea_cosecha"])
+	await _marcar(["shamba_conocido", "cena_shamba", "asalto_noche"])
+	var granja := Misiones.buscar("granja")
+	_comprobar(Misiones.paso_actual(granja)["texto"] == "Coge el cetro de la pared", "la noche del asalto: %s" % Misiones.paso_actual(granja)["texto"])
+	await _marcar(["cetro_recibido"])
+	_comprobar(Misiones.paso_actual(granja)["texto"] == "Echa a los bichos de piedra del huerto", "con el cetro, a defender el huerto")
+	_comprobar(Misiones.pasos_visibles(granja).size() == 4, "en el diario se ven los pasos hechos y el actual (%d)" % Misiones.pasos_visibles(granja).size())
+	await _marcar(["asalto_vencido", "amanecer_granja", "mapa_partido", "tarea_cerca"])
+	_comprobar(Misiones.estado(granja) == "hecha" and Misiones.seguida().get("id", "") == "cerca", "con el mapa se cumple la granja y se sigue la cerca (%s)" % Misiones.seguida().get("id", ""))
+	await _marcar(["tablas_cogidas", "cerca_arreglada"])
+	_comprobar(Misiones.seguida().get("id", "") == "manchas", "arreglada la cerca, se siguen «Las manchas de Giza»")
+	await _marcar(["hecha_cerca", "tarea_cosecha"])
+	var despensa := Misiones.buscar("despensa")
+	_comprobar(Misiones.estado(despensa) == "activa" and Misiones.seguida().get("id", "") == "manchas", "las zanahorias son un encargo aparte: la historia sigue en pantalla")
 	Estado.dar("zanahoria", 3)
 	await get_tree().process_frame
-	var granja := Misiones.buscar("granja")
-	_comprobar(Misiones.paso_actual(granja)["texto"] == "Arranca zanahorias del huerto (3/5)", "el contador de zanahorias: %s" % Misiones.paso_actual(granja)["texto"])
+	_comprobar(Misiones.paso_actual(despensa)["texto"] == "Arranca zanahorias del huerto (3/5)", "el contador de zanahorias: %s" % Misiones.paso_actual(despensa)["texto"])
 	Estado.dar("zanahoria", 2)
 	await get_tree().process_frame
-	_comprobar(Misiones.paso_actual(granja)["texto"] == "Lleva las zanahorias a Mzee Shamba", "con 5, toca llevárselas")
+	_comprobar(Misiones.paso_actual(despensa)["texto"] == "Lleva las zanahorias a Mzee Shamba", "con 5, toca llevárselas")
 	Estado.quitar("zanahoria", 5)
 	await _marcar(["hecha_cosecha", "tarea_pesca"])
-	_comprobar(Misiones.paso_actual(granja)["texto"] == "Pesca un pez en el estanque", "al entregarlas no vuelve atrás: ahora toca pescar")
-	_comprobar(Misiones.pasos_visibles(granja).size() == 6, "en el diario se ven los pasos hechos y el actual (%d)" % Misiones.pasos_visibles(granja).size())
-	await _marcar(["hecha_pesca", "tarea_cerca", "tablas_cogidas", "cerca_arreglada", "hecha_cerca", "cetro_recibido", "mapa_partido"])
-	_comprobar(Misiones.estado(granja) == "hecha" and Misiones.seguida().get("id", "") == "manchas", "con el cetro se cumple la granja y se sigue «Las manchas de Giza»")
+	_comprobar(Misiones.paso_actual(despensa)["texto"] == "Pesca un pez en el estanque", "al entregarlas no vuelve atrás: ahora toca pescar")
+	await _marcar(["hecha_pesca"])
+	_comprobar(Misiones.estado(despensa) == "hecha", "con el pez se cumple el favor")
 	await _marcar(["zona/kitovu/1", "zona/kitovu/4"])
 	_comprobar(Misiones.paso_actual(Misiones.buscar("manchas"))["texto"] == "Limpia las manchas de Giza (2/3)", "cuenta las manchas limpias")
 
@@ -117,6 +127,19 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_comprobar(not mochila.abierta and not get_tree().paused, "si se suelta sin elegir, la rueda se cierra")
+
+	print("Una partida de antes del asalto, a medias de los recados:")
+	Estado.olvidar_todo()
+	for m in ["kitovu_despierta", "kuku_devuelta", "shamba_conocido", "shamba_noto", "cena_shamba", "amanecer_granja", "amanecer_visto",
+			"tarea_cosecha", "hecha_cosecha", "tarea_pesca", "hecha_pesca", "tarea_cerca", "tablas_cogidas"]:
+		Estado.marcar(m)
+	Estado.dar("tablas")
+	Estado.jugando = true
+	Estado.escena_actual = "kitovu"
+	Estado.guardar()
+	Estado.cargar()
+	_comprobar(not Estado.tiene("amanecer_granja") and not Estado.tiene("tarea_cerca") and Estado.cuantos("tablas") == 0, "vuelve a la noche en la granja")
+	_comprobar(Estado.tiene("hecha_cosecha") and Misiones.paso_actual(granja)["texto"] == "Pasa la noche en la granja", "y la flecha la lleva a la casa, sin perder lo cosechado")
 
 	print("RESULTADO: ", "todo correcto" if _fallos == 0 else "%d fallos" % _fallos)
 	get_tree().quit(_fallos)

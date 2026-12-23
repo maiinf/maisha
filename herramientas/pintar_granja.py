@@ -8,6 +8,7 @@ Mismas medidas y fotogramas que los de antes (el juego no cambia), en arte/mundo
   tronco.png          2 × 36×18   con tablas apoyadas / sin ellas (corteza, musgo y el corte con anillos)
   espantapajaros.png  18×32       camisa remendada, paja que asoma, cara de saco cosida y sombrero
   trigo.png           2 × 16×18   espigas de grano que se mecen
+  rastrillo.png       11×26       el rastrillo de Mzee Shamba (la noche del asalto)
   gallina.png         2 × 10×10   gallina blanca con cresta roja (dos pasos)
   arbol_seco.png      28×40       árbol muerto con el tronco agrietado y ramas retorcidas
   (carro(): un intento pintado del carro volcado; a ese tamaño se leía peor que el de píxel, así que no se usa)
@@ -252,6 +253,7 @@ def main():
     guardar("trigo", tira([trigo(0), trigo(1)]))
     guardar("gallina", tira([mapa_pixeles(GALLINA_0, L_GALLINA), mapa_pixeles(GALLINA_1, L_GALLINA)]))
     guardar("arbol_seco", arbol_seco())
+    guardar("rastrillo", mapa_pixeles(RASTRILLO, L_RASTRILLO))
 
 
 
@@ -438,6 +440,18 @@ def carro():
         hierba = np.maximum(hierba, lz.trazo([(hx, 27.8), (hx + (k % 3 - 1) * 0.8, 24.5 - (k % 4))], 0.6, 0.25))
     lz.sombrear(hierba, HOJA[1:6], 0.3, LUZ)
     return lz.sprite(contorno=CONTORNO)
+
+
+RASTRILLO = [
+    "ooooooooooo",
+    "ohHHHHHHhho",
+    "oiooiooioio",
+    "oi.oi.oi.io",
+    ".i..i..i.i.",
+    "....otmo...",
+] + ["....otmo..."] * 9 + ["....omdo..."] + ["....otmo..."] * 9 + ["....oddo..."]
+L_RASTRILLO = {"o": "#3a2318", "h": "#6a6c6f", "H": "#a3a4a6", "i": "#8b8c8f",
+               "t": "#b88259", "m": "#9a6544", "d": "#7f4d33"}
 
 
 if __name__ == "__main__":

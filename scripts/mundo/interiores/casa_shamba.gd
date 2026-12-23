@@ -2,8 +2,9 @@ extends "res://scripts/mundo/interiores/interior_casa.gd"
 ## CASA DE MZEE SHAMBA, por dentro. En la pared, el Cetro de Raíz de su familia.
 ## La primera vez que entra Maisha, el brote de su cabeza brilla y el castor lo nota...
 ## pero no dice nada: solo se le escapa un susurro.
-## Luego, la cena junto al fuego (sin tareas): anochece, Maisha se duerme y, a la mañana siguiente,
-## el castor le pide ayuda con el huerto.
+## Luego, la cena junto al fuego: anochece, Maisha se duerme... y un golpe fuera despierta a los dos. El cetro de la
+## pared se ha encendido solo. Shamba sale corriendo con el rastrillo y Maisha coge el cetro (asalto.gd, en el huerto).
+## Al volver, lo que queda de noche y la mañana siguiente: la leyenda, el mapa partido y la cerca rota.
 
 const FONDO := preload("res://arte/mundos/kitovu/interior_casa_shamba.png")
 const CETRO := preload("res://arte/mundos/kitovu/cetro_pared.png")
@@ -12,12 +13,15 @@ const CHARLA := preload("res://scripts/mundo/charla.gd")
 const FUENTE := preload("res://fuentes/pixelify_sans.woff")
 const NOCHE := Color(0.42, 0.38, 0.56)          # la casa de noche (el fuego sigue brillando)
 const MANANA := Color(1.0, 0.9, 0.78)           # la luz de la mañana
-const TEXTOS_NOCHE := ["Esa noche, junto al fuego, Maisha soñó con raíces de luz.", "A la mañana siguiente..."]
+const TEXTO_SUENO := "Esa noche, junto al fuego, Maisha soñó con raíces de luz."
+const TEXTOS_MANANA := ["Lo que quedaba de noche solo durmió Kuku.", "A la mañana siguiente..."]
+const CAMA := Vector2(258, 150)
 
 var _shamba: Node2D
 var _cetro: Sprite2D
 var _brillo := 0.0
 var _luz: CanvasModulate
+var _sin_penumbra := CanvasItemMaterial.new()
 var _noche := 0.0                 # 0 = de día, 1 = de noche (el fuego brilla más)
 
 
@@ -52,11 +56,26 @@ func _preparar() -> void:
 	_cetro.position = Vector2(149, 29)
 	_cetro.z_index = -5
 	_cetro.visible = not Estado.tiene("cetro_recibido")
+	_sin_penumbra.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	add_child(_cetro)
 	_shamba = ALDEANO.new()
 	_shamba.id = "shamba"
 	_shamba.position = Vector2(214, 136)
-	$Entidades.add_child(_shamba)
+	if not _de_noche() or Estado.tiene("asalto_vencido"):       # (en pleno asalto está fuera, con el rastrillo)
+		$Entidades.add_child(_shamba)
+	for p in get_tree().get_nodes_in_group("puertas"):
+		p.cerrada.connect(func() -> void: CHARLA.hablar(self, "casa_shamba_sin_cetro"))
+
+
+## La noche del asalto: desde el golpe hasta que amanece
+func _de_noche() -> bool:
+	return Estado.tiene("asalto_noche") and not Estado.tiene("amanecer_granja")
+
+
+## De noche y sin el cetro no se sale
+func _cerrar_puerta() -> void:
+	for p in get_tree().get_nodes_in_group("puertas"):
+		p.cerrada_hasta = "cetro_recibido"
 
 
 func _ready() -> void:
@@ -67,7 +86,14 @@ func _ready() -> void:
 	if not Estado.tiene("shamba_noto"):
 		_nota_algo.call_deferred()
 	elif Estado.tiene("cena_shamba") and not Estado.tiene("amanecer_granja"):
-		_pasar_la_noche.call_deferred()            # se cerró el juego a media cena: se sigue
+		if Estado.tiene("asalto_vencido"):
+			_amanecer.call_deferred()
+		elif Estado.tiene("asalto_noche"):
+			_luz.color = NOCHE                     # se cerró el juego en plena noche: el cetro sigue esperando
+			_noche = 1.0
+			_cerrar_puerta()
+		else:
+			_pasar_la_noche.call_deferred()        # se cerró el juego a media cena: se sigue
 
 
 func _al_poner_marca(marca: String) -> void:
@@ -96,7 +122,7 @@ func _nota_algo() -> void:
 	await CHARLA.hablar(_shamba, "shamba")
 
 
-## La cena, la noche y el amanecer (el castor no pide nada hasta la mañana siguiente)
+## La cena, el sueño y el golpe que los despierta
 func _pasar_la_noche() -> void:
 	# esperar a que acabe la conversación
 	var dialogo := get_tree().get_first_node_in_group("dialogo")
@@ -114,16 +140,53 @@ func _pasar_la_noche() -> void:
 	_maisha.set("puede_actuar", false)
 	dialogo.susurrar(_shamba, "(Duerme, brotecito. Mañana será otro día.)", 3.5)
 	await get_tree().create_timer(3.0).timeout
-	await _fundido_con_textos()
+	await _fundido_con_textos([TEXTO_SUENO])
+	_maisha.position = CAMA
+	_maisha.call("mirar", Vector2.LEFT)
+	Estado.marcar("asalto_noche")
+	_cerrar_puerta()
+	_golpe_fuera(5.0)
+	await get_tree().create_timer(0.7).timeout
+	_golpe_fuera(3.0)
+	_brillo = 2.0                                  # el brote de Maisha contesta al cetro
+	await _quitar_fundido(0.5)
+	_maisha.call("expresar", "sorpresa")
+	await get_tree().create_timer(0.5).timeout
+	await CHARLA.hablar(_shamba, "shamba")
+	# el castor sale corriendo con el rastrillo; el cetro lo coge Maisha
+	_maisha.set("puede_actuar", false)
+	_golpe_fuera(3.0)
+	_shamba.remove_from_group("interactuables")
+	var huye := create_tween()
+	huye.tween_property(_shamba, "position", Vector2(160, 182), 1.0)
+	huye.tween_callback(Sonido.efecto.bind("puerta"))
+	huye.tween_property(_shamba, "modulate:a", 0.0, 0.2)
+	await huye.finished
+	_shamba.queue_free()
+	_maisha.set("puede_actuar", true)
+
+
+## Lo que rompe la cerca, oído desde dentro
+func _golpe_fuera(fuerza: float) -> void:
+	Sonido.efecto("piedra_rompe")
+	Sonido.efecto("temblor", -4.0)
+	Impacto.temblar(fuerza, 0.4)
+
+
+## Tras el asalto: lo que queda de noche y, a la mañana siguiente, la leyenda
+func _amanecer() -> void:
+	_maisha.set("puede_actuar", false)
+	_negro_alfa = 1.0
+	await _fundido_con_textos(TEXTOS_MANANA)
 	# a la mañana siguiente: Maisha junto a la cama y la luz entrando por la ventana
 	Estado.marcar("amanecer_granja")
-	_maisha.position = Vector2(258, 150)
+	_maisha.position = CAMA
 	_maisha.call("mirar", Vector2.LEFT)
 	_luz.color = MANANA
 	_noche = 0.0
 	Sonido.musica("interior", 2.0)
 	Sonido.fanfarria("amanece")
-	await _quitar_fundido()
+	await _quitar_fundido(2.0)
 	create_tween().tween_property(_luz, "color", Color.WHITE, 12.0)
 	await get_tree().create_timer(0.8).timeout
 	await CHARLA.hablar(_shamba, "shamba")
@@ -136,7 +199,7 @@ var _negro_texto := ""
 var _negro_texto_alfa := 0.0
 
 
-func _fundido_con_textos() -> void:
+func _fundido_con_textos(textos: Array) -> void:
 	_negro = CanvasLayer.new()
 	_negro.layer = 40
 	var lienzo := Control.new()
@@ -146,9 +209,9 @@ func _fundido_con_textos() -> void:
 	_negro.add_child(lienzo)
 	add_child(_negro)
 	var t := create_tween()
-	t.tween_property(self, "_negro_alfa", 1.0, 2.0)
+	t.tween_property(self, "_negro_alfa", 1.0, 2.0 * (1.0 - _negro_alfa) + 0.05)
 	await t.finished
-	for texto in TEXTOS_NOCHE:
+	for texto in textos:
 		_negro_texto = texto
 		var u := create_tween()
 		u.tween_property(self, "_negro_texto_alfa", 1.0, 0.8)
@@ -157,9 +220,9 @@ func _fundido_con_textos() -> void:
 		await u.finished
 
 
-func _quitar_fundido() -> void:
+func _quitar_fundido(segundos: float) -> void:
 	var t := create_tween()
-	t.tween_property(self, "_negro_alfa", 0.0, 2.0)
+	t.tween_property(self, "_negro_alfa", 0.0, segundos)
 	await t.finished
 	_negro.queue_free()
 	_negro = null
@@ -194,3 +257,7 @@ func _dibujar_luces() -> void:
 	if _cetro.visible:
 		var p := 0.5 + 0.5 * sin(_tiempo * 1.2)
 		_luces.draw_circle(Vector2(160, 36), 6.0 + p * 4.0, Color(0.45, 0.95, 0.4, 0.06 + 0.04 * p))
+		if _de_noche():                           # despierto: luce entero (sin la penumbra) y su luz llena la pared
+			_cetro.material = _sin_penumbra
+			for i in 6:
+				_luces.draw_circle(Vector2(160, 40), 7.0 + i * 11.0 + p * 6.0, Color(0.5, 1.0, 0.42, 0.34 - 0.05 * i))

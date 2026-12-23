@@ -695,3 +695,15 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | «Mi abuela decía» | Solo Shamba, Mdiria y Ndoto (y el abuelo de Bata, por la trama). |
 | Sin tocar | Los pensamientos de Maisha al llegar a los sitios, los ecos y las ilustraciones, salvo retoques. |
 | Fallos arreglados | La charla de Mauti en Maandiko y la del abuelo de Bata no salían nunca; la caja enseñaba el nombre de los escribas que lo habían perdido. |
+
+## 2026-12-23 · El arranque: el asalto de noche
+
+| Qué | Decisión |
+| --- | --- |
+| Por qué | El cetro llegaba a los ocho minutos, después de cuatro recados, y la primera noche pasaba sin que ocurriera nada. |
+| **Opción elegida por Iam** | «El asalto de noche»: el cetro se enciende solo, los Petrinos rompen la cerca y Maisha pelea por primera vez en el huerto. |
+| El cetro | No se lo da Shamba: lo coge Maisha de la pared, y sin él no sale de la casa. |
+| La pelea | Un Petrino solo para aprender el golpe y luego tres. Caer no castiga: se sigue por donde iba. Shamba aparta con el rastrillo, sin hacer daño. |
+| La leyenda | Se cuenta a la mañana siguiente, cuando ya hay algo que explicar. Con ella, el mapa partido. |
+| Zanahorias y pesca | Favores, sin prisa. Dan sopa (una y dos). La sopa pasa a llamarse «Sopa caliente», porque ya no es solo de Juncia. |
+| Partidas a medias | Las que estaban en los recados vuelven a esa noche. Lo cosechado y lo pescado no se pierde. |
