@@ -1448,5 +1448,184 @@
 				]
 			}
 		]
+	},
+	"mji_casa_jabali": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"jabali_pulso"
+				],
+				"lineas": [
+					"Suenan golpes ahí dentro. Uno, y luego otro enseguida. Ya no se lo piensa tanto."
+				]
+			},
+			{
+				"lineas": [
+					"El bloque de la entrada está partido por la mitad. Las cuñas siguen puestas.",
+					"De la cabria cuelga otro, quieto. Mejor no me pongo debajo."
+				]
+			}
+		]
+	},
+	"mji_casa_kokoto": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"kokoto_pulso"
+				],
+				"lineas": [
+					"Ha cerrado la última cuenta. Debajo ha empezado otra, claro."
+				]
+			},
+			{
+				"lineas": [
+					"La pared está llena de rayitas de tiza, de cinco en cinco. A la última cuenta le falta una.",
+					"Los montones van por tamaños. El más pequeño parece azúcar."
+				]
+			}
+		]
+	},
+	"mji_casa_tofali": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"tofali_pulso"
+				],
+				"lineas": [
+					"Le ha puesto un lazo al bloque. Un lazo rojo. A una piedra."
+				]
+			},
+			{
+				"lineas": [
+					"No se ve ni una junta. Paso la mano y es como si toda la casa fuera una sola piedra.",
+					"En el pedestal hay un bloque. Alguien le ha sacado brillo muchas veces."
+				]
+			}
+		]
+	},
+	"mji_casa_cheche": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"cheche_pulso"
+				],
+				"lineas": [
+					"¡Qué calor sale de aquí! Huele a hierro y un poquito a pelo quemado."
+				]
+			},
+			{
+				"lineas": [
+					"Hay herraduras por todo el dintel, de mayor a menor. La fragua está helada.",
+					"En la tina, el agua tiene una capa de polvo encima."
+				]
+			}
+		]
+	},
+	"mji_casa_makaa": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"makaa_pulso"
+				],
+				"lineas": [
+					"La carbonera resopla. Por los agujeros de arriba asoman lucecitas, como ojos."
+				]
+			},
+			{
+				"lineas": [
+					"Está todo negro. Las paredes, los sacos, la pala. La carbonera tiene la boca vacía.",
+					"Tanto carbón junto y nadie con frío delante."
+				]
+			}
+		]
+	},
+	"mji_casa_bati": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"bati_pulso"
+				],
+				"lineas": [
+					"Doce puntas. Las he contado dos veces. Con la luz detrás parece de oro."
+				]
+			},
+			{
+				"lineas": [
+					"Una estrella de hojalata, clavada en la pared. Le faltan dos puntas; están dibujadas con tiza.",
+					"Las veletas del tejado apuntan cada una a un sitio. Aquí abajo no corre el aire."
+				]
+			}
+		]
+	},
+	"mji_casa_mlio": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"mlio_pulso"
+				],
+				"lineas": [
+					"El diapasón del tejado zumba tan bajito que se nota más en los dientes que en las orejas."
+				]
+			},
+			{
+				"lineas": [
+					"Cinco diapasones colgados, del pequeño al grande. Soplo un poco. Nada.",
+					"La trompetilla del patio apunta al Gran Diapasón. Como si alguien estuviera esperando a que hable."
+				]
+			}
+		]
+	},
+	"mji_casa_sauti": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"sauti_pulso"
+				],
+				"lineas": [
+					"Ya hay más notas en la pared. La pintura todavía mancha."
+				]
+			},
+			{
+				"lineas": [
+					"Un balcón con forma de concha y seis tubos de cobre, cada uno más alto que el otro. Uno por horno, me parece.",
+					"En la pared hay pintada una sola nota."
+				]
+			}
+		]
+	},
+	"mji_casa": {
+		"nombre": "",
+		"estilo": "pensamiento",
+		"conversaciones": [
+			{
+				"si": [
+					"yunques_completos"
+				],
+				"lineas": [
+					"Dentro se oyen platos y alguien riéndose. La chimenea echa humo."
+				]
+			},
+			{
+				"lineas": [
+					"La puerta es redonda, como la de una madriguera. Tiene polvo en la aldaba."
+				]
+			}
+		]
 	}
 }

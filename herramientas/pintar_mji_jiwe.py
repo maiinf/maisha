@@ -2,13 +2,7 @@
 
     python3 herramientas/pintar_mji_jiwe.py
 
-Genera en arte/mundos/asterhaul/mji_jiwe/:
-  gran_forja.png  144×132    LA GRAN FORJA DE MHUNZI: nave de sillares con la boca de la forja en arco (dentro, un
-                  rescoldo), tejado de cobre a dos aguas, la gran chimenea con el fuelle de cuero, el yunque
-                  delante y barras de hierro apoyadas
-  casa.png        2 × 76×80  UNA CASA-TALLER de artesano: sillares, tejado de tablas, puerta, ventana y su banco
-                  de trabajo. 0 de cantero (tejado rojizo, bloque a medio tallar) · 1 de afinador (tejado azulado,
-                  diapasones colgados)
+Genera en arte/mundos/asterhaul/mji_jiwe/ (la Gran Forja, las casas y la calle, en pintar_casas_mji_jiwe.py):
   mercado.png     2 × 112×88 EL MERCADO DE LA ESCORIA (el puesto de Chuma): 0 cerrado (el toldo recogido, el
                   mostrador tapado con una lona) · 1 abierto (toldo a rayas, lingotes, herramientas, un farol)
   horno.png       2 × 28×48  UN HORNO-DIAPASÓN de calle: horno de piedra abovedado con una horquilla de hierro
@@ -77,97 +71,6 @@ def _yunque(lz, cx, base, e=1.0, rampa=None):
     lz.sombrear(cara, rampa[1:], 2.2 * e, LUZ)
     lz.pintar(lz.trazo([(cx - 6 * e, base - 14.3 * e), (cx + 5 * e, base - 14.3 * e)], 0.4), rampa[-1], 0.8)
     return cara
-
-
-def gran_forja():
-    W, H = 144, 132
-    lz = Lienzo(W, H, s=4, semilla=10200)
-    cx = 66
-    # la gran chimenea, detrás a la derecha, con el fuelle de cuero colgado
-    chim = lz.poligono([(100, 70), (122, 70), (119, 6), (103, 6)])
-    _sillares(lz, chim, 10201, ROCA[1:], 7, 11)
-    lz.sombrear(lz.poligono([(100, 8), (122, 8), (124, 2), (98, 2)]), ROCA[3:], 2.0, LUZ)
-    lz.pintar(lz.elipse(111, 3, 8, 1.6), "#140a06")
-    fuelle = lz.poligono([(124, 96), (142, 90), (142, 110), (124, 104)])
-    lz.sombrear(fuelle, CUERO, 4.0, LUZ, textura=((lz.x % 3.4) < 0.7) * 1.0, fuerza_tex=-0.4)
-    lz.sombrear(lz.trazo([(124, 95), (124, 105)], 1.6), MADERA, 0.8, LUZ)
-    lz.sombrear(lz.trazo([(142, 89), (142, 111)], 1.6), MADERA, 0.8, LUZ)
-    lz.sombrear(lz.trazo([(116, 100), (124, 100)], 1.4), HIERRO, 0.7, LUZ)
-    # los muros
-    muro = lz.poligono([(10, 128), (122, 128), (122, 62), (10, 62)])
-    _sillares(lz, muro, 10202)
-    _grietas_ambar(lz, muro * (lz.y > 104), 10203, 0.012)
-    for x in (10, 116):
-        esq = lz.poligono([(x, 128), (x + 6, 128), (x + 6, 62), (x, 62)])
-        lz.sombrear(esq, ROCA[2:], 3.0, LUZ)
-        lz.pintar(esq * ((lz.y % 8) < 0.9), ROCA[0], 0.7)
-    # la boca de la forja: un arco grande, oscuro, con un rescoldo al fondo
-    boca = lz.poligono([(44, 128), (88, 128), (88, 96), (80, 84), (66, 79), (52, 84), (44, 96)])
-    lz.pintar(boca, "#0e0806")
-    lz.pintar(boca * (lz.y > 112), "#1c100a")
-    brasa = lz.elipse(66, 120, 9, 3.2)
-    lz.pintar(brasa * (lz.ruido(1.4, 2, semilla=10204) > 0.45), AMBAR[1])
-    lz.pintar(brasa * (lz.ruido(1.0, 1, semilla=10205) > 0.72), AMBAR[3])
-    lz.sumar_luz(lz.desenfocar(brasa, 6) * boca, AMBAR[2], 0.5)
-    arco = lz.trazo([(42, 128), (42, 96), (51, 82.5), (66, 77), (81, 82.5), (90, 96), (90, 128)], 3.4)
-    lz.sombrear(arco * (1 - boca), ROCA[3:], 1.6, LUZ)
-    a = np.arctan2(lz.y - 100, lz.x - 66)
-    lz.pintar(arco * (1 - boca) * (((a * 5) % 1) < 0.1) * (lz.y < 98), ROCA[0], 0.7)
-    lz.sombrear(lz.poligono([(62, 80), (70, 80), (68.5, 71), (63.5, 71)]), AMBAR[1:], 2.2, LUZ)                 # la clave de ámbar
-    # ventanas a los lados
-    _ventana(lz, 20, 92, 32, 108, 0.35)
-    _ventana(lz, 98, 92, 110, 108, 0.35)
-    # el tejado de cobre a dos aguas y el hastial
-    hastial = lz.poligono([(10, 63), (122, 63), (66, 26)])
-    _sillares(lz, hastial, 10206, ROCA[1:], 7, 12)
-    ojo = lz.circulo(66, 48, 6)
-    lz.pintar(ojo, "#2a1206")
-    lz.pintar(ojo, AMBAR[2], 0.45)
-    for k in range(6):
-        ang = k * np.pi / 3
-        lz.pintar(lz.trazo([(66, 48), (66 + np.cos(ang) * 6, 48 + np.sin(ang) * 6)], 0.4), ROCA[0])
-    _tejado(lz, 66, 18, 62, 62, COBRE, 8)
-    # delante: el yunque grande y unas barras de hierro apoyadas en la pared
-    _yunque(lz, 26, 128, 1.15)
-    for k, x in enumerate((100, 104, 108)):
-        lz.sombrear(lz.trazo([(x, 127), (x + 5, 100 - k * 3)], 1.0), HIERRO, 0.5, LUZ)
-    return lz.sprite(contorno=0.4)
-
-
-def casa(f):
-    W, H = 76, 80
-    lz = Lienzo(W, H, s=5, semilla=10230 + f)
-    cx = 36
-    muro = lz.poligono([(6, 77), (66, 77), (66, 40), (6, 40)])
-    _sillares(lz, muro, 10231 + f)
-    for x in (6, 61):
-        esq = lz.poligono([(x, 77), (x + 5, 77), (x + 5, 40), (x, 40)])
-        lz.sombrear(esq, ROCA[2:], 3.0, LUZ)
-        lz.pintar(esq * ((lz.y % 8) < 0.9), ROCA[0], 0.7)
-    puerta = lz.poligono([(14, 77), (28, 77), (28, 56), (21, 51.5), (14, 56)])
-    lz.sombrear(puerta, MADERA, 4.0, LUZ, textura=((lz.x % 4.2) < 0.6) * 1.0, fuerza_tex=-0.4)
-    lz.sombrear(lz.trazo([(15, 64), (27, 64)], 1.1), HIERRO, 0.6, LUZ)
-    lz.sombrear(lz.circulo(25, 68, 1.0), AMBAR[1:], 0.8, LUZ)
-    marco = lz.trazo([(12.5, 77), (12.5, 56), (21, 50), (29.5, 56), (29.5, 77)], 2.0)
-    lz.sombrear(marco * (1 - puerta), ROCA[3:], 1.2, LUZ)
-    _ventana(lz, 40, 54, 54, 66, 0.3)
-    chim = lz.poligono([(50, 30), (58, 30), (58, 10), (50, 10)])
-    lz.sombrear(chim, ROCA[1:], 3.0, LUZ)
-    lz.pintar(chim * ((lz.y % 6) < 0.8), ROCA[0], 0.6)
-    lz.sombrear(lz.poligono([(49, 11), (59, 11), (59, 8), (49, 8)]), ROCA[3:], 1.0, LUZ)
-    hastial = lz.poligono([(6, 41), (66, 41), (36, 18)])
-    lz.sombrear(hastial, MADERA[1:], 10.0, LUZ, textura=((lz.x % 5) < 0.7) * 1.0, fuerza_tex=-0.35)
-    _tejado(lz, cx, 12, 40, 35, TEJA if f == 0 else PIZARRA, 6)
-    if f == 0:      # cantero: un bloque a medio tallar junto a la puerta
-        bloque = lz.poligono([(62, 79), (75, 79), (75, 68), (69, 66), (62, 69)])
-        lz.sombrear(bloque, ROCA[2:], 4.0, LUZ, textura=lz.ruido(1.4, 2, semilla=10235), fuerza_tex=0.2)
-        _grietas_ambar(lz, bloque, 10236, 0.03)
-    else:           # afinador: un travesaño con tres diapasones colgados
-        lz.sombrear(lz.trazo([(38, 46), (58, 46)], 1.3), MADERA[1:], 0.7, LUZ)
-        for x, largo in ((42, 5), (48, 7), (54, 4)):
-            lz.pintar(lz.trazo([(x, 46.5), (x, 48)], 0.35), HIERRO[2])
-            lz.sombrear(lz.trazo([(x - 1.2, 48 + largo), (x - 1.2, 49), (x + 1.2, 49), (x + 1.2, 48 + largo)], 0.8), HIERRO[2:], 0.5, LUZ)
-    return lz.sprite(contorno=0.4)
 
 
 def mercado(f):
@@ -321,10 +224,9 @@ if __name__ == "__main__":
     def tira(nombre, fn, n):
         Image.fromarray(np.concatenate([fn(f) for f in range(n)], axis=1), "RGBA").save(os.path.join(SALIDA, nombre + ".png"))
 
-    tira("casa", casa, 2)
     tira("mercado", mercado, 2)
     tira("horno", horno, 2)
     tira("yunque", yunque, 2)
-    for nombre, fn in (("gran_forja", gran_forja), ("diapason", diapason), ("verja", verja)):
+    for nombre, fn in (("diapason", diapason), ("verja", verja)):
         Image.fromarray(fn(), "RGBA").save(os.path.join(SALIDA, nombre + ".png"))
     print("Mji-Jiwe pintada en", SALIDA)

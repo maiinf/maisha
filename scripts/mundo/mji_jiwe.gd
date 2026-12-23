@@ -6,6 +6,8 @@ extends "res://scripts/mundo/escena_mundo.gd"
 ##   - LOS ARTESANOS EN GRIS (sigilia/escriba.gd con «_gris» y «_pulso»): a cada uno se le devuelve el pulso con una
 ##     ESQUIRLA DE ESTRELLA cualquiera (hay dos escondidas en la ciudad). Por cada pulso despierta un YUNQUE DE
 ##     MEMORIA de los doce de la terraza baja (asterhaul/yunques.gd).
+##     Cada uno vive y trabaja en SU CASA (CASAS): está fría hasta que despierta; entonces se enciende y echa humo. Las
+##     demás casas (VECINDARIO) y las farolas se van encendiendo con los yunques.
 ##   - LOS HORNOS-DIAPASÓN de calle (asterhaul/pilar_diapason.gd con su dibujo): se encienden con la Carga Sísmica.
 ##     Con los cuatro de la terraza media, CHUMA abre el MERCADO DE LA ESCORIA («mercado_escoria»); con los seis
 ##     («hornos_mji_jiwe»), MWAMBA lo agradece (y la tienda da 3 Cristales: datos/tienda.json).
@@ -22,18 +24,42 @@ const RECOGIBLE := preload("res://scripts/mundo/objetos/recogible.gd")
 const LECTURA := preload("res://scripts/mundo/sigilia/lectura.gd")
 const HORNO := preload("res://scripts/mundo/asterhaul/pilar_diapason.gd")
 const YUNQUES := preload("res://scripts/mundo/asterhaul/yunques.gd")
+const HUMO := preload("res://scripts/mundo/asterhaul/humo_chimenea.gd")
 const YUNQUE := preload("res://arte/mundos/asterhaul/mji_jiwe/yunque.png")
 const ARTE := "res://arte/mundos/asterhaul/"
 const CENTRO := Vector2(37.5, 28.5)
 const RADIOS := Vector2(36.0, 27.0)
 ## (todo en casillas) adorno: [dibujo, casilla, ancho de su caja, fotograma (-1: no es tira)]
 const ADORNOS := [
-	["mji_jiwe/gran_forja", Vector2i(28, 14), 112, -1],
-	["desfiladero/taller", Vector2i(30, 44), 84, -1],
-	["mji_jiwe/casa", Vector2i(11, 17), 58, 0], ["mji_jiwe/casa", Vector2i(22, 9), 58, 1], ["mji_jiwe/casa", Vector2i(53, 9), 58, 1],
-	["mji_jiwe/casa", Vector2i(64, 17), 58, 0], ["mji_jiwe/casa", Vector2i(64, 40), 58, 1], ["mji_jiwe/casa", Vector2i(11, 40), 58, 0],
 	["mji_jiwe/diapason", Vector2i(37, 29), 44, -1],
 ]
+## lo que tiene chimenea: dónde le cae la boca, contando desde el pie de la casa
+const GRAN_FORJA := [Vector2i(28, 14), Vector2(0, -142)]
+const TALLER_MWAMBA := [Vector2i(30, 44), Vector2(26, -100)]
+## la casa de cada artesano: [casilla, boca de la chimenea] (el dibujo es casa_<nombre>)
+const CASAS := {
+	"jabali": [Vector2i(10, 15), Vector2(-24, -100)], "kokoto": [Vector2i(18, 10), Vector2(24, -100)],
+	"tofali": [Vector2i(65, 15), Vector2(-24, -100)], "mlio": [Vector2i(57, 10), Vector2(-26, -100)],
+	"cheche": [Vector2i(8, 38), Vector2(-20, -100)], "sauti": [Vector2i(67, 38), Vector2(26, -100)],
+	"makaa": [Vector2i(17, 22), Vector2(26, -100)], "bati": [Vector2i(58, 22), Vector2(24, -100)],
+}
+## las demás casas: [dibujo, casilla, boca de la chimenea], en el orden en que se encienden
+const VECINDARIO := [["casa", Vector2i(31, 5), Vector2(18, -84)], ["casa_doble", Vector2i(50, 6), Vector2(-20, -124)],
+	["casa", Vector2i(44, 5), Vector2(18, -84)], ["casa_doble", Vector2i(25, 6), Vector2(-20, -124)]]
+## las farolas, en el orden en que se encienden (una por yunque)
+const FAROLAS := [Vector2i(34, 11), Vector2i(41, 11), Vector2i(9, 43), Vector2i(17, 41), Vector2i(13, 26), Vector2i(13, 31),
+	Vector2i(62, 26), Vector2i(62, 31), Vector2i(35, 45), Vector2i(40, 45), Vector2i(26, 51), Vector2i(49, 51)]
+## lo que hay por las calles: dibujo → [dónde..., ancho y fondo de lo que ocupa]
+const CALLE := {
+	"carretilla": [[Vector2i(13, 15), Vector2i(60, 35), Vector2i(31, 52)], Vector2(44, 8)],
+	"lingotes": [[Vector2i(46, 14), Vector2i(51, 44), Vector2i(17, 35)], Vector2(44, 8)],
+	"banco": [[Vector2i(36, 53), Vector2i(40, 53), Vector2i(5, 32), Vector2i(70, 32), Vector2i(17, 32)], Vector2(42, 6)],
+	"cristales": [[Vector2i(22, 51), Vector2i(53, 51), Vector2i(4, 25), Vector2i(71, 25), Vector2i(43, 53)], Vector2(28, 6)],
+	"pila": [[Vector2i(49, 15), Vector2i(58, 33), Vector2i(12, 40)], Vector2(44, 8)],
+	"mandiles": [[Vector2i(27, 53), Vector2i(58, 13), Vector2i(17, 38)], Vector2(62, 4)],
+	"barriles": [[Vector2i(62, 17), Vector2i(48, 52), Vector2i(24, 43)], Vector2(40, 8)],
+	"carbon": [[Vector2i(14, 24), Vector2i(35, 43), Vector2i(63, 41)], Vector2(44, 8)],
+}
 const MERCADO := Vector2i(45, 44)
 ## el pozo del Núcleo, en la Losa, al pie del Gran Diapasón
 const POZO := Vector2i(37, 33)
@@ -44,11 +70,10 @@ const VECINOS := [
 	["chuma", "chuma", Vector2i(47, 45), ""],
 	["mwamba", "mwamba_ciudad", Vector2i(33, 45), "mwamba_pulso"],
 ]
-## artesano en gris: [nombre, tipo de dibujo (a cantero · b herrera · c afinador), casilla]
+## artesano en gris: [nombre, casilla]
 const ARTESANOS := [
-	["jabali", "a", Vector2i(13, 19)], ["kokoto", "a", Vector2i(24, 11)], ["tofali", "a", Vector2i(62, 19)],
-	["cheche", "b", Vector2i(14, 42)], ["makaa", "b", Vector2i(20, 24)], ["bati", "b", Vector2i(55, 24)],
-	["mlio", "c", Vector2i(55, 11)], ["sauti", "c", Vector2i(62, 42)],
+	["jabali", Vector2i(11, 17)], ["kokoto", Vector2i(20, 12)], ["tofali", Vector2i(64, 17)], ["cheche", Vector2i(10, 40)],
+	["makaa", Vector2i(19, 24)], ["bati", Vector2i(56, 24)], ["mlio", Vector2i(55, 12)], ["sauti", Vector2i(65, 40)],
 ]
 ## horno: [casilla, terraza]
 const HORNOS := [[Vector2i(22, 17), "media"], [Vector2i(53, 17), "media"], [Vector2i(53, 40), "media"], [Vector2i(22, 40), "media"],
@@ -65,6 +90,10 @@ const VERJAS := [
 
 var _yunques: Array[Sprite2D] = []
 var _mercado: Sprite2D
+## artesano → [el dibujo de su casa, su humo]; lo mismo el vecindario, y los dibujos de las farolas
+var _casas := {}
+var _vecindario := []
+var _farolas: Array[Sprite2D] = []
 var _pozo: Node2D = null
 ## marca que abre una verja → [la verja, su cartel]
 var _verjas := {}
@@ -103,6 +132,7 @@ func _ready() -> void:
 	super()
 	Estado.marcar("mji_jiwe")
 	_poner_cosas()
+	_poner_casas()
 	if not Estado.tiene("mji_jiwe_llegada"):
 		_pensar_al_llegar.call_deferred()
 
@@ -134,10 +164,10 @@ func _poner_cosas() -> void:
 	for a in ARTESANOS:
 		var artesano: StaticBody2D = ESCRIBA.new()
 		artesano.nombre = a[0]
-		artesano.dibujo = "artesano_" + a[1]
+		artesano.dibujo = a[0]
 		artesano.sufijo_apagado = "_gris"
 		artesano.sufijo_marca = "_pulso"
-		artesano.position = _sitio(a[2])
+		artesano.position = _sitio(a[1])
 		$Entidades.add_child(artesano)
 	for i in HORNOS.size():
 		var horno: StaticBody2D = HORNO.new()
@@ -178,6 +208,54 @@ func _poner_cosas() -> void:
 	_poner_pozo()
 
 
+## Las casas de los artesanos, el vecindario, las farolas y lo que hay por las calles
+func _poner_casas() -> void:
+	_poner_casa("gran_forja", GRAN_FORJA[0], GRAN_FORJA[1], 164, false)[1].encendida = true
+	_poner_casa("taller_mwamba", TALLER_MWAMBA[0], TALLER_MWAMBA[1], 100, false)[1].encendida = Estado.tiene("mwamba_pulso")
+	for nombre: String in CASAS:
+		_casas[nombre] = _poner_casa("casa_" + nombre, CASAS[nombre][0], CASAS[nombre][1], 100, true)
+		_leer("mji_casa_" + nombre, _sitio(CASAS[nombre][0]) + Vector2(0, 4))
+	for v: Array in VECINDARIO:
+		_vecindario.append(_poner_casa(v[0], v[1], v[2], 84, true))
+		_leer("mji_casa", _sitio(v[1]) + Vector2(0, 4))
+	for c: Vector2i in FAROLAS:
+		_farolas.append(_poner_adorno("mji_jiwe/farola", c, 10, 0, 6).get_child(0))
+	for cosa: String in CALLE:
+		for c: Vector2i in CALLE[cosa][0]:
+			_poner_adorno("mji_jiwe/" + cosa, c, CALLE[cosa][1].x, -1, CALLE[cosa][1].y)
+	_encender_casas()
+	_sacar_de_las_casas.call_deferred()
+
+
+## Una casa con su humo: [su dibujo, su humo]
+func _poner_casa(dibujo: String, casilla: Vector2i, boca: Vector2, ancho: float, con_luz: bool) -> Array:
+	var cuerpo := _poner_adorno("mji_jiwe/" + dibujo, casilla, ancho, 0 if con_luz else -1, 36)
+	var humo: Node2D = HUMO.new()
+	humo.boca = boca
+	cuerpo.add_child(humo)
+	return [cuerpo.get_child(0), humo]
+
+
+func _encender_casas() -> void:
+	var despiertas := []
+	for nombre: String in _casas:
+		despiertas.append([_casas[nombre], Estado.tiene(nombre + "_pulso")])
+	for i in _vecindario.size():
+		despiertas.append([_vecindario[i], YUNQUES.cuantos() >= (i + 1) * 3])
+	for d: Array in despiertas:
+		d[0][0].frame = 1 if d[1] else 0
+		d[0][1].encendida = d[1]
+	for i in _farolas.size():
+		_farolas[i].frame = 1 if YUNQUES.cuantos() > i else 0
+
+
+## (una partida guardada antes de que estuvieran estas casas puede dejar a Maisha dentro de una)
+func _sacar_de_las_casas() -> void:
+	await get_tree().physics_frame
+	if is_inside_tree() and _maisha.test_move(_maisha.global_transform, Vector2.ZERO):
+		_maisha.global_position = _sitio(Vector2i(17, 29))
+
+
 ## Las tres cadenas rotas y los doce yunques: la Losa se abre
 func _mirar_losa() -> void:
 	if not Estado.tiene("nucleo_abierto") and Estado.tiene("yunques_completos") \
@@ -196,7 +274,7 @@ func _poner_pozo() -> void:
 
 
 ## Un adorno que no se atraviesa: su dibujo de pie (o un fotograma de su tira de dos) y una caja en la base
-func _poner_adorno(dibujo: String, casilla: Vector2i, ancho: float, fotograma: int) -> StaticBody2D:
+func _poner_adorno(dibujo: String, casilla: Vector2i, ancho: float, fotograma: int, fondo := 14.0) -> StaticBody2D:
 	var cuerpo := StaticBody2D.new()
 	cuerpo.position = _sitio(casilla)
 	var sprite := Sprite2D.new()
@@ -208,9 +286,9 @@ func _poner_adorno(dibujo: String, casilla: Vector2i, ancho: float, fotograma: i
 	cuerpo.add_child(sprite)
 	var forma := CollisionShape2D.new()
 	var caja := RectangleShape2D.new()
-	caja.size = Vector2(ancho, 14)
+	caja.size = Vector2(ancho, fondo)
 	forma.shape = caja
-	forma.position = Vector2(0, -7)
+	forma.position = Vector2(0, -fondo / 2.0)
 	cuerpo.add_child(forma)
 	$Entidades.add_child(cuerpo)
 	return cuerpo
@@ -255,6 +333,7 @@ func _al_poner_marca(marca: String) -> void:
 	super(marca)
 	if marca.ends_with("_pulso"):
 		_despertar_yunques()
+		_encender_casas()
 		if YUNQUES.completo():
 			Estado.marcar("yunques_completos")
 			_mirar_losa()

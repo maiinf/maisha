@@ -97,6 +97,28 @@ func _yunques_despiertos() -> int:
 	return n
 
 
+## Las casillas a las que se llega andando desde una
+func _alcanzables(m: CharacterBody2D, desde: Vector2i) -> Dictionary:
+	var vistas := {desde: true}
+	var cola: Array[Vector2i] = [desde]
+	while not cola.is_empty():
+		var c: Vector2i = cola.pop_back()
+		var aqui := Transform2D(0.0, Vector2(c) * 16.0 + Vector2(8, 8))
+		for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			if not vistas.has(c + d) and Rect2i(1, 0, 75, 58).has_point(c + d) and not m.test_move(aqui, Vector2(d) * 16.0):
+				vistas[c + d] = true
+				cola.append(c + d)
+	return vistas
+
+
+func _se_llega(vistas: Dictionary, c: Vector2i) -> bool:
+	for x in range(-2, 3):
+		for y in range(-1, 3):
+			if vistas.has(c + Vector2i(x, y)):
+				return true
+	return false
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -149,15 +171,39 @@ func _ready() -> void:
 	_comprobar(Misiones.estado(Misiones.buscar("yunques_memoria")) == "activa", "empieza el encargo de los doce yunques")
 	_comprobar(_vecino("mauti") != null and _vecino("mwamba") != null and _vecino("chuma") != null, "Mauti, Mwamba y Chuma están en la ciudad")
 
+	print("Las casas y las calles:")
+	var ciudad := get_tree().current_scene
+	var andando := _alcanzables(m, Vector2i(3, 45))
+	var sitios: Array = ciudad.VECINDARIO.map(func(v: Array) -> Vector2i: return v[1]) + ciudad.VERJAS.map(func(v: Array) -> Vector2i: return v[0]) \
+		+ ciudad.CASAS.values().map(func(v: Array) -> Vector2i: return v[0]) + [ciudad.POZO, ciudad.MERCADO, ciudad.GRAN_FORJA[0], ciudad.TALLER_MWAMBA[0]]
+	for grupo in ["aldeanos", "hornos_diapason", "yunques_memoria", "recogibles"]:
+		sitios += get_tree().get_nodes_in_group(grupo).map(func(n: Node2D) -> Vector2i: return Vector2i(n.global_position / 16.0))
+	var lejos := sitios.filter(func(c: Vector2i) -> bool: return not _se_llega(andando, c))
+	_comprobar(sitios.size() > 45 and lejos.is_empty(), "se llega andando a las %d cosas de la ciudad (sin llegar: %s)" % [sitios.size(), lejos])
+	var filas: PackedStringArray = ciudad.get_node("Region")._filas
+	var en_muro := []
+	for c: Vector2i in ciudad.FAROLAS + ciudad.CALLE.values().reduce(func(a: Array, v: Array) -> Array: return a + v[0], []):
+		if filas[c.y][c.x] == "0":
+			en_muro.append(c)
+	_comprobar(en_muro.is_empty(), "nada de la calle está encima de un muro (%s)" % [en_muro])
+	var donde := m.global_position
+	m.global_position = _sitio(10, 14)
+	await ciudad._sacar_de_las_casas()
+	_comprobar(m.global_position.distance_to(_sitio(17, 29)) < 30.0, "una partida guardada dentro de una casa nueva sale a la terraza")
+	m.global_position = donde
+
 	print("Los artesanos en gris:")
 	_comprobar(get_tree().get_nodes_in_group("escribas").size() == 8, "hay ocho artesanos en la ciudad")
 	var jabali := _artesano("jabali")
-	_comprobar(jabali.id == "artesano_a_gris", "Jabali está en gris")
+	_comprobar(jabali.id == "jabali_gris", "Jabali está en gris")
 	await _hablar(m, jabali)
 	_comprobar(Estado.tiene("jabali_pulso") and Estado.cuantos("esquirla_estrella") == 0, "con una Esquirla recupera el pulso")
 	await _esperar(1.2)
 	await _leer_dialogo()
-	_comprobar(jabali.id == "artesano_a" and Estado.tiene("jabali_hablado"), "le vuelve el color y habla")
+	_comprobar(jabali.id == "jabali" and Estado.tiene("jabali_hablado"), "le vuelve el color y habla")
+	_comprobar(ciudad._casas["jabali"][0].frame == 1 and ciudad._casas["jabali"][1].encendida and ciudad._casas["kokoto"][0].frame == 0,
+			"se enciende su casa (y echa humo), y solo la suya")
+	_comprobar(ciudad._farolas.filter(func(f: Sprite2D) -> bool: return f.frame == 1).size() == 2, "y una farola por yunque")
 	_comprobar(_yunques_despiertos() == 2, "y canta otro yunque (%d)" % _yunques_despiertos())
 	var kokoto := _artesano("kokoto")
 	await _hablar(m, kokoto)
@@ -218,7 +264,7 @@ func _ready() -> void:
 
 	print("Volver:")
 	await _ir("mji_jiwe", "desfiladero", "MjiJiwe")
-	_comprobar(_artesano("jabali").id == "artesano_a" and _yunques_despiertos() == 3, "al volver, los artesanos y los yunques siguen despiertos")
+	_comprobar(_artesano("jabali").id == "jabali" and _yunques_despiertos() == 3, "al volver, los artesanos y los yunques siguen despiertos")
 	_comprobar(get_tree().get_nodes_in_group("hornos_diapason").all(func(h: Node) -> bool: return h.encendido), "y los hornos, encendidos")
 	await _ir("desfiladero_meteorito", "crater", "DesfiladeroMeteorito")
 	m = get_tree().get_first_node_in_group("maisha") as CharacterBody2D

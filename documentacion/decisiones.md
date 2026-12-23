@@ -671,3 +671,15 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Calles | Tendederos de páginas, carros de libros, leña, barriles de tinta, bancos, braseros, tablones y un muñeco de nieve con orejas de armiño. |
 | Mapa | Las casas ya no son letras del mapa: las coloca la escena. Fuera dos pinos y dos rocas que quedaban dentro. |
 | HD-2D | Un edificio puesto del revés salía roto (la torre a un lado y su dibujo al otro). Arreglado para todos los mundos. |
+
+## 2026-12-23 · Mji-Jiwe repintada
+
+| Qué | Decisión |
+| --- | --- |
+| Casas | Una por oficio, con lo que cuenta cada artesano: a la estrella de Bati le faltan dos puntas hasta que despierta; Tofali le pone un lazo al bloque; Makaa abre el saco. |
+| Despertar | Al llegar, Maisha dice que ninguna chimenea echa humo. Ahora **cada artesano que despierta enciende su casa y su chimenea**, y cada yunque, una farola. |
+| Gran Forja | Nueva y mucho más grande: dos torres-horno, portal de ámbar y la estrella de doce puntas. |
+| Artesanos | Los ocho, con cuerpo, ropa y oficio propios, en color y en gris (antes eran tres dibujos repetidos). |
+| Suelo | Terraza alta de roca malva con una ronda de adoquín que llega a cada puerta. Menos naranja, para que resalten las casas. |
+| Sitios | Las casas se han movido un poco hacia la pared del cráter, para dejar libre la ronda. Los hornos, los yunques y las Esquirlas siguen donde estaban. |
+| Otros mapas | El taller de Kito (Galerías) y la caseta de Moto (Fundición) usan la casa nueva. |

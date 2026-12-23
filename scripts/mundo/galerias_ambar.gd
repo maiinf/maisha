@@ -72,7 +72,7 @@ func _sitio(c: Vector2i) -> Vector2:
 
 
 func _poner_cosas() -> void:
-	_poner_adorno("mji_jiwe/casa", TALLER, 58, 14, 0)
+	_poner_adorno("mji_jiwe/casa", TALLER, 72, 14, 0)
 	_poner_adorno("desfiladero/estela", CARTEL, 12, 6, -1)
 	_leer("galerias_aguja", _sitio(CARTEL) + Vector2(0, 6))
 	_poner_adorno("galerias/parachoques", PARACHOQUES, 16, 8, -1).add_to_group("parachoques")

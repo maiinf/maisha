@@ -64,7 +64,7 @@ const DE_PIE := ["brasero.gd", "fogata.gd", "farol.gd", "farol_runico.gd", "eco_
 	"piedra_recuerdo.gd", "primer_arbol.gd", "buibui.gd", "guardian.gd", "kambare.gd", "mamba.gd",
 	"cangrejo.gd", "rescoldo.gd", "espinas_paso.gd", "gallina_perdida.gd", "barca_bata.gd", "chispa_golpe.gd",
 	"nyundo.gd", "popo.gd", "pluma_cuchilla.gd", "corazon_meteorito.gd", "puerta_triple.gd", "poste_farol.gd",
-	"kengele.gd", "kifaru.gd", "kipanga.gd"]
+	"kengele.gd", "kifaru.gd", "kipanga.gd", "humo_chimenea.gd"]
 const VENTANA := Vector2i(320, 288)       # píxeles de cada ventanita (cubre tenazas de Nyundo y ondas de Popo)
 const VENTANA_PIE := Vector2(160, 176)     # dónde cae el pie del objeto dentro de la ventanita
 const VENTANAS := 14                      # como mucho, las de los 14 objetos de pie más cerca de la cámara

@@ -70,7 +70,8 @@ Iam ha tomado la decisión firme y con todo el cariño al proyecto de que **Mais
 | Sigilia: El Canal de Tinta (Ruba, Pweza) y El Observatorio (bobinas, Saa, Kengele, cúpula) | `pintar_canal.py`, `pintar_observatorio.py` |
 | Sigilia: La Sección Prohibida (Grimorio, manos, Sombra de Renglón, pedestales, atriles, Triple Sello) | `pintar_seccion_prohibida.py` |
 | Asterhaul: El Desfiladero del Meteorito (Kaa-Jiwe, muros, vagoneta, pilares, taller, puerta) | `pintar_desfiladero.py` |
-| Asterhaul: Mji-Jiwe (Gran Forja, casas, mercado, hornos, yunques, Gran Diapasón, verja) | `pintar_mji_jiwe.py` |
+| Asterhaul: Mji-Jiwe (mercado, hornos, yunques, Gran Diapasón, verja) | `pintar_mji_jiwe.py` |
+| Mji-Jiwe: la casa de cada artesano, la Gran Forja, el taller de Mwamba y las cosas de la calle | `pintar_casas_mji_jiwe.py` |
 | Asterhaul: Las Galerías de Ámbar (agujas, Mchimbaji, geodas, barricada, reja, pilares, Kifaru) | `pintar_galerias.py` |
 | Asterhaul: La Fundición de Escoria (barcaza, cabrestante, bloque-imán, placa, compuerta, Kovu, Nyundo) | `pintar_fundicion.py` |
 | Asterhaul: La Aguja Caída (monolito, peñasco, Popo, pluma-cuchilla, estela, Kipanga) | `pintar_aguja.py` |

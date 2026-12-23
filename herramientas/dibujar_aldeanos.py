@@ -66,6 +66,10 @@ MATERIALES = {
     "morado":   ["2E1A44", "5A3480", "7A52A6", "A07AC4"],   # bufanda morada de escriba
     # ASTERHAUL
     "daman":    ["3A2A22", "6E5444", "9A7A62", "C2A486"],   # pelo pardo de damán de roca
+    "daman_c":  ["4A2416", "8A4E2C", "B87A48", "DCAA78"],   # damán canela
+    "daman_o":  ["1E1614", "42322C", "64504A", "8A7468"],   # damán oscuro, casi tizne
+    "daman_g":  ["34302E", "66605C", "928A84", "BEB6AC"],   # damán ceniciento
+    "daman_r":  ["4E3020", "98704E", "C6A07A", "E8CCA4"],   # damán arena, muy claro
     "polvo":    ["5E5A58", "86827E", "A6A29C", "C4C0B8"],   # el polvo gris que deja mudos a los canteros
     "ropa_blanca": ["5A566C", "868296", "A09CB0", "BAB6C8"],  # (y la ropa y las cosas, un poco más oscuras: que se vean en la nieve)
     "en_blanco": ["8A869A", "B4B0C2", "CDCAD8", "E0DEE8"],  # lo que la Tinta Quieta deja sin color
@@ -1271,42 +1275,160 @@ def kito():
     return l
 
 
-def artesano(tipo="a"):
-    """UN ARTESANO DE MJI-JIWE, damán de roca. a: CANTERO (gorro de fieltro pardo, mandil, una maceta en la mano) ·
-    b: HERRERA (pañuelo rojo a la cabeza, guantes, unas tenazas) · c: AFINADOR (bufanda de ámbar, un diapasón)."""
+# ---- LOS OCHO ARTESANOS DE MJI-JIWE: cada cual con su cuerpo y su oficio (lo mismo que cuentan sus conversaciones) ----
+def _daman(l, y=11, rx=5.6, pelo="daman", cabeza=5.6, cx=11.5):
+    """Un damán a medida: «y» es la altura de la cabeza (menos = más alto) y «rx» lo ancho que es"""
+    alto = 30 - (y + 5)
+    l.ovalo(cx, y + 5 + alto / 2, rx, alto / 2, pelo)
+    l.ovalo(cx, y + 7 + alto / 2, rx * 0.55, alto / 2 - 2.4, "hocico", plano=True)
+    l.ovalo(cx, y, cabeza, 4.6, pelo)
+    l.ovalo(cx, y + 2.8, 3.0, 1.8, "hocico", plano=True)
+    a, b = int(cx - 0.5), int(cx + 0.5)
+    l.px(a, y + 2, "nariz"); l.px(b, y + 2, "nariz")
+    for lado, x0 in ((-1, int(cx - cabeza + 0.5)), (1, int(cx + cabeza - 0.5))):
+        l.px(x0, y - 4, pelo, 2); l.px(x0, y - 5, pelo, 3); l.px(x0 - lado, y - 5, pelo, 2); l.px(x0, y - 3, pelo, 1); l.px(x0 - lado, y - 4, "rosa", 1)
+        l.px(x0 + lado, y + 2, "cana", 3)                                                   # los bigotes
+    for x in (int(cx) - 2, int(cx) + 3):
+        l.rect(x - 1, 29, x + 1, 30, pelo, 1)
+
+
+def _mandil(l, x0, x1, y0, y1, mat="delantal"):
+    l.rect(x0, y0, x1, y1, mat, 2); l.rect(x0, y0, x0, y1, mat, 3); l.rect(x1, y0, x1, y1, mat, 1); l.rect(x0, y1, x1, y1, mat, 1)
+    for x in (x0 + 1, x1 - 1):
+        l.rect(x, y0 - 3, x, y0 - 1, mat, 1)
+
+
+def _jabali(l):
+    """El cantero de bloque grande: ancho como una puerta, gorro de fieltro y la maceta en alto, a medio golpe."""
+    _daman(l, 12, 7.0)
+    _mandil(l, 7, 15, 20, 27); l.rect(9, 24, 13, 24, "delantal", 1); l.px(10, 22, "metal", 3); l.px(10, 23, "metal", 2)
+    l.ovalo(11.5, 8.0, 5.2, 2.8, "concha", recorte=lambda x, y: y < 10); l.rect(6, 9, 16, 9, "concha", 1); l.px(10, 5, "concha", 3); l.px(11, 4, "concha", 2)
+    ojos(l, 11, 9, 14, alto=2); l.px(8, 10, "daman", 0); l.px(9, 10, "daman", 0); l.px(14, 10, "daman", 0); l.px(15, 10, "daman", 0)
+    for x, y in ((17, 19), (18, 18), (18, 17), (19, 16), (19, 15), (18, 19), (19, 18), (19, 17), (20, 16)):          # el brazo en alto
+        l.px(x, y, "daman", 2)
+    l.ovalo(20, 13.5, 1.7, 1.6, "daman")
+    for y in range(6, 13):
+        l.px(20, y, "concha", 3 if y % 3 else 1)
+    l.rect(16, 1, 23, 5, "metal", 2); l.rect(16, 1, 23, 1, "metal", 3); l.rect(16, 5, 23, 5, "metal", 1); l.px(23, 3, "metal", 1); l.px(18, 3, "metal", 1)
+    l.ovalo(4.5, 23, 1.7, 3.0, "daman"); l.rect(3, 26, 3, 30, "metal", 3); l.px(3, 25, "metal", 2)                    # el cincel
+
+
+def _kokoto(l):
+    """El de la grava: pequeño, sentado en el suelo, chaleco verde lleno de bolsillos y sus piedrecitas por tamaños."""
+    _daman(l, 16, 5.0, "daman_g", 5.0)
+    l.rect(7, 22, 9, 27, "musgo", 2); l.rect(14, 22, 16, 27, "musgo", 1); l.rect(7, 22, 7, 27, "musgo", 3); l.px(8, 25, "musgo", 0); l.px(15, 25, "musgo", 0)
+    ojos(l, 15, 9, 14, alto=2)
+    l.rect(8, 11, 15, 11, "paja", 1); l.ovalo(11.5, 10.6, 3.6, 2.2, "paja", recorte=lambda x, y: y < 11); l.rect(6, 11, 6, 11, "paja", 2); l.rect(16, 11, 17, 11, "paja", 1)
+    l.ovalo(7, 28.5, 2.4, 1.8, "daman_g"); l.ovalo(16, 28.5, 2.4, 1.8, "daman_g")                                    # las patas, estiradas
+    for x, y, t in ((1, 30, 2), (2, 30, 3), (1, 29, 3), (2, 29, 2), (0, 30, 1), (4, 30, 3), (4, 29, 2), (19, 30, 2), (20, 30, 3), (20, 29, 3), (21, 30, 1), (23, 30, 2)):
+        l.px(x, y, "metal", t)
+    l.ovalo(18.5, 23, 1.5, 1.5, "daman_g"); l.px(18, 21, "metal", 3); l.px(19, 21, "metal", 2)                        # la que está contando
+    l.ovalo(5.5, 24, 1.3, 2.0, "daman_g")
+
+
+def _tofali(l):
+    """La de los sillares: pulcra, pañuelo blanco en la cabeza, la regla en el bolsillo y el bloque perfecto delante, sin soltarlo."""
+    _daman(l, 10, 4.8, "daman_r", 5.2)
+    _mandil(l, 8, 14, 18, 27, "azul"); l.rect(13, 14, 13, 19, "laton", 3); l.px(13, 16, "laton", 1); l.px(13, 18, "laton", 1)
+    l.ovalo(11.5, 6.6, 5.2, 2.6, "panuelo", recorte=lambda x, y: y < 8); l.px(5, 8, "panuelo", 2); l.px(4, 9, "panuelo", 1); l.px(5, 9, "panuelo", 3)
+    ojos(l, 9, 9, 14, alto=2); l.px(8, 8, "daman_r", 0); l.px(15, 8, "daman_r", 0)
+    l.rect(13, 21, 22, 30, "panuelo", 2); l.rect(13, 21, 22, 22, "panuelo", 3); l.rect(22, 23, 22, 30, "panuelo", 1); l.rect(13, 30, 22, 30, "panuelo", 1); l.rect(13, 23, 21, 23, "panuelo", 1)
+    l.px(15, 26, "panuelo", 3); l.px(18, 28, "panuelo", 3)
+    l.ovalo(17, 18.5, 1.8, 1.4, "daman_r"); l.px(17, 20, "daman_r", 1)                                               # la zarpa, a un dedo de la piedra
+    l.ovalo(6, 22, 1.4, 2.6, "daman_r")
+
+
+def _cheche(l):
+    """La herrera de lo pequeño: menuda y nerviosa, pañuelo rojo con nudo, guantes enormes y una herradura en las tenazas."""
+    _daman(l, 13, 4.8, "daman_c", 5.4)
+    _mandil(l, 8, 15, 20, 28); l.px(10, 23, "hollin"); l.px(13, 26, "hollin"); l.px(12, 21, "hollin")
+    l.ovalo(11.5, 9.4, 5.6, 3.0, "rojo", recorte=lambda x, y: y < 11); l.rect(6, 10, 16, 10, "rojo", 1)
+    for x, y, t in ((4, 9, 3), (3, 8, 2), (4, 11, 2), (3, 12, 1), (5, 10, 2)):
+        l.px(x, y, "rojo", t)
+    l.px(9, 8, "punto"); l.px(13, 7, "punto")
+    ojos(l, 12, 9, 14, alto=2); l.px(8, 14, "hollin"); l.px(15, 15, "hollin")
+    for k in range(9):                                                                                                # las tenazas
+        l.px(16 + k // 2, 23 - k, "metal", 3); l.px(17 + k // 2, 23 - k, "metal", 1)
+    for x, y in ((18, 13), (18, 12), (18, 11), (19, 10), (20, 9), (21, 9), (22, 10), (23, 11), (23, 12), (23, 13)):
+        l.px(x, y, "brasa", 3 if y < 11 else 2)
+    l.ovalo(16.5, 23, 2.2, 2.1, "concha"); l.ovalo(5.5, 23.5, 1.9, 2.4, "concha")
+
+
+def _makaa(l):
+    """La carbonera: grandota, casi negra de tizne, trenza, camisa remangada y el saco de los tres nudos agarrado contra el cuerpo."""
+    _daman(l, 9, 7.2, "daman_o", 5.8)
+    l.rect(6, 15, 17, 21, "coral", 1); l.rect(6, 15, 9, 20, "coral", 2); l.rect(6, 15, 16, 15, "coral", 2); _mandil(l, 7, 14, 21, 28, "topo")
+    l.ovalo(11.5, 5.2, 4.8, 2.0, "topo"); l.rect(4, 7, 5, 15, "topo", 2); l.px(4, 9, "topo", 3); l.px(4, 12, "topo", 3); l.rect(4, 14, 5, 14, "rojo", 3)
+    ojos(l, 8, 9, 14, alto=2); l.px(8, 7, "daman_o", 0); l.px(15, 7, "daman_o", 0)
+    l.ovalo(18.5, 24.5, 4.4, 6.0, "paja"); l.rect(17, 16, 20, 18, "paja", 2); l.rect(17, 16, 17, 18, "paja", 3)            # el saco...
+    for y in (17, 19, 21):                                                                                              # ...y sus tres nudos
+        l.rect(16, y, 20, y, "rojo", 2 if y < 21 else 1); l.px(21, y, "rojo", 3)
+    l.px(18, 26, "hollin"); l.px(20, 27, "hollin"); l.px(17, 28, "hollin")
+    l.ovalo(15.5, 23.5, 1.9, 1.7, "daman_o"); l.ovalo(4.8, 22, 1.7, 3.2, "daman_o")
+
+
+def _bati(l):
+    """El hojalatero: flaco y alto, un embudo por sombrero, tijeras al cinto y la estrella de chapa a medio cortar."""
+    _daman(l, 9, 3.8, "daman_c", 4.8)
+    l.rect(8, 15, 14, 27, "escarabajo", 2); l.rect(8, 15, 9, 27, "escarabajo", 3); l.rect(14, 15, 14, 27, "escarabajo", 1); l.rect(8, 22, 14, 22, "delantal", 1)
+    l.px(9, 23, "metal", 3); l.px(10, 24, "metal", 3); l.px(10, 23, "metal", 2); l.px(9, 25, "rojo", 3); l.px(11, 25, "rojo", 3)
+    l.rect(7, 6, 16, 6, "metal", 1); l.rect(8, 5, 15, 5, "metal", 2); l.rect(9, 3, 13, 4, "metal", 2); l.rect(9, 3, 10, 5, "metal", 3); l.rect(11, 0, 12, 2, "metal", 3); l.px(12, 1, "metal", 1)
+    ojos(l, 8, 9, 13, alto=2)
+    cx, cy = 18.5, 18.5                                                                                                # la estrella
+    for y in range(ALTO):
+        for x in range(ANCHO):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            d, ax, ay = math.hypot(dx, dy), abs(dx), abs(dy)
+            if (d < 2.6 or (min(ax, ay) < 0.8 and d < 5.4) or (abs(ax - ay) < 0.8 and d < 4.8)) and not (dx > 1 and dy < -1):
+                l.px(x, y, "metal", 3 if dx + dy < 0.6 else 2)
+    l.px(18, 18, "laton", 3); l.px(21, 14, "punto"); l.px(22, 15, "punto")                                             # (lo que falta, a tiza)
+    l.ovalo(15.5, 22.5, 1.5, 1.5, "daman_c"); l.ovalo(6.4, 20, 1.3, 3.0, "daman_c")
+
+
+def _mlio(l):
+    """El afinador: delgado, bufanda ámbar larguísima, los ojos medio cerrados y el diapasón pegado a la oreja."""
+    _daman(l, 10, 4.4, "daman", 5.2)
+    l.rect(8, 18, 14, 26, "malva", 2); l.rect(8, 18, 9, 26, "malva", 3); l.rect(14, 18, 14, 26, "malva", 1); l.px(11, 20, "laton", 3); l.px(11, 23, "laton", 3)
+    l.rect(7, 15, 16, 17, "pajaro", 2); l.rect(7, 15, 15, 15, "pajaro", 3); l.rect(7, 17, 16, 17, "pajaro", 1)
+    l.rect(6, 17, 8, 26, "pajaro", 2); l.rect(6, 17, 6, 26, "pajaro", 3); l.rect(6, 21, 8, 21, "pajaro", 1); l.rect(6, 24, 8, 24, "pajaro", 1); l.px(6, 27, "pajaro", 2); l.px(8, 27, "pajaro", 2)
+    ojos(l, 9, 9, 13, alto=2); l.rect(8, 8, 10, 8, "daman", 1); l.rect(13, 8, 15, 8, "daman", 1)
+    for x in (18, 21):                                                                                                 # el diapasón, en la oreja
+        l.rect(x, 2, x, 9, "metal", 3 if x == 18 else 2)
+    l.rect(18, 10, 21, 10, "metal", 2); l.rect(19, 11, 20, 14, "laton", 2); l.rect(19, 11, 19, 14, "laton", 3)
+    for x, y in ((16, 20), (17, 19), (18, 18), (17, 20), (18, 19), (19, 17), (19, 18)):
+        l.px(x, y, "malva", 2)
+    l.ovalo(19.8, 15.5, 1.8, 1.6, "daman")
+
+
+def _sauti(l):
+    """La que canta la hora: vestido teja con cuello blanco, una flor de ámbar en la oreja, la boca abierta y una zarpa en el pecho."""
+    _daman(l, 11, 4.8, "daman_r", 5.4)
+    l.ovalo(11.5, 24.5, 6.0, 6.0, "coral", recorte=lambda x, y: y < 30); l.rect(8, 17, 15, 20, "coral", 2); l.rect(6, 28, 17, 28, "coral", 3); l.rect(6, 29, 17, 29, "coral", 1)
+    l.rect(7, 16, 16, 17, "panuelo", 3); l.px(8, 18, "panuelo", 2); l.px(15, 18, "panuelo", 2); l.px(11, 18, "brasa", 2); l.px(12, 18, "brasa", 3)
+    ojos(l, 9, 8, 14, alto=2); l.px(7, 12, "rubor"); l.px(16, 12, "rubor")
+    l.rect(11, 14, 12, 15, "ojo"); l.px(11, 15, "rojo", 3); l.px(12, 15, "rojo", 3)                                      # la primera nota
+    for x, y, t in ((5, 6, 3), (4, 7, 2), (6, 7, 2), (5, 8, 1), (5, 7, 0)):
+        l.px(x, y, "brasa", t)
+    l.ovalo(9, 21.5, 1.9, 1.6, "daman_r")                                                                              # la zarpa en el pecho
+    for x in (18, 21):
+        l.rect(x, 11, x, 17, "metal", 3 if x == 18 else 2)
+    l.rect(18, 18, 21, 18, "metal", 2); l.rect(19, 19, 20, 24, "laton", 2); l.rect(19, 19, 19, 24, "laton", 3)
+    l.ovalo(19, 22.5, 1.8, 1.7, "daman_r")
+
+
+ARTESANOS = {"jabali": _jabali, "kokoto": _kokoto, "tofali": _tofali, "cheche": _cheche, "makaa": _makaa, "bati": _bati,
+             "mlio": _mlio, "sauti": _sauti}
+
+
+def artesano_con_nombre(nombre, gris):
     l = Lienzo()
-    if tipo == "a":
-        for y in range(14, 27):
-            l.px(19, y, "concha", 2 if y % 4 else 1)
-        l.rect(17, 11, 21, 14, "metal", 2); l.rect(17, 11, 21, 11, "metal", 3)
-    elif tipo == "b":
-        for y in range(10, 27):
-            l.px(19, y, "metal", 2 if y % 4 else 1)
-        l.px(18, 9, "metal", 3); l.px(20, 9, "metal", 3); l.px(18, 8, "metal", 2); l.px(20, 8, "metal", 2)
-    else:
-        for y in range(15, 26):
-            l.px(19, y, "metal", 2)
-        for y in range(7, 15):
-            l.px(18, y, "metal", 3); l.px(20, y, "metal", 2)
-        l.px(19, 15, "laton", 3)
-    _daman_base(l)
-    l.ovalo(11.5, 24.5, 4.4, 5.2, "delantal")
-    l.rect(8, 19, 15, 19, "delantal", 1)
-    l.px(9, 17, "delantal", 1); l.px(14, 17, "delantal", 1); l.px(9, 18, "delantal", 2); l.px(14, 18, "delantal", 2)
-    l.ovalo(17.5, 19.0, 1.7, 2.0, "daman" if tipo != "b" else "concha")
-    ojos(l, 10, 9, 14, alto=2)
-    if tipo == "a":
-        l.ovalo(11.5, 7.0, 4.6, 2.2, "concha")                # el gorro de fieltro
-        l.rect(7, 8, 16, 8, "concha", 1)
-    elif tipo == "b":
-        l.ovalo(11.5, 7.4, 5.4, 2.4, "rojo")                  # el pañuelo a la cabeza
-        l.px(16, 9, "rojo", 2); l.px(17, 10, "rojo", 1)
-        l.rect(8, 16, 15, 16, "concha", 2)
-    else:
-        l.rect(8, 16, 15, 17, "pajaro", 2)                    # la bufanda de ámbar
-        l.rect(8, 16, 15, 16, "pajaro", 3)
-        l.px(14, 18, "pajaro", 2); l.px(14, 19, "pajaro", 1)
-    return l
+    ARTESANOS[nombre](l)
+    if not gris:
+        return l
+    if nombre == "jabali":                                    # la telaraña entre la maceta y el gorro
+        for x, y in ((15, 6), (14, 6), (15, 7), (13, 7), (14, 8)):
+            l.px(x, y, "metal", 3)
+    return _engrisar(l, ("concha", "delantal", "rojo", "azul", "metal", "topo", "daman_o", "malva", "coral", "escarabajo", "musgo"))
 
 
 def _armino_base(l, cola_x=3):
@@ -1624,7 +1746,7 @@ def alza_derecha(l, filas=2, desde_x=17, desde_y=0):
 ## Desde qué columna (y fila) se levanta lo de la mano derecha en el gesto por defecto (para no mover picos ni orejas)
 ALZA = {**{n + s: (16, 0 if n in ("ufagio", "mto") else 16) for n in VECINOS_OCASO for s in ("", "_desvelado")}, "kikombe": (14, 5), "kikombe_desvelado": (14, 18),
         "mwanga": (16, 0), "mwamba": (16, 0), "mwamba_gris": (16, 0), "mhunzi": (16, 0), "chuma": (16, 0), "kito": (16, 0), "kito_gris": (16, 0), "moto": (16, 0), "moto_gris": (16, 0), "pigo": (16, 0), "pigo_gris": (16, 0),
-        **{"artesano_" + t + s: (16, 0) for t in "abc" for s in ("", "_gris")}, "bibi": (19, 0), "mfereji": (16, 0), "mfereji_blanco": (16, 0), "nyota": (15, 18), "nyota_blanco": (15, 18), "msafiri": (20, 0), "korongo": (20, 0), "mbuzi": (19, 0), "mdiria": (16, 15), "bata": (19, 0),
+        **{n + s: d for n, d in {"jabali": (16, 0), "kokoto": (17, 20), "tofali": (15, 17), "cheche": (16, 8), "makaa": (18, 32), "bati": (14, 13), "mlio": (16, 0), "sauti": (17, 10)}.items() for s in ("", "_gris")}, "bibi": (19, 0), "mfereji": (16, 0), "mfereji_blanco": (16, 0), "nyota": (15, 18), "nyota_blanco": (15, 18), "msafiri": (20, 0), "korongo": (20, 0), "mbuzi": (19, 0), "mdiria": (16, 15), "bata": (19, 0),
         "kasia": (17, 0), "sungura": (19, 0)}
 
 
@@ -1696,8 +1818,7 @@ ALZA.update({n + b: d for n, d in {"daftari": (15, 14), "karatasi": (16, 9), "ch
 ALDEANOS = {**{n + b: (lambda n=n, b=b: escriba_con_nombre(n, b != "")) for n in ESCRIBAS for b in ("", "_blanco")}, "mwanga": mwanga, "kibatari": kibatari,
             **{n: (lambda n=n: vecino_ocaso(n, False)) for n in VECINOS_OCASO},
             **{n + "_desvelado": (lambda n=n: vecino_ocaso(n, True)) for n in VECINOS_OCASO}, "mwamba": mwamba, "mwamba_gris": mwamba_gris, "mhunzi": mhunzi, "chuma": chuma, "pigo": pigo, "pigo_gris": (lambda: _engrisar(pigo(), ("delantal", "laton", "escarabajo", "concha", "metal", "hollin"))), "moto": moto, "moto_gris": (lambda: _engrisar(moto(), ("delantal", "cobre", "azul", "concha", "metal", "brasa", "laton"))), "kito": kito, "kito_gris": (lambda: _engrisar(kito(), ("delantal", "laton", "pajaro", "brasa", "metal"))),
-            **{"artesano_" + t: (lambda t=t: artesano(t)) for t in "abc"},
-            **{"artesano_" + t + "_gris": (lambda t=t: _engrisar(artesano(t))) for t in "abc"}, "kalamu": kalamu, "wino": wino, "escriba": escriba, "escriba_blanco": escriba_blanco, "taa": taa, "taa_blanco": taa_blanco, "mfereji": mfereji, "mfereji_blanco": mfereji_blanco, "nyota": nyota, "nyota_blanco": nyota_blanco, "bata": bata, "kasia": kasia, "mdiria": mdiria, "mbuzi": mbuzi, "sungura": sungura, "fuko": fuko, "korongo": korongo, "msafiri": msafiri, "bibi": bibi, "pino": pino, "corteza": corteza, "juncia": juncia, "tawi": tawi}
+            **{n + g: (lambda n=n, g=g: artesano_con_nombre(n, g != "")) for n in ARTESANOS for g in ("", "_gris")}, "kalamu": kalamu, "wino": wino, "escriba": escriba, "escriba_blanco": escriba_blanco, "taa": taa, "taa_blanco": taa_blanco, "mfereji": mfereji, "mfereji_blanco": mfereji_blanco, "nyota": nyota, "nyota_blanco": nyota_blanco, "bata": bata, "kasia": kasia, "mdiria": mdiria, "mbuzi": mbuzi, "sungura": sungura, "fuko": fuko, "korongo": korongo, "msafiri": msafiri, "bibi": bibi, "pino": pino, "corteza": corteza, "juncia": juncia, "tawi": tawi}
 
 if __name__ == "__main__":
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

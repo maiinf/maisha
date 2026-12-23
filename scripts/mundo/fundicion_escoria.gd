@@ -93,7 +93,7 @@ func _poner_escoria() -> void:
 
 
 func _poner_cosas() -> void:
-	_poner_adorno("mji_jiwe/casa", CASETA, 58, 14, 1)
+	_poner_adorno("mji_jiwe/casa", CASETA, 72, 14, 1)
 	_poner_adorno("fundicion/estela", ESTELA, 12, 6, -1)
 	_leer("estela_pulso", _sitio(ESTELA) + Vector2(0, 6))
 	var moto: StaticBody2D = ESCRIBA.new()
