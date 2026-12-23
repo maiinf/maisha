@@ -1407,34 +1407,30 @@
 		"conversaciones": [
 			{
 				"no": [
-					"fuko_conocido"
+					"fuko_guia",
+					"fuko_campanillas"
 				],
 				"marca": [
 					"fuko_conocido",
-					"encargo_fuko"
+					"encargo_fuko",
+					"fuko_guia"
 				],
 				"lineas": [
 					"¿Sungura? ¿Eres tú? No. Sungura no aguanta callada tanto rato.",
-					"@Maisha: Soy Maisha.",
-					"¡Gente nueva! Hueles a hoja recién salida. Yo soy Fuko. Estoy mirando hacia otro lado, ¿verdad? Sin las gafas no veo, y con ellas tampoco.",
-					"Para no perderme cuelgo campanillas en las galerías: una suena a la izquierda, otra a la derecha y otra a casa. Y unos topos de piedra me las han quitado. Llevo tres noches durmiendo en el pasillo.",
-					"He oído una junto al arroyo, al oeste. Otra, entre los árboles del sur. Y la otra suena dentro de una mancha que huele fatal.",
-					"Tráemelas y te abro la galería vieja, la de la peña. Dentro hay una piedra que canta. Los demás dicen que me lo invento."
+					"@Maisha: Soy Maisha. ¿Estás bien?",
+					"¡Gente nueva! Yo soy Fuko. Estoy mirando hacia otro lado, ¿verdad? Sin las gafas no veo, y con ellas tampoco.",
+					"En mi puerta tenía tres campanillas para saber volver. Se las comieron unos topos de piedra. Salí a tirar la basura y de eso hace tres noches. Todavía llevo la basura.",
+					"@Maisha: ¿Y si hago ruido yo?",
+					"¡Oh! ¡Pues claro! Tú das un golpe y yo voy. Pero recto, ¿eh? Que si hay un árbol, me lo como. Y no me lleves por el agua. Y ojo, que esos bichos también tienen orejas."
 				]
 			},
 			{
 				"si": [
-					"encargo_fuko"
+					"fuko_en_casa"
 				],
 				"no": [
 					"fuko_campanillas"
 				],
-				"tiene": {
-					"campanilla": 3
-				},
-				"entrega": {
-					"campanilla": 3
-				},
 				"marca": [
 					"fuko_campanillas",
 					"derrumbe_despejado/camino_cobrizo"
@@ -1443,25 +1439,27 @@
 					"sopa": 2
 				},
 				"lineas": [
-					"Espera, no me digas nada. Tilín... tilín... ¡y tilín! ¡Las tres! ¡Hoy duermo en mi cama!",
-					"Toma, dos cuencos de sopa. Creo que es sopa. Huele a sopa. Y ahora, a cavar."
+					"Quieta la mano, no des más golpes. Déjame tocar. Pomo. Felpudo. Mi vagoneta. ¡Esta es mi puerta!",
+					"@Maisha: Estabas ahí enfrente, Fuko. Al otro lado del arroyo.",
+					"¿Tres noches... ahí enfrente? No se lo cuentes a Sungura.",
+					"Toma, dos cuencos de sopa. Creo que es sopa. Huele a sopa. Y ahora, a cavar, que eso sí se me da bien."
 				],
 				"despues": [
-					"¡Abierta! Yo no entro, que todavía no he colgado las campanillas y acabaría en la ciénaga.",
-					"Si oyes cantar a la piedra, vuelve y dímelo delante de Sungura. Que se entere."
+					"¡Abierta! La galería vieja, la de la peña. Dentro hay una piedra que canta. Los demás dicen que me lo invento.",
+					"Si la oyes, vuelve y dímelo delante de Sungura. Que se entere."
 				],
 				"aviso": "Fuko ha despejado la boca de la vieja galería"
 			},
 			{
 				"si": [
-					"encargo_fuko"
+					"fuko_guia"
 				],
 				"no": [
 					"fuko_campanillas"
 				],
 				"lineas": [
-					"Te oigo tintinear. Llevas {campanilla} de tres.",
-					"Junto al arroyo del oeste, entre los árboles del sur y en la mancha. Si el suelo tiembla, apártate: es un topo que sube."
+					"Tú golpea y yo voy. Hacia el ruido, recto, sin pensar. Pensar es lo que me trajo aquí.",
+					"Mi casa está al sur del arroyo. Tiene que haber un puente, porque a la ida no me mojé. Y si un bicho sale a tu lado, dale. O haz ruido en otra parte, que se vaya para allá."
 				]
 			},
 			{
@@ -1500,9 +1498,18 @@
 		"estilo": "pensamiento",
 		"conversaciones": [
 			{
+				"si": [
+					"fuko_campanillas"
+				],
 				"lineas": [
 					"Una loma con una puerta redonda, un farol de mina encendido y una vagoneta llena de piedras que brillan como el cobre.",
-					"Sobre la puerta cuelga una cuerda con tres ganchos vacíos."
+					"Sobre la puerta cuelga una cuerda con tres ganchos vacíos. En el del medio, Fuko ha puesto un cazo."
+				]
+			},
+			{
+				"lineas": [
+					"Una loma con una puerta redonda, un farol de mina encendido y una vagoneta llena de piedras que brillan como el cobre.",
+					"La puerta está abierta y dentro huele a sopa. No hay nadie. Sobre la puerta cuelga una cuerda con tres ganchos vacíos."
 				]
 			}
 		]

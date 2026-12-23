@@ -1247,9 +1247,9 @@ def crear_camino():
     """El Camino Cobrizo (64x100, de norte a sur): el camino de los Prados del Eco (sur) al Bosque Cobrizo (norte).
     Abajo, prado con árboles verdes; según se sube, los árboles se vuelven cobrizos y el suelo se llena de hojas.
     Un arroyo cruza de lado a lado con un puentecito de tablas. Al este, junto al arroyo, la madriguera de FUKO,
-    el topo minero (encargo: tres campanillas de cobre que se llevaron los topos de piedra). Al oeste, una zona
+    el topo minero (encargo: se ha perdido al otro lado del arroyo y hay que llevarlo a su casa haciendo ruido). Al oeste, una zona
     corrupta. Al noreste, tras una peña («0») que no se puede cruzar, la vieja galería de la mina: su boca está
-    tapada por un DERRUMBE («"») que Fuko despeja al devolverle las campanillas; dentro, el tercer ECO PERDIDO.
+    tapada por un DERRUMBE («"») que Fuko despeja cuando llega a su casa; dentro, el tercer ECO PERDIDO.
     Al noroeste, un secreto tras un matorral entre los árboles."""
     ANCHO, ALTO = 64, 100
     azar = random.Random(147)
@@ -1326,9 +1326,6 @@ def crear_camino():
     poner(54, 12, "@")
     for (x, y) in ((48, 8), (60, 18), (59, 7)):
         poner(x, y, "Y")
-    # las tres campanillas: junto al arroyo al oeste, entre los árboles del sur y dentro de la zona
-    for (x, y) in ((6, 60), (52, 86), (18, 42)):
-        poner(x, y, "`")
     # secreto tras un matorral, al noroeste entre los árboles
     poner(8, 14, "X")
     for (dx, dy) in [(-1, -1), (0, -1), (1, -1), (-1, 0), (1, 0)]:

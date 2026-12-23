@@ -194,6 +194,7 @@ func golpear() -> void:
 	if _golpeando or _espera_golpe > 0.0:
 		return
 	_golpeando = true
+	_emocion = 0.0                     # (si la expresión acabase a mitad del golpe, lo cortaría y no podría volver a golpear)
 	_espera_golpe = Artes.golpe_espera()
 	Sonido.efecto("cetro_golpe")
 	_sprite.play("golpe_" + mirando)

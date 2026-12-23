@@ -1109,13 +1109,13 @@
 			]
 		},
 		{
-			"id": "campanillas_fuko",
+			"id": "fuko_perdido",
 			"tipo": "encargo",
-			"titulo": "Las campanillas de Fuko",
+			"titulo": "Fuko, perdido",
 			"quien": "fuko",
-			"texto": "Fuko, un topo minero del Camino Cobrizo, se orienta en sus galerías por el sonido de tres campanillas de cobre. Los topos de piedra de Giza se las han llevado.",
+			"texto": "Fuko, un topo minero del Camino Cobrizo, no ve nada y lleva tres noches perdido enfrente de su casa. Va hacia el ruido: el golpe del cetro lo oye de cerca; el Latido, desde lejos. Los topos de piedra también.",
 			"aparece": [
-				"encargo_fuko"
+				"fuko_guia"
 			],
 			"hecha": [
 				"fuko_campanillas"
@@ -1123,20 +1123,20 @@
 			"premio": "La vieja galería de la mina y dos sopas",
 			"pasos": [
 				{
-					"texto": "Busca las campanillas de Fuko ({n}/{total})",
-					"objeto": {
-						"campanilla": 3
-					},
+					"texto": "Lleva a Fuko a su casa haciendo ruido",
+					"hecho": [
+						"fuko_en_casa"
+					],
 					"hecho_tambien": [
 						"fuko_campanillas"
 					],
 					"ir": {
 						"escena": "camino_cobrizo",
-						"buscar": "grupo:recogibles"
+						"buscar": "grupo:guia_fuko"
 					}
 				},
 				{
-					"texto": "Llévale las campanillas a Fuko",
+					"texto": "Habla con Fuko",
 					"hecho": [
 						"fuko_campanillas"
 					],

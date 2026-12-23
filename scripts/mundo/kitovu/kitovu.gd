@@ -496,7 +496,8 @@ func _comprobar_leccion_golpe() -> void:
 			_ensenando = true
 			Estado.marcar("leccion/golpe")
 			await _leccion_lista().ensenar("golpe", "J", "Pulsa {J} para golpear con el cetro", [_maisha, e])
-			_maisha.call("mirar", (e as Node2D).global_position - _maisha.global_position)
+			if is_instance_valid(e):                       # (puede haberse deshecho mientras se enseñaba)
+				_maisha.call("mirar", (e as Node2D).global_position - _maisha.global_position)
 			_maisha.call("golpear")
 			_ensenando = false
 			return

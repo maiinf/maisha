@@ -1,6 +1,6 @@
 extends Node2D
 ## DERRUMBE («"» en el Camino Cobrizo): la boca de la vieja galería de la mina, tapada por piedras y maderos.
-## No se puede pasar. Cuando se pone su «marca» (Fuko lo despeja al devolverle sus campanillas), los montones
+## No se puede pasar. Cuando se pone su «marca» (Fuko lo despeja cuando se le lleva a su casa), los montones
 ## se deshacen uno a uno, de abajo arriba, con polvo y piedrecitas, y queda el paso libre.
 ## Dibujo: arte/mundos/raiz/camino/derrumbe.png (herramientas/pintar_camino.py).
 

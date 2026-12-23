@@ -462,6 +462,79 @@ def fuko():
     return l
 
 
+def fuko_a_tientas(paso):
+    """Fuko andando de lado (hacia la derecha), a tientas: los brazos estirados por delante y la nariz arriba.
+    paso 0-3: 0 y 2 con las piernas abiertas (una y otra), 1 y 3 al juntarlas (sube un píxel y mueve las manos)."""
+    l = Lienzo()
+    b = -1 if paso % 2 else 0                                 # el bote
+    atras, delante = ((7, 14), (10, 11), (14, 7), (11, 10))[paso]
+    l.rect(atras, 29, atras + 2, 30, "rosa", 0)               # el pie de atrás, en sombra
+    l.ovalo(11, 22 + b, 6.6, 7.6, "topo")                     # cuerpo
+    l.ovalo(14, 24 + b, 2.6, 4, "topo", plano=True)          # barriga
+    l.rect(5, 23 + b, 17, 24 + b, "delantal", 1)             # cinturón
+    l.rect(6, 25 + b, 8, 27 + b, "delantal", 2); l.px(6, 25 + b, "delantal", 3)      # la bolsa, detrás
+    l.px(4, 26 + b, "topo", 2); l.px(3, 25 + b, "topo", 2)  # el rabito
+    l.rect(delante, 29, delante + 2, 30, "rosa", 1); l.px(delante + 2, 29, "rosa", 3)
+    l.ovalo(12.5, 13.5 + b, 5.8, 5, "topo")                   # cabeza
+    l.px(18, 14 + b, "rosa", 2); l.px(19, 13 + b, "rosa", 3); l.px(19, 14 + b, "rosa", 2)       # el hocico en estrella
+    l.px(19, 15 + b, "rosa", 1); l.px(18, 15 + b, "rosa", 1); l.px(20, 14 + b, "nariz"); l.px(20, 12 + b, "rosa", 2)
+    l.rect(14, 12 + b, 16, 14 + b, "pecho_g", 3)             # la gafa de este lado, y la patilla
+    for (x, y) in ((14, 12), (16, 12), (14, 14), (16, 14), (13, 13), (12, 13), (11, 13)):
+        l.px(x, y + b, "metal", 2)
+    l.px(15, 13 + b, "ojo"); l.px(14, 13 + b, "brillo")
+    l.rect(6, 8 + b, 19, 10 + b, "cobre", 2); l.rect(6, 8 + b, 19, 8 + b, "cobre", 3)     # el casco
+    l.rect(8, 6 + b, 16, 7 + b, "cobre", 2); l.rect(9, 5 + b, 15, 5 + b, "cobre", 3)
+    l.rect(6, 10 + b, 20, 10 + b, "cobre", 1)
+    l.rect(11, 3 + b, 13, 5 + b, "pie_seta", 3)              # la vela: la llama se queda atrás al andar
+    l.px(11, 2 + b, "pecho", 3); l.px(11 if paso % 2 else 10, 1 + b, "punto"); l.px(10, 2 + b, "pajaro", 3)
+    m = (0, -1, 0, 1)[paso]                                   # los brazos: una mano sube cuando la otra baja
+    l.rect(16, 19 + b - m, 21, 20 + b - m, "topo", 1)        # (la de atrás, en sombra)
+    l.rect(21, 18 + b - m, 22, 20 + b - m, "rosa", 1); l.px(22, 18 + b - m, "rosa", 2)
+    l.rect(12, 22 + b + m, 18, 23 + b + m, "topo", 3)
+    l.ovalo(20.5, 23.2 + b + m, 2.4, 2.2, "rosa")
+    l.px(22, 22 + b + m, "rosa", 3); l.px(22, 24 + b + m, "rosa", 3)
+    return l
+
+
+def fuko_escucha():
+    """Fuko se para a oír: una mano detrás de la oreja y la cabeza torcida."""
+    l = fuko()
+    for y in range(18, 25):
+        for x in range(17, 24):
+            if l.m[y][x] and l.m[y][x][0] == "rosa":
+                l.m[y][x] = None
+    for y in range(0, 20):                                    # la cabeza se inclina hacia la mano
+        l.m[y] = [None] + l.m[y][:-1]
+    l.rect(18, 17, 20, 21, "topo", 1)
+    l.ovalo(20.5, 14.5, 2.4, 2.8, "rosa")
+    l.px(21, 13, "rosa", 3); l.px(20, 17, "rosa", 1)
+    return l
+
+
+def fuko_susto():
+    """Fuko da un bote: las manos en alto y el casco por los aires."""
+    base = fuko()
+    l = Lienzo()
+    for y in range(11, 32):
+        for x in range(24):
+            c = base.m[y][x]
+            if c and not (c[0] == "rosa" and 18 <= y < 25 and (x < 8 or x > 16)):
+                l.m[y][x] = c
+    l.rect(8, 9, 16, 11, "topo", 2); l.rect(9, 8, 15, 8, "topo", 3)      # la coronilla, que nunca se le ve
+    l.px(11, 7, "topo", 3); l.px(13, 7, "topo", 3)
+    for y in range(1, 11):                                    # el casco, cinco píxeles más arriba (sin la vela)
+        for x in range(24):
+            if base.m[y][x] and base.m[y][x][0] == "cobre" and y - 5 >= 0:
+                l.m[y - 5][x] = base.m[y][x]
+    for lado in (0, 1):
+        x = 3.5 if lado == 0 else 20.5
+        l.rect(4 if lado == 0 else 18, 15, 5 if lado == 0 else 19, 20, "topo", 1)
+        l.ovalo(x, 12.5, 2.4, 2.6, "rosa")
+        l.px(int(x) - 1, 10, "rosa", 3); l.px(int(x) + 1, 10, "rosa", 3)
+    l.rect(11, 19, 13, 20, "nariz")                           # la boca abierta
+    return l
+
+
 def sungura():
     """SUNGURA: liebre guardasemillas de la Senda de los Surcos. Orejas larguísimas (una doblada), pelo pardo
     dorado con la barriga clara, delantal de saco con bolsillos llenos de semillas, un pañuelo verde al cuello
@@ -1831,4 +1904,9 @@ if __name__ == "__main__":
         for i, f in enumerate(fotos):
             tira.paste(f.imagen(), (i * ANCHO, 0))
         tira.save(os.path.join(destino, f"{nombre}_anim.png"))
+    fotos = [fuko_a_tientas(k) for k in range(4)] + [fuko_escucha(), fuko_susto()]     # Fuko, perdido (fuko_perdido.gd)
+    tira = Image.new("RGBA", (ANCHO * len(fotos), ALTO), (0, 0, 0, 0))
+    for i, f in enumerate(fotos):
+        tira.paste(f.imagen(), (i * ANCHO, 0))
+    tira.save(os.path.join(destino, "fuko_anda.png"))
     print("Aldeanos dibujados en", destino)

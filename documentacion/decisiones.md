@@ -731,3 +731,17 @@ Lo decidido con Iam el 2026-11-07 (los 12 nombres, el Claustro de los Tres Sigil
 | Perder | No castiga: se repite hablando con Kasia, y cada vez rema un poco más cansada. |
 | La balsa | Ya no está rota: es suya y no se la presta a quien corra menos que ella. |
 | Partidas a medias | Quien ya tenía la balsa la conserva. Quien buscaba los remos pasa a la carrera. |
+
+## 2026-12-23 · Fuko, perdido (Camino Cobrizo)
+
+| Qué | Decisión |
+| --- | --- |
+| **Elegido por Iam** | «Sí, Fuko»: el tercero de los cinco caminos. Fuera las tres campanillas. |
+| Dónde está | Justo enfrente de su casa, con el arroyo en medio. Lleva tres noches oliendo su cama. |
+| Cómo se le guía | Va recto al último ruido: golpe (cerca), Latido o semilla (lejos). No rodea nada, así que hay que llevarlo al puente. |
+| Los topos | También oyen. Si uno sale al lado de Fuko, le asusta y le hace correr, pero no se le puede hacer daño ni fallar el encargo. |
+| Las campanillas | Se las comieron los topos: por eso se perdió. Los ganchos vacíos de su puerta se quedan. |
+| La mancha | Ya no guarda nada del encargo: es opcional. |
+| Partidas a medias | Quien ya tenía la galería abierta la conserva. Quien buscaba campanillas las pierde y habla con Fuko de nuevo. |
+| Fallo antiguo arreglado | Si Maisha golpeaba justo después de recibir daño o tomar sopa, podía quedarse sin poder golpear más. Era de todo el juego. |
+| Y otro más | Si el Petrino se deshacía mientras se enseñaba el golpe, las lecciones siguientes ya no salían. |

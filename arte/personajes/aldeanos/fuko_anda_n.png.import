@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deb0hknf58qcu"
-path="res://.godot/imported/campanilla_n.png-7b5f23bd495a08ae7960cb6b292ae68d.ctex"
+uid="uid://di0v01l0vkgw0"
+path="res://.godot/imported/fuko_anda_n.png-4f94f6ebf4616df8b5a824b66fb017b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/mundos/raiz/objetos/campanilla_n.png"
-dest_files=["res://.godot/imported/campanilla_n.png-7b5f23bd495a08ae7960cb6b292ae68d.ctex"]
+source_file="res://arte/personajes/aldeanos/fuko_anda_n.png"
+dest_files=["res://.godot/imported/fuko_anda_n.png-4f94f6ebf4616df8b5a824b66fb017b6.ctex"]
 
 [params]
 

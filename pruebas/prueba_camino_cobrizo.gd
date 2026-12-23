@@ -1,6 +1,6 @@
 extends Node
 ## Prueba automática del Camino Cobrizo (el tercer camino de Raíz): de los Prados del Eco al Bosque Cobrizo;
-## el topo de piedra (enemigo nuevo), Fuko y sus campanillas, la peña que no se cruza, el derrumbe que despeja
+## el topo de piedra (enemigo nuevo), Fuko perdido (se le guía haciendo ruido), la peña que no se cruza, el derrumbe que despeja
 ## y el tercer eco perdido.
 ## Se ejecuta sin abrir el editor:  godot --headless --path . res://pruebas/ejecutar.tscn -- prueba_camino_cobrizo
 
@@ -76,6 +76,54 @@ func _hablar_con(n: Node) -> void:
 	await _esperar(0.4)
 
 
+func _golpe() -> void:
+	Input.action_press("golpe")
+	await _esperar(0.1)
+	Input.action_release("golpe")
+
+
+## Lleva a Fuko hasta su puerta: Maisha se pone un poco más allá en el camino, donde él llegue en línea recta, y da un
+## golpe. Si un topo sale y se queda mareado, le pega
+func _guiar(guia: Node2D, fuko: Node2D, maisha: Node2D) -> float:
+	var red := AStarGrid2D.new()
+	red.region = Rect2i(0, 0, guia.filas[0].length(), guia.filas.size())
+	red.cell_size = Vector2(16, 16)
+	red.offset = Vector2(8, 10)
+	red.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	red.update()
+	for y in guia.filas.size():
+		for x in guia.filas[0].length():
+			red.set_point_solid(Vector2i(x, y), not guia._se_puede(Vector2(x, y) * 16.0 + Vector2(8, 10)))
+	var tiempo := 0.0
+	while not Estado.tiene("fuko_en_casa") and tiempo < 110.0:
+		maisha.vida = maisha.vida_maxima()
+		var atontado: Array = guia._topos.filter(func(t: Variant) -> bool:
+			return is_instance_valid(t) and t.fase == t.Fase.ATONTADO and not t._muriendo and t.global_position.distance_to(maisha.global_position) < 90.0)
+		if not atontado.is_empty():
+			maisha.global_position = atontado[0].global_position + Vector2(0, 14)      # un topo mareado: a por él
+			maisha.mirando = "arriba"
+			await _golpe()
+			await _esperar(0.3)
+			tiempo += 0.4
+			continue
+		if guia._asustado <= 0.0 and not guia._meta.is_finite():
+			var pos := fuko.global_position
+			var ruta := red.get_point_path(Vector2i(((pos - Vector2(0, 2)) / 16.0).floor()), Vector2i((guia.PUERTA / 16.0).floor()), true)
+			var donde := pos
+			for p in ruta:
+				var recto := p.distance_to(pos) < 95.0
+				for k in 21:
+					recto = recto and guia._se_puede(pos.lerp(p, k / 20.0))
+				if recto:
+					donde = p
+			maisha.global_position = donde
+			await _golpe()
+			tiempo += 0.1
+		await _esperar(0.1)
+		tiempo += 0.1
+	return tiempo
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Estado.olvidar_todo()
@@ -106,10 +154,9 @@ func _ready() -> void:
 	var zonas := get_tree().get_nodes_in_group("zonas")
 	_comprobar(zonas.size() == 1 and zonas[0].tipos_enemigo.has("topo"), "una zona corrupta, donde salen topos de piedra")
 	_comprobar(region.secretos_total == 1, "un secreto entre los árboles del noroeste")
-	var campanillas := get_tree().get_nodes_in_group("recogibles").filter(func(n: Node) -> bool: return n.objeto == "campanilla")
-	_comprobar(campanillas.size() == 3, "tres campanillas de Fuko")
 	var fuko: Node2D = get_tree().get_nodes_in_group("aldeanos").filter(func(n: Node) -> bool: return n.id == "fuko")[0]
-	_comprobar(fuko != null, "Fuko, el topo minero, junto a su madriguera")
+	var guia: Node2D = get_tree().current_scene.get_node("Entidades/FukoPerdido")
+	_comprobar(fuko.global_position.y < 54 * 16 and guia.PUERTA.y > 62 * 16, "Fuko, el topo minero, perdido enfrente de su madriguera, con el arroyo en medio")
 	var derrumbe: Node2D = get_tree().get_first_node_in_group("derrumbes")
 	_comprobar(derrumbe != null and not derrumbe.despejado(), "un derrumbe tapa la boca de la galería")
 	_comprobar(_puerta("bosque") != null and _puerta("bosque").destino == "bosque_cobrizo", "al norte, el Bosque Cobrizo")
@@ -165,21 +212,48 @@ func _ready() -> void:
 	_comprobar(topo.get("_muriendo"), "y la explosión lo deshace")
 	maisha.vida = maisha.vida_maxima()
 
-	print("Fuko y sus campanillas:")
-	maisha.global_position = fuko.global_position + Vector2(0, 16)
+	maisha.expresar("danio", 0.2)
+	await _golpe()
+	await _esperar(0.6)
+	_comprobar(not maisha._golpeando, "si golpea recién herida, luego puede volver a golpear")
+
+	print("Fuko, perdido:")
+	maisha.global_position = fuko.global_position + Vector2(-16, 6)
 	await _hablar_con(fuko)
-	_comprobar(Estado.tiene("encargo_fuko") and Estado.tiene("fuko_conocido"), "Fuko pide sus tres campanillas")
-	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "campanillas_fuko"), "sale el encargo en el diario")
-	for n in campanillas:
-		maisha.global_position = n.global_position
-		await _esperar(0.25)
-	_comprobar(Estado.cuantos("campanilla") == 3, "se recogen al pasar (%d/3)" % Estado.cuantos("campanilla"))
+	_comprobar(Estado.tiene("fuko_guia") and Estado.tiene("fuko_conocido"), "Fuko cuenta que lleva tres noches perdido")
+	_comprobar(Misiones.activas().any(func(m: Dictionary) -> bool: return m["id"] == "fuko_perdido"), "sale el encargo en el diario")
+	var antes := fuko.global_position
+	await _esperar(1.0)
+	_comprobar(fuko.global_position == antes, "sin ruido no da un paso")
+	maisha.global_position = antes + Vector2(0, -170)
+	await _golpe()
+	await _esperar(0.6)
+	_comprobar(fuko.global_position == antes, "un golpe demasiado lejos no lo oye")
+	antes = Vector2(728, 830)
+	fuko.global_position = antes
+	guia.sonar(antes + Vector2(0, 95), guia.OYE_GOLPE)
+	await _esperar(2.5)
+	_comprobar(fuko.global_position.y > antes.y + 20.0 and guia._letra(fuko.global_position + Vector2(0, 8)) == "~", "va recto al ruido y el agua lo para (%.0f)" % fuko.global_position.y)
+	var bicho: Node2D = guia._topos[0]
+	fuko.global_position = bicho.global_position + Vector2(20, 0)
+	maisha.global_position = bicho.global_position + Vector2(110, 0)
+	guia.sonar(bicho.global_position, guia.OYE_GOLPE)
+	for i in 80:
+		await _esperar(0.05)
+		if guia.sustos > 0:
+			break
+	antes = fuko.global_position
+	await _esperar(0.5)
+	_comprobar(guia.sustos == 1 and fuko.global_position.distance_to(antes) > 15.0, "el topo de piedra también va al ruido, y Fuko sale corriendo")
+	fuko.global_position = guia.PERDIDO
 	var sopas: int = Estado.cuantos("sopa")
-	maisha.global_position = fuko.global_position + Vector2(0, 16)
-	await _esperar(0.3)
-	await _hablar_con(fuko)
-	_comprobar(Estado.tiene("fuko_campanillas") and Estado.cuantos("campanilla") == 0, "se las entrega")
-	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y Fuko le da dos sopas")
+	var tarda := await _guiar(guia, fuko, maisha)
+	_comprobar(Estado.tiene("fuko_puente") and Estado.tiene("fuko_en_casa"), "a golpes de cetro cruza el puente y llega a su puerta (%.0f s, %d sustos)" % [tarda, guia.sustos])
+	await _leer_dialogo()
+	await _esperar(2.2)
+	await _leer_dialogo()
+	_comprobar(Estado.tiene("fuko_campanillas"), "da las gracias")
+	_comprobar(Estado.cuantos("sopa") == sopas + 2, "y dos sopas")
 	await _esperar(2.5)
 	_comprobar(derrumbe.despejado(), "Fuko despeja el derrumbe (montón a montón)")
 	maisha.global_position = Vector2(53 * 16 + 16, 27 * 16)

@@ -6,6 +6,7 @@ extends CharacterBody2D
 ##   - Al salir se queda ATONTADO, fuera, un momento: ahí el cetro le quita 2. Luego se vuelve a HUNDIR.
 ##   - Las raíces de una semilla lo sacan a la fuerza aunque esté bajo tierra (y sale atontado); la explosión le
 ##     quita 2. El Latido lo empuja si está fuera.
+##   - Los que rondan a Fuko (camino/fuko_perdido.gd) van con «solo_ruido»: no oyen pisadas; van al último ruido.
 ## Dibujo: arte/mundos/raiz/camino/topo.png (herramientas/pintar_camino.py).
 
 const R := preload("res://scripts/combate/reglas_combate.gd")
@@ -18,12 +19,15 @@ enum Fase { BAJO, AVISO, SALE, ATONTADO, HUNDE }
 
 var variante := "raiz"
 var zona: Node = null
+var solo_ruido := false
 var vida := R.TOPO_VIDA
 var fase := Fase.BAJO
 var _t := 0.0
 var _tiempo := 0.0
 var _espera := 0.6
 var _busca := 0.0
+var _ruido := Vector2.INF           # (con «solo_ruido») dónde sonó lo último que ha oído
+var _casa := Vector2.ZERO            # y por dónde ronda mientras no oye nada
 var _rumbo := Vector2.ZERO
 var _destello := 0.0
 var _empuje := Vector2.ZERO
@@ -66,10 +70,23 @@ func _ready() -> void:
 	_sprite.offset = Vector2(-12, -21)
 	_sprite.visible = false
 	add_child(_sprite)
+	_casa = global_position
 	_tiempo = randf() * 3.0
 	_espera = randf_range(0.4, 1.0)
 	_rumbo = Vector2.from_angle(randf() * TAU)
 	Sonido.efecto("topo_excava", 0.0, global_position, 0.15)
+
+
+func oir(donde: Vector2) -> void:
+	if solo_ruido and donde.distance_to(global_position) < R.TOPO_VE:
+		_ruido = donde
+
+
+## Adónde va: a Maisha si la oye o, con «solo_ruido», al último ruido (Vector2.INF = a ningún sitio)
+func _presa(maisha: Node2D) -> Vector2:
+	if solo_ruido:
+		return _ruido
+	return maisha.global_position if maisha and maisha.global_position.distance_to(global_position) < R.TOPO_VE else Vector2.INF
 
 
 func bajo_tierra() -> bool:
@@ -103,14 +120,17 @@ func _physics_process(delta: float) -> void:
 			else:
 				_espera -= delta
 				if _espera <= 0.0:
-					var cerca := maisha and maisha.global_position.distance_to(global_position) < R.TOPO_VE
+					var presa := _presa(maisha)
+					var cerca := presa.is_finite()
 					var dir := _rumbo
 					if cerca:
 						_busca += delta
-						dir = (maisha.global_position - global_position).normalized()
+						dir = (presa - global_position).normalized()
 					else:
 						_busca = 0.0
 						_rumbo = _rumbo.rotated(sin(_tiempo * 1.7) * delta * 2.0)
+						if solo_ruido and _casa.distance_to(global_position) > 48.0:
+							_rumbo = global_position.direction_to(_casa)
 					var antes := global_position
 					global_position = _limitar(global_position + dir * R.TOPO_VELOCIDAD * (1.0 if cerca else 0.45) * delta)
 					if global_position.distance_to(antes) < R.TOPO_VELOCIDAD * 0.2 * delta and not cerca:
@@ -119,8 +139,9 @@ func _physics_process(delta: float) -> void:
 					if _paso_rastro <= 0.0:
 						_paso_rastro = 5.0
 						_rastro.append({"pos": global_position + Vector2(randf_range(-2, 2), randf_range(-1, 1)), "t": _tiempo})
-					if cerca and (maisha.global_position.distance_to(global_position) < 8.0 or _busca > R.TOPO_BUSCA):
+					if cerca and (presa.distance_to(global_position) < 8.0 or _busca > R.TOPO_BUSCA):
 						_busca = 0.0
+						_ruido = Vector2.INF
 						_cambiar(Fase.AVISO)
 						Sonido.efecto("topo_excava", 0.0, global_position)
 		Fase.AVISO:

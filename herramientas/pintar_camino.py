@@ -10,8 +10,6 @@ Genera:
   arte/mundos/raiz/camino/topo.png        6 × 24×22   el TOPO DE PIEDRA (enemigo): asomando, fuera, mordiendo,
                                                       atontado, hundiéndose y golpeado (blanco en el juego)
   arte/mundos/raiz/camino/derrumbe.png    3 × 16×24   montones de piedras y maderos del derrumbe de la galería
-  arte/mundos/raiz/objetos/campanilla.png 2 × 12×12   una campanilla de cobre de Fuko
-  y su icono (16×16) en arte/interfaz/objetos.png (el 21.º)
 """
 import os
 import sys
@@ -22,7 +20,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pintor import Lienzo, RAIZ  # noqa: E402
 from pintar_casa_shamba import vetas, rect  # noqa: E402
-from pintar_pasarelas import tira, pixeles, MADERA, GIZA, CONTORNO  # noqa: E402
+from pintar_pasarelas import tira, MADERA, GIZA, CONTORNO  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, "arte", "mundos", "raiz", "camino")
 LUZ = (-0.6, -0.7, 0.5)
@@ -222,74 +220,11 @@ def derrumbe(k):
     return lz.sprite(contorno=CONTORNO * 0.8)
 
 
-CAMPANA_COL = {"o": "3a1a0c", "c": "9a4e24", "C": "c06a32", "L": "f4b470", "B": "ffe0b0", "r": "8c281e", "h": "5f626a"}
-CAMPANA_1 = [
-    "............",
-    ".....hh.....",
-    "....h..h....",
-    ".....oo.....",
-    "....oCLo....",
-    "...ocCLBo...",
-    "...ocCLLo...",
-    "..occCCLLo..",
-    "..oooooooo..",
-    ".....rr.....",
-    "............",
-    "............",
-]
-CAMPANA_2 = [
-    "............",
-    ".....hh.....",
-    "....h..h....",
-    ".....oo.....",
-    ".....oCLo...",
-    "....ocCLBo..",
-    "....ocCLLo..",
-    "...occCCLLo.",
-    "...oooooooo.",
-    "......rr....",
-    "............",
-    "............",
-]
-ICONO = [
-    "................",
-    ".......hh.......",
-    "......h..h......",
-    "......h..h......",
-    ".......oo.......",
-    "......oCLo......",
-    ".....ocCLBo.....",
-    ".....ocCLBo.....",
-    "....occCLLLo....",
-    "....occCCLLo....",
-    "...occcCCLLLo...",
-    "...occcCCCLLo...",
-    "..oooooooooooo..",
-    "..occccccccccc..",
-    ".......rr.......",
-    "................",
-]
-
-
 def main():
     os.makedirs(SALIDA, exist_ok=True)
     Image.fromarray(madriguera(), "RGBA").save(os.path.join(SALIDA, "madriguera.png"))
     tira([topo(k) for k in range(6)]).save(os.path.join(SALIDA, "topo.png"))
     tira([derrumbe(k) for k in range(3)]).save(os.path.join(SALIDA, "derrumbe.png"))
-    hoja = Image.new("RGBA", (24, 12), (0, 0, 0, 0))
-    hoja.alpha_composite(pixeles(CAMPANA_1, CAMPANA_COL), (0, 0))
-    hoja.alpha_composite(pixeles(CAMPANA_2, CAMPANA_COL), (12, 0))
-    hoja.save(os.path.join(RAIZ, "arte", "mundos", "raiz", "objetos", "campanilla.png"))
-    # el icono de la mochila: el 21.º de objetos.png (índice 20)
-    ruta = os.path.join(RAIZ, "arte", "interfaz", "objetos.png")
-    viejos = Image.open(ruta).convert("RGBA")
-    n = max(21, viejos.width // 16)
-    iconos = Image.new("RGBA", (16 * n, 16), (0, 0, 0, 0))
-    iconos.alpha_composite(viejos.crop((0, 0, min(viejos.width, 16 * 20), 16)), (0, 0))
-    if viejos.width > 16 * 21:
-        iconos.alpha_composite(viejos.crop((16 * 21, 0, viejos.width, 16)), (16 * 21, 0))
-    iconos.alpha_composite(pixeles(ICONO, CAMPANA_COL), (16 * 20, 0))
-    iconos.save(ruta)
     print("Objetos del Camino Cobrizo en", SALIDA)
 
 
