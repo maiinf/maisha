@@ -722,6 +722,8 @@ En el PC de Windows (PowerShell), con el Godot de consola:
 & "C:\Users\iamin\Godot\extraido\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://pruebas/ejecutar.tscn -- prueba_aldea
 ```
 
+Para jugar a mano los cinco caminos cambiados de Raíz, entrando directamente en cada uno (sin tocar la partida): `godot --path . res://pruebas/probar_caminos.tscn` (del 1 al 5 se elige; con el 0 se vuelve a la lista).
+
 Los modelos 3D (`.glb`) se generan con **Blender 5.2.3 LTS** (`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`); es la única versión del pipeline.
 
 ### Modelos 3D (Blender)
